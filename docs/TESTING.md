@@ -90,6 +90,10 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 每批先驗證快照，完成後輸出 JSON、CSV、Markdown。合併需要該集合完整的四種模式。用 --rerank-limit 4 測重排候選數時，另開輸出目錄且只使用開發集。背景基準用合成帳號測量，工作時間取自資料庫記錄，包含模型與保存，不含瀏覽器輪詢。輸出不含帳號、密碼、Token 或私人研究資料。另重跑官源版本切換，桌面、平板和手機 Chromium 共 3 項通過。
 
+### 既有人工複核表重建
+
+在相同隔離 API 以 python -m scripts.export_review_packet --api http://127.0.0.1:18285 --pool evaluation/tipo_official_117_review.json --output .patent-data/quality-review-packet.html 重新匯出。離線 HTML 的嵌入資料與原始候選池相等。34 組固定文件版本、複核者空白及待複核狀態均通過檢查。這份工具供日後獨立判讀，AI 初評仍保留原分類。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。
