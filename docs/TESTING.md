@@ -92,7 +92,7 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 ### 詞彙條件試驗
 
-使用同一隔離 PostgreSQL 與既有環境變數，執行 python -m scripts.benchmark_lexical_exploration evaluation/tipo_known_items_024019.json --output .patent-data/quality-lexical-exploration.json。報告含 80 筆開發查詢的四種條件、實際候選數、SQL 往返時間與首例查詢計畫。程式僅使用開發集，比對固定快照後以唯讀交易執行。
+使用同一隔離 PostgreSQL 與既有環境變數，執行 python -m scripts.benchmark_lexical_exploration evaluation/tipo_known_items_024019.json --output .patent-data/quality-lexical-exploration.json。報告含 80 筆開發查詢的四種條件、實際候選數、SQL 往返時間與首例查詢計畫。預設使用開發集，比對固定快照後以唯讀交易執行。完成開發集選型後，以 --confirm-fallback 及新輸出檔驗收保留集。該模式只比較既有嚴格條件與凍結的回退方案。實測完成 120 筆對照。
 
 ### 既有人工複核表重建
 

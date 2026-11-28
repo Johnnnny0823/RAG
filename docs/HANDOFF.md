@@ -10,13 +10,13 @@
 - Files changed (with purpose): benchmark_lexical_exploration.py、test_known_items.py 及評估與驗收文件。
 - Database migrations added/applied: 無。使用擴充後固定快照的唯讀隔離交易。
 - API/Schema changes: 無。現有詞彙 API 與混合檢索流程維持。
-- Commands actually run and results: 80 筆開發查詢各跑四種詞彙條件。既有條件 0／80 前十命中；任一詞元條件 75／80，P95 約 74 毫秒。代表性查詢已保存 EXPLAIN ANALYZE。
-- Tests NOT run and reason: 20 份開發查詢選定回退條件後，才用 30 份保留查詢獨立驗證。完整四模式跑批仍在執行。
+- Commands actually run and results: 80 筆開發查詢各跑四種詞彙條件。既有條件 0／80 前十命中；任一詞元條件 75／80，P95 約 74 毫秒。代表性查詢已保存 EXPLAIN ANALYZE。提交 3135202 凍結回退方案後，120 筆保留集對照中，前十命中 0／120 → 110／120，P95 4.35 → 77.94 毫秒。4 項已知文件與詞彙規則單元測試通過。
+- Tests NOT run and reason: 完整四模式跑批仍在執行。大語料效能與詞彙回退融合效果待測。
 - Data sources checked (exact URL/date) and license/access notes: 使用已固定的第 024019 期 [TIPO 公開說明書](https://data.gov.tw/dataset/15996)及本機官源索引。
 - Known bugs / risks / blockers: 放寬匹配可能擴大候選。開發集的效能只適用於 160 份測試語料。
 - Decisions made (ADR links): 凍結「先用全詞、未命中時使用任一詞元」方案給保留集驗證，最多 100 筆並沿用欄位權重。預設不用於產品查詢。
 - Uncommitted changes / file ownership warnings: 診斷輸出留在本機 .patent-data。原跑批仍使用既有檢索程式和模型。
-- Next 1–3 concrete actions: 跑完固定回退方案的保留集，核對回找與延遲，並繼續監看既有四模式與官方 CI。
+- Next 1–3 concrete actions: 繼續監看既有四模式與官方 CI。評估回退方案在大語料與融合檢索上的效果。
 - Exact reproduction steps: 見 [詞彙條件試驗](TESTING.md#詞彙條件試驗)。
 
 ## 第二階段複核來源與離線驗收
