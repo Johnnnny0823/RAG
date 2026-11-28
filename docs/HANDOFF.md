@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 2026-11-28 Chrome 實測與使用教學
+
+- Date/time (timezone): 2026-11-28（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: main，基準 5733acb。
+- Current milestone and status: M5 IN_PROGRESS，人工複核仍待辦。交付驗收 IN_PROGRESS。
+- Goal of this session: 用 Computer Use 操作現有本機部署，撰寫瀏覽器教學。
+- Files changed (with purpose): README 新增教學，PROGRESS 與本節記錄實測。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: Chrome 以新分頁開啟既有本機 HTTPS，匿名完成技術特徵拆解、詞彙與向量搜尋及首筆專利詳情，看到 15 項請求項的入口和 TIPO XML 來源連結。
+- Tests NOT run and reason: Computer Use 定位比對按鈕時因無法確認目前網址而停止。比對、私人保存、PDF、重排序與自動化測試未在本輪執行。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-28，部署頁列出 [TIPO 資料集 15996](https://data.gov.tw/dataset/15996)。公開 202639448 指向 024019 期官方 XML。本輪未重新下載。
+- Known bugs / risks / blockers: 額外重排序關閉時，第 2、3 筆為醫療影像。拆解只回傳一項概括特徵。Chrome 標示本機連線「不安全」。
+- Decisions made (ADR links): 用虛構廢水加藥構想與匿名公開流程驗收。
+- Uncommitted changes / file ownership warnings: 本次提交範圍為 README、PROGRESS 與 HANDOFF。
+- Next 1–3 concrete actions: 用同一案例補測細部特徵、引文定位與登入後 PDF。
+- Exact reproduction steps: 見 [本機操作教學](../README.md#本機操作教學)。
+- 文件補充：README 記載[預期效益](../README.md#預期效益)與[短、中、長期計畫](../README.md#短中長期計畫)及驗收方式。時間為規劃估計，補寫文件時未重跑產品測試。
+
 ## 2026-11-28 本機部署驗收
 
 - Date/time (timezone): 2026-11-28（Asia/Taipei）。
