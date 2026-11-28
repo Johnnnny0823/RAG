@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
-from services.retrieval.query_features import TechnicalFeature
+from services.retrieval.query_features import MAX_FEATURES, TechnicalFeature
 
 COMPARISON_VERSION = "literal-dense-candidates-v2"
 Verdict = Literal[
@@ -72,7 +72,7 @@ class ModelDecision(BaseModel):
 
 
 class ModelDecisions(BaseModel):
-    decisions: list[ModelDecision] = Field(max_length=5)
+    decisions: list[ModelDecision] = Field(max_length=MAX_FEATURES)
 
 
 def judge(
@@ -96,9 +96,10 @@ def judge(
             "options": {
                 "temperature": 0,
                 "num_ctx": 8192
-                if sum(len(item["excerpt"]) for item in payload) > 2000
+                if sum(len(item["feature"]) + len(item["excerpt"]) for item in payload)
+                > 2000
                 else 4096,
-                "num_predict": 350,
+                "num_predict": max(350, len(pairs) * 80),
                 "num_gpu": 0,
             },
             "messages": [

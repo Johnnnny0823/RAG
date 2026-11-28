@@ -273,3 +273,35 @@ test("official publication supports saved evidence and PDF export @tipo", async 
     await expect(page.getByText("帳號與伺服器上的私人研究資料已刪除。")).toBeVisible();
   }
 });
+
+
+test("multi-action invention keeps conditional features and submits a manual edit @tipo", async ({ page }) => {
+  test.setTimeout(190_000);
+  const idea = "以光學感測器量測廢水總氮，依目標碳氮比計算投加量，再控制計量泵分次投加。投加後重新量測，若讀值異常，就暫停投加並告警。";
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await page.goto("/");
+  await page.getByLabel(/^構想描述（最多 /).fill(idea);
+  const analyzed = page.waitForResponse((response) =>
+    response.url().endsWith("/api/v1/queries/analyze"), { timeout: 180_000 },
+  );
+  await button("AI 拆解技術特徵").click();
+  const response = await analyzed;
+  expect(response.ok()).toBe(true);
+  const fields = page.getByLabel("特徵描述", { exact: true });
+  await expect(fields).toHaveCount(5);
+  await expect(fields.nth(0)).toHaveValue("以光學感測器量測廢水總氮");
+  await expect(fields.nth(4)).toHaveValue("若讀值異常，就暫停投加並告警");
+  await fields.nth(2).fill("計量泵分次投加");
+  for (const number of [6, 7, 8]) {
+    await button("新增特徵").click();
+    await fields.nth(number - 1).fill("投加程序 " + number);
+  }
+  await expect(button("新增特徵")).toBeDisabled();
+  const searched = page.waitForResponse((entry) => entry.url().endsWith("/api/v1/patents/search/hybrid"));
+  await button("搜尋臺灣專利").click();
+  const search = await searched;
+  expect(search.ok()).toBe(true);
+  expect(search.request().postDataJSON().features).toHaveLength(8);
+  expect(search.request().postDataJSON().features[2].description_zh).toBe("計量泵分次投加");
+  expect((await search.json()).applied_feature_ids).toHaveLength(8);
+});

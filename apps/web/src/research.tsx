@@ -12,6 +12,8 @@ export type Feature = {
   confidence: "low" | "medium" | "high";
   ipc_candidates: string[];
 };
+const MAX_FEATURES = 8;
+
 type Draft = Omit<Feature, "keywords_zh" | "keywords_en"> & {
   keywords_zh: string;
   keywords_en: string;
@@ -572,9 +574,9 @@ export function Research() {
   }
 
   function addDraft() {
-    const feature_id = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"]
+    const feature_id = Array.from({ length: MAX_FEATURES }, (_, index) => "f" + (index + 1))
       .find((id) => !drafts.some((draft) => draft.feature_id === id));
-    if (!feature_id || drafts.length >= 5) return;
+    if (!feature_id || drafts.length >= MAX_FEATURES) return;
     setDrafts([...drafts, {
       feature_id, description_zh: "", keywords_zh: "", keywords_en: "",
       must_have: false, confidence: "low", ipc_candidates: [],
@@ -961,7 +963,7 @@ export function Research() {
                   </div>
                 </fieldset>
               ))}
-              <button type="button" disabled={drafts.length >= 5} onClick={addDraft}>新增特徵</button>
+              <button type="button" disabled={drafts.length >= MAX_FEATURES} onClick={addDraft}>新增特徵</button>
               <label className="research-field mt-5">IPC 篩選（選填）
                 <input value={ipc} maxLength={24} onChange={(event) => setIpc(event.target.value)} />
               </label>

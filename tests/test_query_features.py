@@ -9,9 +9,11 @@ from services.api.queries import AnalyzeRequest
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
 from services.retrieval.query_features import (
     TechnicalFeature,
+    MAX_FEATURES,
     MAX_INVENTION_LENGTH,
     analyze_features,
     expand_query,
+    source_features,
 )
 
 FEATURE = {
@@ -32,13 +34,10 @@ def test_analysis_validates_schema_and_assigns_stable_feature_ids(monkeypatch, q
     def request(self, path, payload, *, timeout):
         assert path == "/api/chat" and not payload["stream"]
         assert timeout == 180
-        if len(query) > 160:
-            assert payload["format"]["properties"]["features"]["maxItems"] == 5
-            assert payload["options"]["num_ctx"] == 8192
-        else:
-            assert payload["format"] == "json"
+        assert payload["format"]["properties"]["features"]["maxItems"] == 1
+        assert payload["options"]["num_ctx"] == (8192 if len(query) > 160 else 4096)
         assert "tools" not in payload
-        assert payload["messages"][1]["content"] == query
+        assert json.loads(payload["messages"][1]["content"]) == ["量測導通電阻"]
         assert "keywords_en" in payload["messages"][0]["content"]
         return {
             "model": model.name,
@@ -119,3 +118,76 @@ def test_analyzer_disabled_reports_unavailable(monkeypatch):
     response = TestClient(app).post("/api/v1/queries/analyze", json={"query": "量測"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "ANALYSIS_UNAVAILABLE"
+
+
+def test_complex_analysis_preserves_missing_conditions_and_drops_invented_features(
+    monkeypatch,
+):
+    query = (
+        "以光學感測器量測總氮，依目標碳氮比計算投加量，再控制計量泵分次投加。"
+        "投加後重新量測，若讀值異常，並且達到上限，就暫停投加且不排放。"
+    )
+    clauses = [
+        "以光學感測器量測總氮",
+        "依目標碳氮比計算投加量",
+        "再控制計量泵分次投加",
+        "投加後重新量測",
+        "若讀值異常，並且達到上限，就暫停投加且不排放",
+    ]
+    model = LocalOllamaModel("http://127.0.0.1:11434", "demo:tag", "a" * 64)
+    monkeypatch.setattr(LocalOllamaModel, "verify_digest", lambda self: None)
+
+    def request(self, path, payload, *, timeout):
+        assert json.loads(payload["messages"][1]["content"]) == clauses
+        assert payload["format"]["properties"]["features"]["maxItems"] == len(clauses)
+        return {
+            "model": model.name,
+            "done_reason": "stop",
+            "message": {
+                "content": json.dumps(
+                    {
+                        "features": [
+                            dict(
+                                FEATURE,
+                                description_zh=clauses[0],
+                                keywords_zh=["總氮", "區塊鏈"],
+                            ),
+                            dict(FEATURE, description_zh="加入區塊鏈防偽"),
+                        ]
+                    }
+                )
+            },
+        }
+
+    monkeypatch.setattr(LocalOllamaModel, "request_json", request)
+    draft = analyze_features(model, query)
+    assert [feature.description_zh for feature in draft] == clauses
+    assert draft[0].keywords_zh == ["總氮"]
+    assert all(feature.confidence == "low" for feature in draft[1:])
+    assert all(not feature.keywords_en for feature in draft[1:])
+
+
+def test_full_length_dense_input_preserves_tail_and_fits_search_and_comparison():
+    from services.api.comparisons import CompareRequest
+    from services.retrieval.evidence import ModelDecisions
+
+    query = "甲" * (MAX_INVENTION_LENGTH - 3) + "不排放"
+    clauses = source_features(query)
+    assert len(clauses) == MAX_FEATURES and "".join(clauses) == query
+    features = [
+        TechnicalFeature(**dict(FEATURE, feature_id=f"f{n}", description_zh=clause))
+        for n, clause in enumerate(clauses, 1)
+    ]
+    assert HybridSearchRequest(query=query, features=features).features == features
+    assert CompareRequest(features=features).features == features
+    assert (
+        len(
+            ModelDecisions(
+                decisions=[
+                    {"feature_id": feature.feature_id, "verdict": "uncertain"}
+                    for feature in features
+                ]
+            ).decisions
+        )
+        == MAX_FEATURES
+    )

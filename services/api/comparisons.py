@@ -28,7 +28,7 @@ from services.retrieval.evidence import (
 )
 from services.retrieval.embeddings import LocalEmbeddingModel, model_id, vector_literal
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
-from services.retrieval.query_features import TechnicalFeature
+from services.retrieval.query_features import MAX_FEATURES, TechnicalFeature
 
 router = APIRouter(
     prefix="/api/v1/patents",
@@ -118,7 +118,7 @@ def semantic_excerpts(
 
 
 class CompareRequest(BaseModel):
-    features: list[TechnicalFeature] = Field(min_length=1, max_length=5)
+    features: list[TechnicalFeature] = Field(min_length=1, max_length=MAX_FEATURES)
     semantic_evidence: bool = True
 
 

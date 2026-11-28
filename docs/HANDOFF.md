@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 第二階段技術特徵拆解與隔離基準
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 4045a91。
+- Current milestone and status: 第二階段 IN_PROGRESS。既有 34 組人工複核維持待辦。
+- Goal of this session: 保留複雜構想的細部技術、條件及可編輯性，重建官方隔離基準。
+- Files changed (with purpose): query_features.py 換用原文約束的拆解，搜尋與比對 API 及 research.tsx 的上限同步為 8。test_query_features.py、tipo-research.spec.ts 擴充回歸。API、PROGRESS、EVALUATION、TESTING 和本節已更新。
+- Database migrations added/applied: 無新增。兩個獨立 Compose 專案從空白資料卷套用既有鏈。
+- API/Schema changes: 分析版次 technical-features-v2，保留原句。搜尋與比對仍接受原有欄位，features 上限由 5 放寬至 8。
+- Commands actually run and results: Ruff check 及 format 通過。pytest 使用工作區 basetemp 為 150 passed、14 skipped，另外在專用資料卷執行 PostgreSQL 為 14 passed。前端 lint、typecheck、Vite build 與 HTTP smoke 通過。固定 24 個官方檔案雜湊通過，匯入 117 個版本及 1,624 筆向量。Playwright 的桌面、平板及手機 Chromium 各通過原有官源 PDF 及新增八項編輯案例，共 6 項。
+- Tests NOT run and reason: 此分支未執行遠端 CI。人工相關性、全文擴充的重跑以及四模式回找待本階段後續檢查。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 查核 [發明公開說明書](https://data.gov.tw/dataset/15996) 及 [專利說明書](https://data.gov.tw/dataset/15987) 官方目錄。兩者均標示免費、每月更新及政府資料開放授權條款第 1 版。固定 XML 以專案既有 SHA-256 核對。
+- Known bugs / risks / blockers: 六項草稿有四項沒有可用的模型補充詞。過度密集的文字會為保持字數而分段，仍需要使用者確認。單次前後拆解延遲來自不同入口與負載。
+- Decisions made (ADR links): 以原句保證技術描述可追溯，模型補充詞仍需人工確認。此切片先保留既有檢索與比對架構。
+- Uncommitted changes / file ownership warnings: 原開發工作副本有既存未提交的匯入工作，本次使用另一工作副本。
+- Next 1–3 concrete actions: 以第 024019 期 65 筆個案確認擴充、重跑與向量索引，接著建立文件版本固定的已知文件評估。
+- Exact reproduction steps: 見 [第二階段技術特徵回歸](TESTING.md#第二階段技術特徵回歸)與[量測](EVALUATION.md#第二階段技術特徵基線)。
+
 ## 2026-11-28 Chrome 實測與使用教學
 
 - Date/time (timezone): 2026-11-28（Asia/Taipei）。
