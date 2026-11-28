@@ -6,7 +6,12 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from scripts.evaluate_search import check_reviewed_version, request, version_details
+from scripts.evaluate_search import (
+    check_reviewed_version,
+    is_ai_preliminary,
+    request,
+    version_details,
+)
 
 SCOPES_ZH = {
     "metadata_and_abstract": "書目及摘要",
@@ -34,6 +39,10 @@ def original_text(text, source):
 
 
 def render_packet(api, pool):
+    if is_ai_preliminary(pool):
+        raise ValueError(
+            "Use the pinned review pool to generate HTML; import AI suggestions separately"
+        )
     parts = [
         '<!doctype html><html lang="zh-Hant"><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -47,7 +56,8 @@ def render_packet(api, pool):
         "<h1>臺灣專利相關性複核</h1>",
         "<p>請依實際可取得的內容判斷。0 為不相關、1 為部分相關、2 為直接相關。"
         "證據不足時可保留空值。請在每份文件下方填寫分數和理由，並記下可定位的請求項或段落。"
-        "可以下載草稿並在下次匯入，資料保存在你的檔案中。</p>",
+        "可以下載草稿並在下次匯入，資料保存在你的檔案中。"
+        "如匯入 AI 初評，建議會摺疊顯示，分數與理由仍由你填寫。</p>",
         f'<label>複核者 <input id="reviewer" maxlength="100" value="{escape(pool.get("reviewer", ""))}"></label>',
         '<label>匯入先前的複核檔 <input id="review-import" type="file" accept="application/json,.json"></label>',
         '<button type="button" id="save-draft">下載草稿</button> '
@@ -125,7 +135,8 @@ def render_packet(api, pool):
                 "<legend>複核判定</legend><label>相關程度 <select data-grade>"
                 f'<option value="">尚未判定</option>{choices}</select></label>'
                 f'<label>判定依據 <textarea data-basis rows="3">{escape(row.get("basis") or "")}</textarea></label>'
-                "</fieldset></article>"
+                "<details data-advice hidden><summary>AI 初評建議</summary>"
+                "<p data-advice-text></p></details></fieldset></article>"
             )
     safe_pool = json.dumps(pool, ensure_ascii=False).replace("<", "\\u003c")
     parts.extend(

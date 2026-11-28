@@ -109,6 +109,33 @@ def test_human_review_requires_reviewer_and_written_basis():
         evaluate("", {**dataset, "reviewer": "example-reviewer"}, 1)
 
 
+def test_ai_origin_cannot_be_changed_to_human_review_by_changing_status(monkeypatch):
+    def reject_runtime(*_):
+        raise AssertionError("Do not access a corpus for an AI-origin human label")
+
+    monkeypatch.setattr(evaluate_search, "request", reject_runtime)
+    dataset = {
+        "label_status": "human_reviewed",
+        "draft_origin": "AI preliminary suggestions; independent human review required",
+        "reviewer": "example-reviewer",
+        "cases": [
+            {
+                "id": "example",
+                "judgments": [
+                    {
+                        "stage": "publication",
+                        "number": "FIXTURE",
+                        "grade": 2,
+                        "basis": "AI draft",
+                    }
+                ],
+            }
+        ],
+    }
+    with raises(ValueError, match="AI preliminary"):
+        evaluate("", dataset, 1)
+
+
 def test_review_pool_pins_richest_available_version(monkeypatch):
     metadata = {"document_id": "metadata", "content_scope": "metadata_and_abstract"}
     fulltext = {

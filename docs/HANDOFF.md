@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 第二階段複核來源與離線驗收
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 988aa49。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 阻止離線工具直接將已標示的 AI 初評移入人工複核欄，並以官方候選與瀏覽器實測。
+- Files changed (with purpose): review_packet.js、export_review_packet.py、evaluate_search.py、test_evaluate_search.py、review-packet.spec.ts 與四份紀錄。
+- Database migrations added/applied: 無。
+- API/Schema changes: 產品 API 不變。離線人工複核輸出新增 review_context。保留既有人工複核檔案的讀取。
+- Commands actually run and results: Playwright 測試先重現舊版匯入會把空白人工欄改成 AI 分數。新版用相同 34 筆官方候選及既有 AI 草稿驗證全部人工欄留白。pytest 評估器相關測試 9 項、全套 162 項通過（14 項條件式跳過）。桌面、平板和手機 Chromium 的離線草稿往返 3 項通過。JavaScript 語法、前端 lint 與 typecheck 通過。
+- Tests NOT run and reason: 未進行人工相關性評分；全量四模式回找與遠端官源流程繼續執行。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 由隔離 API 以已驗證雜湊的 [TIPO 官方資料](https://data.gov.tw/dataset/15996)重建原候選。
+- Known bugs / risks / blockers: 評估器可拒絕具 AI 來源標記的假成人工檔，無法以檔案自行驗證填寫者身分。完整四模式仍受本機 CPU 重排耗時影響。
+- Decisions made (ADR links): AI 初評可另行查閱，正式欄位要求複核者輸入，並保留「AI 建議可查閱」的來源紀錄。
+- Uncommitted changes / file ownership warnings: 替代離線 HTML 放在忽略的 .patent-data。官方候選池和既有 AI 草稿未變更。
+- Next 1–3 concrete actions: 持續核對四模式分批結果和遠端驗收。保留人工複核待辦。
+- Exact reproduction steps: 見 [既有人工複核表重建](TESTING.md#既有人工複核表重建)。
+
+
 ## 第二階段完整回找資料與排隊量測
 
 - Date/time (timezone): 2026-11-29（Asia/Taipei）。

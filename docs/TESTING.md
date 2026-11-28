@@ -94,6 +94,8 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 在相同隔離 API 以 python -m scripts.export_review_packet --api http://127.0.0.1:18285 --pool evaluation/tipo_official_117_review.json --output .patent-data/quality-review-packet.html 重新匯出。離線 HTML 的嵌入資料與原始候選池相等。34 組固定文件版本、複核者空白及待複核狀態均通過檢查。這份工具供日後獨立判讀，AI 初評仍保留原分類。
 
+第二階段之後以同一指令輸出到 .patent-data/quality-review-packet-v2.html。在 Chromium 打開新檔並匯入既有 AI 草稿，34 筆建議全部維持摺疊，34 個分數、理由欄和複核者欄均維持空白。離線 Playwright 回歸使用明示測試資料驗證填寫、匯出及重新匯入草稿；Pytest 確認只變更標籤狀態不足以把 AI 資料當作人工複核。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。

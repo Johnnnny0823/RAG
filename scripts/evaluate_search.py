@@ -95,6 +95,14 @@ def check_reviewed_version(api, row, versions):
     raise ValueError(f"Reviewed version missing: {row['stage']}/{row['number']}")
 
 
+def is_ai_preliminary(dataset):
+    origin = dataset.get("draft_origin")
+    return dataset.get("label_status") == "ai_preliminary" or (
+        isinstance(origin, str)
+        and re.match(r"^AI\b", origin.strip(), re.IGNORECASE) is not None
+    )
+
+
 def evaluate(api, dataset, repeats):
     if not dataset["cases"]:
         raise ValueError("Evaluation dataset must contain at least one case")
@@ -105,6 +113,8 @@ def evaluate(api, dataset, repeats):
     human_reviewed = dataset["label_status"] == "human_reviewed"
     if dataset["label_status"] == "pending_human_review":
         raise ValueError("The review pool is still pending human review")
+    if human_reviewed and is_ai_preliminary(dataset):
+        raise ValueError("AI preliminary judgments cannot be scored as human-reviewed")
     if human_reviewed and not dataset.get("reviewer", "").strip():
         raise ValueError("Human-reviewed datasets require a reviewer")
     case_labels = {}
@@ -198,6 +208,7 @@ def evaluate(api, dataset, repeats):
     ).encode("utf-8")
     return {
         "label_status": dataset["label_status"],
+        "review_context": dataset.get("review_context") if human_reviewed else None,
         "judgment_identity": "pinned_version" if human_reviewed else "publication",
         "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
         "corpus_status": corpus,

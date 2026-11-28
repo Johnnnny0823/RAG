@@ -8,7 +8,10 @@ const cards = [...document.querySelectorAll("[data-judgment]")].map((field) => (
   judgmentIndex: Number(field.dataset.judgment),
   grade: field.querySelector("[data-grade]"),
   basis: field.querySelector("[data-basis]"),
+  advice: field.querySelector("[data-advice]"),
+  adviceText: field.querySelector("[data-advice-text]"),
 }));
+let adviceAvailable = pool.review_context === "ai_advisory_available";
 
 function assessment(card, dataset) {
   return dataset.cases[card.caseIndex].judgments[card.judgmentIndex];
@@ -24,6 +27,7 @@ function poolIdentity(dataset) {
 function exportReview(complete) {
   const output = structuredClone(pool);
   output.reviewer = reviewer.value.trim();
+  output.review_context = adviceAvailable ? "ai_advisory_available" : "independent_entry";
   let completed = 0;
   for (const card of cards) {
     const row = assessment(card, output);
@@ -56,6 +60,18 @@ document.querySelector("#review-import").addEventListener("change", async (event
     if (poolIdentity(draft) !== poolIdentity(pool) || typeof draft.reviewer !== "string") throw new Error();
     const rows = cards.map((card) => assessment(card, draft));
     if (rows.some((row) => ![null, 0, 1, 2].includes(row.grade) || typeof row.basis !== "string")) throw new Error();
+    if (draft.label_status === "ai_preliminary" || /^AI\b/i.test(String(draft.draft_origin ?? "").trim())) {
+      adviceAvailable = true;
+      cards.forEach((card, index) => {
+        const row = rows[index];
+        card.advice.open = false;
+        card.advice.hidden = row.grade === null && !row.basis.trim();
+        card.adviceText.textContent = row.grade === null ? row.basis : "建議 " + row.grade + " 分。 " + row.basis;
+      });
+      status.textContent = "已載入 AI 初評建議。請依原文自行填寫分數和理由。";
+      return;
+    }
+    adviceAvailable ||= draft.review_context === "ai_advisory_available";
     reviewer.value = draft.reviewer;
     cards.forEach((card, index) => {
       card.grade.value = rows[index].grade === null ? "" : String(rows[index].grade);
