@@ -53,6 +53,17 @@ docker compose @compose run --rm --no-deps migrate python -m services.retrieval.
 
 用 verify_document 從原件核對 202640439 的 16 項請求項及 98 段說明書、202640992 的 16 項及 54 段、202640842 的 24 項及 14 段。同源 Web API 以「弱分類器」搜尋全文，回傳 202640439。原有 I941082 仍只有請求項範圍。另以桌面 Chromium 驗證 202640439 的書目版及全文版各自可開啟，詳情顯示 16 項請求項、98 段說明書及個案官方查詢連結。
 
+## 官源引文支持回歸
+
+在已索引固定 TIPO 樣本並啟動本機分析模型的隔離站，執行以下兩套檢查。第一套用公開 202639448 的全文及書目兩版本跑六項支持案例，核對模型降低否定誤判與多條件過度支持。第二套沿用既有的原文完整性與版本檢查。
+
+```powershell
+python scripts/evaluate_citations.py --api http://127.0.0.1:18285 --support-cases
+python scripts/evaluate_citations.py --api http://127.0.0.1:18285
+```
+
+本次六項支持案例與六段原文引文均通過。擴充語料上重跑既有桌面 Chromium 官源 PDF 案例，通過搜尋、引文、保存與下載。pytest 全套 160 通過，14 項為條件式跳過的 PostgreSQL 整合，另見第二階段獨立資料庫紀錄。對應單元測試涵蓋正向與反向否定、複合條件、無關引文和保留不確定判定。Official patent E2E 的 full 模式加入支持案例，失敗時保留 JSON；遠端尚未執行。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。

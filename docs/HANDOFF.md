@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 第二階段官源證據支持回歸
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 b40c450。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 重現並處理可定位引文仍過度支持否定與複合條件的情況。
+- Files changed (with purpose): evidence.py 加入否定、詞彙相關性和各步驟核對。comparisons.py 揭露降級原因。test_evidence_support.py 與 evaluate_citations.py 補回歸；Official patent E2E full 模式加入支持案例並保存失敗 JSON。
+- Database migrations added/applied: 無。
+- API/Schema changes: comparison_version 升至 literal-dense-candidates-v3，欄位契約不變。
+- Commands actually run and results: 支持案例從 4／6 增至 6／6，既有 6 段引文的同版本、原文、字元、XPath 與雜湊均通過。相關單元測試 18 項通過。全套 pytest 為 160 passed、14 skipped，既有 14 項 PostgreSQL 整合在本階段前一切片另跑通過。擴充隔離語料的桌面 Chromium 私人搜尋、引文與 PDF 流程 1 項通過。Ruff 與工作流程 YAML 解析通過。
+- Tests NOT run and reason: 遠端 CI 未跑。跨段落支持、長語句與複雜同義改寫仍需增加獨立案例。
+- Data sources checked (exact URL/date) and license/access notes: 使用先前核對的 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)，2026-11-29，以公開 202639448 的全文與書目版本驗收。
+- Known bugs / risks / blockers: 規則只能降低信心。此版仍依同一片段判讀，多片段推論與技術人工複核待驗證。
+- Decisions made (ADR links): 保留原文引用與原版本，對有反向或缺步驟的候選回傳低一階或不確定。
+- Uncommitted changes / file ownership warnings: 程式由隔離分支執行，未改動長期部署。
+- Next 1–3 concrete actions: 擴充已知文件至 50／200，從開發集測試重排序候選數與延遲，增加跨段落證據案例。
+- Exact reproduction steps: 見 [官源引文支持回歸](TESTING.md#官源引文支持回歸)。
+
+
 ## 第二階段擴充樣本、已知文件回找與延遲量測
 
 - Date/time (timezone): 2026-11-29（Asia/Taipei）。

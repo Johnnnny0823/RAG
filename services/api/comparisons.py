@@ -24,6 +24,7 @@ from services.retrieval.evidence import (
     Verdict,
     indexed_excerpt,
     judge,
+    qualify_support,
     select_excerpt,
 )
 from services.retrieval.embeddings import LocalEmbeddingModel, model_id, vector_literal
@@ -243,6 +244,11 @@ def compare(document_id: UUID, request: CompareRequest):
                 if method == "semantic"
                 else "本機模型根據字詞命中的單一原文片段判定。"
             )
+            verdict, caveat = qualify_support(
+                feature, excerpt, verdict, literal=method == "literal"
+            )
+            if caveat:
+                basis += caveat
         items.append(
             FeatureComparison(
                 feature_id=feature.feature_id,

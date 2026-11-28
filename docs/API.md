@@ -86,7 +86,7 @@ HTTP 503 回應使用 `error.code`（`DATABASE_UNAVAILABLE`）、`error.message`
 
 `POST /api/v1/patents/{document_id}/compare` 接受 1–8 項已確認的 `features`。先在指定版本的請求項與說明書找出字詞命中，再對未命中的特徵查詢同版本的向量索引。每項特徵至多選一段原文供本機模型判定。預設啟用語意候選，直接呼叫可傳 `semantic_evidence: false` 進行純字詞基準測試。
 
-回傳 `supported`、`partially_supported`、`uncertain` 或 `not_found_in_checked_content`，後者表示在指定範圍內未取得可提交判定的片段。只有書目的版本回傳不確定。若沒有相容索引或嵌入模型暫時無法使用，系統保留字詞比對並在判定依據中揭露語意候選狀態。
+回傳 `supported`、`partially_supported`、`uncertain` 或 `not_found_in_checked_content`，後者表示在指定範圍內未取得可提交判定的片段。只有書目的版本回傳不確定。 比對版次 literal-dense-candidates-v3 檢查片段能否佐證否定條件、各步驟及命中的相關文字。片段不足時會降低判定，basis 會說明原因。這項檢查使用單一片段，遇到跨段落或同義改寫仍需核對全篇。若沒有相容索引或嵌入模型暫時無法使用，系統保留字詞比對並在判定依據中揭露語意候選狀態。
 
 `GET /api/v1/patents/{document_id}/claims` 的 `referenced_claim_numbers` 列出正文中可核對的同版本援引項。支援明確的單項、列舉與區間表述。空陣列表示未擷取到符合規則的援引。`independent` 照錄來源 XML 標記，可能和正文中的援引並存。
 
