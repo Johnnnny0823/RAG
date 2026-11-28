@@ -31,6 +31,28 @@ npm run build --prefix apps/web
 
 測試輸入、資料庫及瀏覽器產物只在隔離環境。首次 Python 測試使用 Windows 的共用暫存路徑，因讀取權限失敗。改用隔離的 --basetemp 後，150 項通過、14 項 PostgreSQL 整合另跑。Ruff 格式與 lint、前端 lint 與正式建置均通過。 專用 patentscope_test 資料庫在埠 18287 通過 14 項 PostgreSQL 整合。隔離 Web 埠 18286 的桌面、平板與手機 Chromium 各通過官源流程及新增複合構想流程，共 6 項。
 
+## 第二階段官方擴充重現
+
+先用 [固定官方樣本](#自動建立固定官方樣本)建立專用 Compose 專案，並指定同一份下載快取。針對第 024019 期索引前 65 筆個案查閱官方清單。這批包括集成學習、半導體記憶體、馬達控制和機械加工文件，維持官方索引的原始順序。
+
+```powershell
+$cache = (Resolve-Path .patent-data/quality-fixture).Path
+$source = 'ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019'
+$compose = @('--env-file', '.env.example', '-p', 'patentscope-quality')
+$mount = $cache + ':/inputs'
+python -m services.ingestion.import_issue --index "$cache/index.xml" --index-source-url "$source/index.xml" --batch 024019 --manifest "$cache/index_all.xml" --manifest-url "$source/index_all.xml" --objects "$cache/objects" --limit 65 --verified-tipo --fetch-only
+python -m scripts.verify_tipo_snapshot evaluation/tipo_024019_expansion.json $cache
+$import = @('run', '--rm', '--no-deps', '-v', $mount, 'migrate', 'python', '-m', 'services.ingestion.import_issue', '--index', '/inputs/index.xml', '--index-source-url', "$source/index.xml", '--batch', '024019', '--manifest', '/inputs/index_all.xml', '--manifest-url', "$source/index_all.xml", '--objects', '/inputs/objects', '--limit', '65', '--verified-tipo', '--cache-only')
+docker compose @compose @import
+docker compose @compose @import
+docker compose @compose run --rm --no-deps migrate python -m services.retrieval.index_lexical
+docker compose @compose run --rm --no-deps migrate python -m services.retrieval.index_semantic --batch-size 24 --request-timeout 180
+```
+
+只在測試專案執行。驗證器會比對索引、清單、官方路徑及每份 XML 的 SHA-256。下載期間兩次 FTPS 425 經既有退避後恢復，65 份均成功取得。匯入的 65 份中，60 份可保存全文、5 份個案解析隔離且保留書目摘要。第二次匯入回傳 reused: true。兩種索引都覆蓋 160 個版本，新增 43 個全文版本、2,602 個詞彙索引片段及 2,635 筆向量。
+
+用 verify_document 從原件核對 202640439 的 16 項請求項及 98 段說明書、202640992 的 16 項及 54 段、202640842 的 24 項及 14 段。同源 Web API 以「弱分類器」搜尋全文，回傳 202640439。原有 I941082 仍只有請求項範圍。另以桌面 Chromium 驗證 202640439 的書目版及全文版各自可開啟，詳情顯示 16 項請求項、98 段說明書及個案官方查詢連結。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。

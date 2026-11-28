@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 第二階段擴充樣本、已知文件回找與延遲量測
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，特徵基準 6aeadfe。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 建立可重現的官方全文擴充樣本及四模式試點，診斷歷史延遲。
+- Files changed (with purpose): evaluation/tipo_024019_expansion.json 與 scripts/verify_tipo_snapshot.py 固定原件及重跑驗證。evaluation/tipo_known_items_pilot.json、scripts/evaluate_known_items.py、tests/test_known_items.py 固定目標版本、分離查詢集合和計分。更新 TESTING、PROGRESS、EVALUATION 與本節。
+- Database migrations added/applied: 無。隔離資料庫由 117 增為 160 個文件版本，新增 43 個全文及 2,635 筆向量。
+- API/Schema changes: 無。
+- Commands actually run and results: 固定 65 份 XML 校驗通過，篡改雜湊和來源時確實拒絕。兩次匯入第二次 reused: true。三筆新全文與官方檔逐項對照。新增全文以 Chromium 核對書目、全文、請求項與來源。已知文件兩組各 32 次，輸出 JSON、CSV 和 Markdown。EXPLAIN 七次與配對 HTTP／TLS 各八次已跑。六項相關單元測試通過。
+- Tests NOT run and reason: 未達 50 份與 200 筆，尚未跑大樣本正式驗收。未修改正式部署或跑遠端 CI。背景排隊時間與重排參數 A/B 待測。
+- Data sources checked (exact URL/date) and license/access notes: [官方資料集 15996](https://data.gov.tw/dataset/15996) 和 [固定 FTPS 清單與原件](../evaluation/tipo_024019_expansion.json)，2026-11-29。兩次 FTPS 425 已由既有退避重試恢復。60 份進全文、5 份個案保留書目並隔離 XML 解析。
+- Known bugs / risks / blockers: 詞彙基線對四類短自然語言改寫未命中指定文件。保留集混合加重排把兩筆移出首位。舊 HTTPS 秒級延遲未重現。實測支持錯誤已找到否定語句及複合條件各一案。
+- Decisions made (ADR links): 先用官源小樣本查核經過版本固定的回找。既有相關性初評及 34 組人工候選維持原狀。
+- Uncommitted changes / file ownership warnings: 原工作副本的匯入程式仍由原工作負責。基準及擴充各自以獨立測試專案使用專用資料庫。JSON 結果與測試憑證留在忽略的本機目錄。
+- Next 1–3 concrete actions: 強化否定與多條件引文驗證。擴充保留集與 ICT、半導體和機械案件。以開發集評估重排候選數。
+- Exact reproduction steps: 見 [官方擴充](TESTING.md#第二階段官方擴充重現)、[已知文件](EVALUATION.md#已知專利回找試點)及[延遲](EVALUATION.md#本機詞彙檢索的-http-與-tls-診斷)。
+
 ## 第二階段技術特徵拆解與隔離基準
 
 - Date/time (timezone): 2026-11-29（Asia/Taipei）。
