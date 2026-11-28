@@ -4,6 +4,7 @@ from uuid import uuid4
 
 import pytest
 
+from scripts.benchmark_lexical_exploration import query_variants
 from scripts.evaluate_known_items import (
     MODES,
     VARIANTS,
@@ -154,3 +155,15 @@ def test_shards_reject_gaps_overlaps_and_config_or_query_mismatches():
     invalid["runs"][0]["query"] = "altered"
     with pytest.raises(ValueError, match="identity"):
         merge_reports(dataset, "development", [first, invalid])
+
+
+def test_lexical_experiment_uses_adjacent_tokens_and_handles_a_single_token():
+    assert query_variants("alpha beta gamma") == {
+        "strict": "walpha & wbeta & wgamma",
+        "or": "walpha | wbeta | wgamma",
+        "pair": "(walpha & wbeta) | (wbeta & wgamma)",
+        "triplet": "(walpha & wbeta & wgamma)",
+    }
+    assert set(query_variants("quantum").values()) == {"wquantum"}
+    with pytest.raises(ValueError, match="no lexical tokens"):
+        query_variants("?!")
