@@ -64,6 +64,32 @@ python scripts/evaluate_citations.py --api http://127.0.0.1:18285
 
 本次六項支持案例與六段原文引文均通過。擴充語料上重跑既有桌面 Chromium 官源 PDF 案例，通過搜尋、引文、保存與下載。pytest 全套 160 通過，14 項為條件式跳過的 PostgreSQL 整合，另見第二階段獨立資料庫紀錄。對應單元測試涵蓋正向與反向否定、複合條件、無關引文和保留不確定判定。Official patent E2E 的 full 模式加入支持案例，失敗時保留 JSON；遠端尚未執行。
 
+## 完整已知文件分批與排隊量測
+
+使用 [第 024019 期擴充後](#第二階段官方擴充重現)的獨立 PostgreSQL，依 SETUP 設定 PG 與本機分析及嵌入模型。先前的試點報告仍保留，以下使用獨立的凍結資料：
+
+```powershell
+$data = 'evaluation/tipo_known_items_024019.json'
+$root = '.patent-data/quality-known-50'
+foreach ($split in @('development','holdout')) {
+  $count = if ($split -eq 'development') { 80 } else { 120 }
+  $parts = @()
+  for ($offset = 0; $offset -lt $count; $offset += 8) {
+    $folder = Join-Path $root ('{0}-{1:000}' -f $split, $offset)
+    if (!(Test-Path (Join-Path $folder 'known-items.md'))) {
+      python -m scripts.evaluate_known_items $data --split $split --offset $offset --limit 8 --output $folder
+      if ($LASTEXITCODE -ne 0) { throw 'Known-item shard failed' }
+    }
+    $parts += Join-Path $folder 'known-items.json'
+  }
+  python -m scripts.evaluate_known_items $data --split $split --output (Join-Path $root $split) --merge @parts
+  if ($LASTEXITCODE -ne 0) { throw 'Known-item merge failed' }
+}
+python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 3 --output .patent-data/quality-queue-diagnostics.json
+```
+
+每批先驗證快照，完成後輸出 JSON、CSV、Markdown。合併需要該集合完整的四種模式。用 --rerank-limit 4 測重排候選數時，另開輸出目錄且只使用開發集。背景基準用合成帳號測量，工作時間取自資料庫記錄，包含模型與保存，不含瀏覽器輪詢。輸出不含帳號、密碼、Token 或私人研究資料。另重跑官源版本切換，桌面、平板和手機 Chromium 共 3 項通過。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。

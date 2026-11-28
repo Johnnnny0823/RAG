@@ -1,0 +1,814 @@
+{
+  "dataset_id": "tipo-known-items-024019-v1",
+  "snapshot": {
+    "corpus_sha256": "95efe9465f3be456bf269eacf7898e01ead16f6a42214eb2e6f97a085688ef77",
+    "embedding": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "reranker": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "tokenizer": "han-bigram-v1",
+    "vector_pipeline": "patent-dense-v1",
+    "query_expansion": "sentence-expansion-v2",
+    "reranker_version": "ollama-listwise-v2"
+  },
+  "targets": [
+    {
+      "document_stage": "publication",
+      "publication_no": "202639085",
+      "document_sha256": "aa2e09f6e2ef0adba38a86b36008d86fc20e1c1467215d3d15672e15a99e08fe",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "以帶追蹤點的吸舌器配合色彩篩選和輪廓座標求舌頭位置",
+        "en": "Tongue position from color-filtered video and the contour of a marker on a suction tool",
+        "colloquial": "舌頭上放一個有記號的吸具，用影片中的顏色跟外框算舌頭移到哪裡",
+        "synonym": "舌肌影像色域分割與吸附式標記定位"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639093",
+      "document_sha256": "6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "限位引道送入針劑，偵測型式後把訊息傳給不同收存設備",
+        "en": "A guided conveyor identifies injection-item types and routes them to separate receiving units",
+        "colloquial": "把針劑放進有導槽的入口，機器辨認是哪種，再分到不同收納區",
+        "synonym": "針劑型態辨識連動多分流回收箱"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639195",
+      "document_sha256": "c3a00232e7c9138e653272c5c08063ce9074aa5f57003be8fde071bd169c214a",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "跑帶尾端的偏壓擋板開啟時觸發移位感測器",
+        "en": "A biased flap guarding the tail of a running belt trips a position sensor when opened",
+        "colloquial": "跑步帶後面有個會自己蓋回去的擋片，掀開就會觸發感測",
+        "synonym": "後滾筒防夾護門位置偵測"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639208",
+      "document_sha256": "439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "兩條原水管透過接頭併入濾心進水，其中一支路由控制器開關抽水",
+        "en": "Two raw-water branches feed a filter inlet through a common fitting, one with a switched pump",
+        "colloquial": "兩條進水管接到同一組濾心，有一路可以控制水泵啟停",
+        "synonym": "雙水源匯流與支管泵浦切換式飲水過濾"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639263",
+      "document_sha256": "b28e171f152ccd13021170dfb2b209e37704c1c9e71ccb80b3b8ec62b40590e1",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "控制器依觸點地圖讓兩根尖端作三維位移，並以影像監看基板",
+        "en": "Two welding tips move in three dimensions according to a contact map while a camera monitors the substrate",
+        "colloquial": "兩根焊針照著接點位置移動，鏡頭盯著針尖和板子",
+        "synonym": "雙移動探針的影像監視與接點座標焊接"
+      },
+      "topic": "manufacturing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639320",
+      "document_sha256": "2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "移動隔板位於上下模之間，雙真空罩密封後抽氣再合模",
+        "en": "Upper and lower vacuum hoods seal with an intermediate plate before evacuation and mold closing",
+        "colloquial": "上下模中間先插一片板，兩個罩子封住抽掉空氣後再壓合胚料",
+        "synonym": "雙罩真空抽氣與可移式中板的鞋材預成形"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639396",
+      "document_sha256": "75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "按壓機體讓紙匣露出底端，再用限位件把已貼附的一張與紙疊分開",
+        "en": "A press stroke exposes the bottom of a sheet magazine and retaining tabs separate one applied label",
+        "colloquial": "像蓋章一樣按一下，把最下面那張貼紙貼過去，其餘留在匣裡",
+        "synonym": "齒條紙匣按壓出標與底張止退分離"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639442",
+      "document_sha256": "dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "在排水合流後到調整槽之前用接觸式儀器量測水質以估算負荷",
+        "en": "An in-contact sensor estimates wastewater load downstream of stream confluence and upstream of the equalizing tank",
+        "colloquial": "好幾股廢水匯到一起之後、進調整槽之前先量水質，再算大概有多髒",
+        "synonym": "均化槽前混流監測與污染負荷推估"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639448",
+      "document_sha256": "cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 2,
+      "queries": {
+        "zh": "用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量",
+        "en": "Optical measurement of nitrogen in an equalization tank to calculate additive dosage",
+        "colloquial": "用光看污水裡有多少氮，再算要往槽裡加多少東西",
+        "synonym": "污水均化池的光學含氮監測與藥劑用量推算"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639611",
+      "document_sha256": "80a96fafeb07b88788200e3ec99ea76d5f946bd5124436cb0440130529246b13",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "含聚合性成分與能藉三重態消滅上轉換光子的粒子之可固化配方",
+        "en": "A curable formulation combines a polymerizable compound with triplet-triplet annihilation upconversion particles",
+        "colloquial": "把會把光轉成較高能量的細粒混進可聚合材料，找能用來固化的配方",
+        "synonym": "三重態湮滅光上轉換粒子輔助的聚合固化"
+      },
+      "topic": "materials"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639803",
+      "document_sha256": "3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "載體核心上的量子點外覆貼合層及具不規則表面的多孔擴光層",
+        "en": "Quantum dots on a carrier core are protected by a conformal layer and an irregular porous light-spreading layer",
+        "colloquial": "發光小粒黏在核心外面，先包一層保護膜再加一層有孔的散光材",
+        "synonym": "量子點雙層透光封裝與粗糙孔隙擴散"
+      },
+      "topic": "materials"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640025",
+      "document_sha256": "3183bc55c8bed634c1ec4b119758722308c3b6778c742f089ea736a2769d2f32",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "氣源連到真空模組、逆止閥與洩壓閥以切換壓力狀態",
+        "en": "A gas supply is plumbed with a vacuum generator, check valve and relief valve for pressure switching",
+        "colloquial": "同一氣路要能抽真空又能洩壓，用單向閥和洩放閥搭配",
+        "synonym": "帶止回與卸壓元件的氣動正負壓轉換"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640033",
+      "document_sha256": "4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "鑽入端附近的螺牙上有兩側帶凹部的凸座，凸座連著較薄翅片",
+        "en": "A raised boss on a screw thread near the drill tip has adjacent recesses and a thinner wing",
+        "colloquial": "自鑽螺絲尖端附近，多一塊厚凸台接薄翼，兩旁各有個凹口",
+        "synonym": "帶凹槽翼座與間隔補助螺牙的自鑽緊固件"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640089",
+      "document_sha256": "b9b144ab66f072b004dbd9cae262365c8231e4cd1bd5777352524d64b7a52ac1",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "在功能模組相反兩側各設金屬導熱件及和模組接觸的介面件",
+        "en": "A functional module transfers heat through contacts to metal conductors on two opposite sides",
+        "colloquial": "電子模組兩面都貼導熱介面，把熱分別帶到兩邊的金屬件",
+        "synonym": "雙側接觸式導熱路徑的電子模組散熱結構"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640128",
+      "document_sha256": "d82d11feacbceef9974eafe4e2191b2a616ab89778dc9d12bf97600196b4ec7a",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "正向和布魯斯特角斜向成像用於辨別透明層上下表面的缺陷",
+        "en": "Normal and Brewster-angle oblique imaging distinguish defects on the two faces of a transparent layer",
+        "colloquial": "透明片上的髒點可能在上面也可能在下面，用正拍和斜拍的影像分辨",
+        "synonym": "布儒斯特角偏振濾光的透明介面雙面瑕疵檢測"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640162",
+      "document_sha256": "cff4482a6b8e78a8db8aa5d59d04f42294470d4d6f74a9bd2a4241dd8752452c",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "兩個電容、三個開關與電感組成三五族場效電晶體的動態電阻測試電路",
+        "en": "A two-capacitor three-switch inductor circuit measures transient on-state resistance of a III-V FET",
+        "colloquial": "想量三五族電晶體切換後的導通阻值，搭配電感和兩顆電容來測",
+        "synonym": "三五族元件暫態導通阻抗量測用切換網路"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640273",
+      "document_sha256": "2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "面板背光的多層稜鏡中，第二層稜鏡頂角介於一百二十至一百七十度",
+        "en": "A display backlight stacks prism optics with the second prism layer having an apex angle between 120 and 170 degrees",
+        "colloquial": "背光板上疊了幾層稜鏡片，中間那層的三角尖角比較鈍",
+        "synonym": "導光板上方的多層增亮微稜鏡及第二層鈍角結構"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640295",
+      "document_sha256": "61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "低混濁度澄清顯影層覆於含染料顯影劑的微孔層之上",
+        "en": "A clear low-haze developer layer overlies a porous dye-developer layer in an imaging stack",
+        "colloquial": "成像片有兩層顯影料，一層是多孔的，上面再放一層比較透明的",
+        "synonym": "低霧度透明層與多孔染料顯色層的雙層成像堆疊"
+      },
+      "topic": "materials"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640421",
+      "document_sha256": "4d7e5ba3aab164d10509b38675cb6f5a94d0495305d2f0bba0c0b9efcf8ecb10",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "部署前專案整體風險符合門檻但個別程式無法立即修補時，應送期限性例外審核",
+        "en": "A release gate requests a time-limited security exception when an individual dependency cannot be patched promptly",
+        "colloquial": "整個上線專案分數過關，但有一個程式問題來不及修，要先審例外並設定期限",
+        "synonym": "雲端上線閘道的元件風險例外申請與追蹤"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640424",
+      "document_sha256": "344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "兩端分持資料與神經網路模型，將加雜訊及洗牌的中間結果交第三端做非線性運算",
+        "en": "Two parties holding data and a model submit masked shuffled intermediates to a third party for nonlinear neural computation",
+        "colloquial": "資料在一台、模型在另一台，中間值打亂加雜訊才交給第三台算",
+        "synonym": "分散式神經推論以置換掩蔽保障資料及模型隱私"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640439",
+      "document_sha256": "4820bbbfdb8d4b4d057e9f0119f1aa7b40f1ce391f560f3f6c4c83605ea8cb3c",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "多個從屬運算裝置各自用弱分類器判讀，再由主裝置匯整分類結果",
+        "en": "Distributed weak classifiers on separate computing nodes report predictions to a coordinating node",
+        "colloquial": "讓幾台小電腦各自判斷資料是哪一類，再交給一台主機合成結果",
+        "synonym": "邊緣節點弱分類預測與中央聚合"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640450",
+      "document_sha256": "9e11413be4fee4962cd364b8f4e00cdc9c00c9b6044a210254681123719ac7a2",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "管理端觸發復原請求，收到分散在電子裝置的多個配方片段後重建資訊",
+        "en": "A manager reconstructs formula data from a threshold number of fragments returned by networked devices",
+        "colloquial": "配方拆到不同裝置保存，要找回時只要收齊指定數量的碎片",
+        "synonym": "門檻式配方資訊重組與跨裝置片段保管"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640462",
+      "document_sha256": "55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "異常帳戶的交易位置若靠近監視器拍攝位置，延長該錄影保存期限",
+        "en": "Bank surveillance retention is extended for recordings geographically near transactions from accounts predicted to be anomalous",
+        "colloquial": "帳戶被判有問題後，把靠近它交易地點的錄影留久一點",
+        "synonym": "異常金融交易與鄰近監視畫面的地理關聯保存"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640463",
+      "document_sha256": "54d62b54f2b104304a4a4c516e694459e1f7f278d4567ffbfcbef01e528942b8",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "從活動資料產生問題、相近問法和共用答案，再整合使用者多題的回答",
+        "en": "Marketing activity data generates FAQ paraphrases and shared answers that are combined for multi-part questions",
+        "colloquial": "先拿活動資訊整理不同問法，客人一次問幾件事就合併回答",
+        "synonym": "活動知識庫問句擴增與多意圖客服答案整合"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640481",
+      "document_sha256": "192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "把施工區域參數建成三維模型，估出面積和材料後依施工條件計價",
+        "en": "A three-dimensional model yields surface area and material quantities for pricing waterproofing work",
+        "colloquial": "先把要做防水的地方畫成立體，再算做多大、用多少料和要花多少",
+        "synonym": "三維空間量體計算與防水工料報價"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640502",
+      "document_sha256": "54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "支付綁定時用帳號向信託端查契約的受益人識別資料，再決定是否接受",
+        "en": "A payment binding request retrieves the corresponding beneficiary identifier from the trust contract before approval",
+        "colloquial": "綁付款帳號前，先跟信託那端查是不是對得上真正的受益人",
+        "synonym": "付款工具綁定的信託契約受益人資料對照"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640503",
+      "document_sha256": "680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "行動裝置把業務與客戶的聲音轉成文本和語氣情緒，用兩者生成提示",
+        "en": "A mobile device derives transcript and customer emotion from a sales conversation to suggest a prompt",
+        "colloquial": "手機聽懂客戶說了什麼跟口氣如何，再提示業務員下一句可以說什麼",
+        "synonym": "話術支援結合語音轉寫與客戶韻律情感判斷"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640537",
+      "document_sha256": "9ba7780fcce48cbb6956f1472c42786fa7fe0b0f5e3a7e43badb37b2b559cb90",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "在人體解剖影像中將兩種像素區各向外膨脹，扣交集後找黏膜",
+        "en": "Two pixel-intensity regions in anatomical images are dilated and overlap is subtracted before mucosa identification",
+        "colloquial": "先把身體掃描圖裡兩個範圍往外放大，扣掉重疊的地方，再找黏膜",
+        "synonym": "黏膜分割使用雙區體素形態膨脹及交集排除"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640553",
+      "document_sha256": "58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "每格放置區底部設可偵測存放重量變化的秤，並與主機物品清單對照",
+        "en": "Individual locker bays weigh changes in stored items and compare them with an inventory transmitted by a host",
+        "colloquial": "櫃子的每個格子都能秤，放進去或拿出來就用重量變化跟清單核對",
+        "synonym": "逐格荷重感測連動中央品項資料庫的存取確認"
+      },
+      "topic": "information-systems"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640594",
+      "document_sha256": "97e38c136b001ab0cafc4bb513cbdefc0dd8c3c7652d4313b0e5ddda8be0ff55",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "用四分之一波長管圈定板上聲源，再用帶腔體的共鳴器縮小位置",
+        "en": "A quarter-wavelength pickup tube localizes circuit-board noise coarsely before a cavity resonator refines the location",
+        "colloquial": "先用一根特定長度的管找出電路板哪一帶在響，再換共鳴的探頭找準位置",
+        "synonym": "板級聲源兩階定位結合四分之一波長導音與腔體共振"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640616",
+      "document_sha256": "68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "快閃記憶體字線的錯誤位元率超過門檻時，由多階儲存改為單階",
+        "en": "Flash word lines switch from multilevel to single-level storage when the bit error rate crosses a threshold",
+        "colloquial": "如果快閃記憶體某條字線老是讀錯，就讓它每個單元存得簡單一點",
+        "synonym": "依 ECC 位元錯誤率將部分字線降階到 SLC"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640647",
+      "document_sha256": "7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "融合解剖與功能影像，對幾何輪廓及分佈輪廓交集進行定量",
+        "en": "Quantitative analysis is limited to the intersection of anatomical geometry and a functional image distribution",
+        "colloquial": "把身體構造圖和功能圖疊在一起，只對兩種輪廓重合的區域做定量",
+        "synonym": "解剖功能影像配準後以輪廓重疊區量化"
+      },
+      "topic": "applied-sensing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640674",
+      "document_sha256": "8d351758737208c7e1658b5d5eba12ac58b738cd7a01da22b84b016a28f27132",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "電路板的發光件被鍵帽下方的透光彈性件覆蓋",
+        "en": "A translucent elastic part between a keycap and circuit board covers the board-mounted light source",
+        "colloquial": "想讓按鍵亮起來，讓鍵帽下那個有彈性的透光零件罩住燈",
+        "synonym": "鍵帽下透光彈性介質包覆板載發光元件"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640841",
+      "document_sha256": "99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "輔助繞組充入儲能單元，並由並聯調壓元件供控制器操作電壓",
+        "en": "An auxiliary winding charges an energy store and a parallel regulator provides operating voltage for the converter controller",
+        "colloquial": "用變壓器額外一組線圈把電存起來，再調整電壓供控制晶片用",
+        "synonym": "切換供電控制器的附加繞組、儲能與並接穩壓"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640842",
+      "document_sha256": "d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流",
+        "en": "A four transistor bridge coupled to a motor winding with adjustable braking current",
+        "colloquial": "讓馬達停下來時，可以調整流過線圈用來制動的電流",
+        "synonym": "馬達繞組 H 橋驅動與可變制動電流"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640851",
+      "document_sha256": "1cd8a69245f5ed0fe59198ef57367ea5e1c1e9e3c9ebab2f1ef8e91748b9b068",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "三個印刷共振體各有開路段及兩個接地短路段，兩個箭頭形搭配一個T形",
+        "en": "Three planar resonators have open stubs and grounded shorted branches, arranged as two arrows and one T",
+        "colloquial": "把三組有接地端的導線印在板上，其中兩組像箭頭，另一組像英文字母T",
+        "synonym": "箭形與T形接地支節共振網路的平面濾波"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640966",
+      "document_sha256": "2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "晶片膠層的熱經填有導熱材料的貫穿孔傳到背面，背面接觸插槽散熱片",
+        "en": "Thermal vias link chip adhesive to a back-side layer that contacts a heat sink in a card slot",
+        "colloquial": "插卡上晶片的熱，透過板子裡填料的孔帶到插槽的金屬散熱片",
+        "synonym": "模組板背部散熱介面與填充導熱貫穿孔"
+      },
+      "topic": "manufacturing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640989",
+      "document_sha256": "b6bd80ef862a65ab35a46c6def48d8a33d6c92f11179ddba5a4916a11115bc86",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "撥叉轉開供料器鎖扣後，搬運件插入通槽與供料器一起移動",
+        "en": "A fork rotates a feeder latch to unlock it and a carrying member enters a through-slot for joint movement",
+        "colloquial": "先用叉子把供料器扣子轉開，再伸進它的槽把整個帶走",
+        "synonym": "供料單元的叉式釋鎖與穿槽搬運"
+      },
+      "topic": "manufacturing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640992",
+      "document_sha256": "2ae7a2fb4714f0a72384dede443aa21875a0cd0530dd7301ad7ad44fd51d429a",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "埋置字元線之間的位元線具有下層富矽的氮化鈦矽層",
+        "en": "A silicon-rich lower titanium silicon nitride layer in a bit line between buried word lines",
+        "colloquial": "兩條埋在基板的線中間拉出位元線，夾層下面的矽含量比較高",
+        "synonym": "埋入式字線間的導電堆疊使用矽含量不同的 TiSiN 上下層"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641028",
+      "document_sha256": "0795b04db33fa30c6b80e47760cfcc5ff2f50c023e598d3498aafb7e93a46137",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "接觸插塞及下電極之上的阻抗轉換層，帶含氧化釕的遮蓋層",
+        "en": "A resistance-switching layer above a bottom electrode and contact plug is capped with ruthenium dioxide",
+        "colloquial": "會變阻值的記憶層上面，蓋了一層含二氧化釕的薄膜",
+        "synonym": "RuO2帽層覆蓋阻變記憶堆疊"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641044",
+      "document_sha256": "a4258a00a3ed72d51c2b52772db04e062dd0faebedbb706f3cdbce21ab55f981",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "兩個閘極之間保留虛置閘，穿過介電層開口以源極電極連接",
+        "en": "A source electrode contacts a dummy gate between two actual gate structures through a dielectric opening",
+        "colloquial": "兩邊真閘門之間有一個虛閘，從上面打個孔把它接到源極",
+        "synonym": "閘間虛置電極以介電通孔接源極"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641045",
+      "document_sha256": "21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "接面場效區的下方摻雜濃度高於上方摻雜區",
+        "en": "In a junction field-effect region, a lower doped region has higher dopant concentration than an upper region",
+        "colloquial": "同一個接面場效區，上層摻得少、底下那層摻得多",
+        "synonym": "垂直濃度差的 JFET 通道雙層摻雜"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641098",
+      "document_sha256": "d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "井區內隔開的兩個源極汲極區上，部分覆有多層閘介電質",
+        "en": "A multilayer gate dielectric partially overlaps both separated source-drain regions in a well",
+        "colloquial": "同一個井裡分開的兩塊源汲極，上面有多層絕緣膜疊著蓋過去",
+        "synonym": "井區雙源汲端重疊的堆疊閘極絕緣層"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641133",
+      "document_sha256": "ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "發光高台與平台的表面覆有夾在絕緣層間的反射層，留高台出光口",
+        "en": "A reflector between insulating layers covers mesa and platform surfaces while leaving a mesa light-extraction aperture",
+        "colloquial": "高起來的發光區和旁邊平台都包反光結構，但高台要留出光的孔",
+        "synonym": "發光台面與基座的介電夾層反射及窗口出光"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641148",
+      "document_sha256": "bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "銀電極和鈍化層間的偶氮苯層隨受光狀態調整電極功函數",
+        "en": "An azobenzene layer between a silver electrode and passivation changes electrode work function with illumination in a perovskite cell",
+        "colloquial": "光照有變化時，電池的銀電極旁邊一層感光材料會調整它的功函數",
+        "synonym": "偶氮苯光響應界面調制鈣鈦礦電極功函數"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641169",
+      "document_sha256": "d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "電阻式記憶體區與對準區共同沉積下電極，移除對準區電極和介電層形成凹槽",
+        "en": "A bottom electrode is formed in memory and alignment regions then removed with dielectric in the alignment region to leave a recess",
+        "colloquial": "兩個區一起鍍底層電極，再把對位標記那區的膜挖掉做成槽",
+        "synonym": "阻變記憶製程中的下電極成膜與對位凹槽開挖"
+      },
+      "topic": "semiconductors"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641238",
+      "document_sha256": "c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "套在軸桿上的襯套以鍵接結構連接，軸桿底端安裝壓模",
+        "en": "A keyed connection couples a shaft with its surrounding sleeve and the shaft carries a press die at its end",
+        "colloquial": "壓頭裝在桿子底下，外面的套筒用一個鍵跟桿子接在一起",
+        "synonym": "軸套鍵結連接的端置壓合模具"
+      },
+      "topic": "manufacturing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641239",
+      "document_sha256": "3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "工件接觸承載器，環繞線圈感應加熱，噴嘴送冷卻氣體反覆循環",
+        "en": "A workpiece carrier is surrounded by an induction coil and alternates heating with gas-jet cooling",
+        "colloquial": "工件靠著載具，用外面線圈加熱，接著吹冷氣體降溫，一直輪流",
+        "synonym": "載具感應耦合與噴流對流冷卻的循環熱處理"
+      },
+      "topic": "manufacturing"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641358",
+      "document_sha256": "86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "基板周邊設兩層接合元件，上層包覆下層的頂面與一側面",
+        "en": "A peripheral bond has two layers, with the upper layer wrapping the top and one side of the lower layer",
+        "colloquial": "晶片基板邊邊拿來接合，第二層把第一層的上面和一個側邊都罩住",
+        "synonym": "基板邊緣雙層覆包式接合結構"
+      },
+      "topic": "electronics-and-mechanics"
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202641367",
+      "document_sha256": "63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "在玻璃基板邊側附近設內嵌止裂結構，表面配置增層線路",
+        "en": "A glass circuit substrate contains an embedded crack arrestor near a side surface and supports a build-up layer",
+        "colloquial": "玻璃線路板邊緣附近做一道擋裂結構，減少裂開時一路往裡跑",
+        "synonym": "玻璃核心側緣的裂紋阻隔與表面增層"
+      },
+      "topic": "manufacturing"
+    }
+  ]
+}

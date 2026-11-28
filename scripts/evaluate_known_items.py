@@ -13,6 +13,7 @@ from time import perf_counter
 from unittest.mock import patch
 
 from scripts.benchmark_model_usage import token_count
+from services.api import patents
 from services.api.db import engine
 from services.api.patents import (
     HybridSearchRequest,
@@ -25,10 +26,10 @@ from services.retrieval.embeddings import PIPELINE, LocalEmbeddingModel
 from services.retrieval.lexical import TOKENIZER_VERSION
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
 from services.retrieval.query_features import QUERY_EXPANSION_VERSION
-from services.retrieval.rerank import RERANK_VERSION
+from services.retrieval.rerank import RERANK_LIMIT, RERANK_VERSION
 
 MODES = ("keyword", "vector", "hybrid", "hybrid_rerank")
-VARIANTS = {"zh", "en", "colloquial", "synonym"}
+VARIANTS = ("zh", "en", "colloquial", "synonym")
 CORPUS_SQL = """
     SELECT d.id, a.application_no, d.publication_no, d.document_stage,
            d.source_hash AS document_sha256, d.parser_version,
@@ -95,10 +96,11 @@ def prepare_cases(dataset, rows, split):
         if applications.setdefault(application, target["split"]) != target["split"]:
             raise ValueError("The same application occurs in both splits")
         queries = target["queries"]
-        if queries.keys() != VARIANTS:
+        if queries.keys() != set(VARIANTS):
             raise ValueError(f"Four query styles required for {key[1]}")
         identifiers = (application, key[1], row["title_zh"], row["title_en"])
-        for style, query in queries.items():
+        for style in VARIANTS:
+            query = queries[style]
             clean = normalized(query)
             if not 1 <= len(query) <= 160 or not clean or clean in seen_queries:
                 raise ValueError(f"Invalid or duplicate {style} query for {key[1]}")
@@ -209,7 +211,13 @@ def summarize(runs):
     return summary
 
 
-def evaluate(dataset, split):
+def evaluate(dataset, split, *, offset=0, limit=None, rerank_limit=RERANK_LIMIT):
+    if offset < 0 or (limit is not None and limit < 1):
+        raise ValueError("Invalid query range")
+    if not 2 <= rerank_limit <= RERANK_LIMIT:
+        raise ValueError("Invalid rerank candidate limit")
+    if split != "development" and rerank_limit != RERANK_LIMIT:
+        raise ValueError("Rerank experiments must use the development split")
     embedding = LocalEmbeddingModel.from_env()
     reranker = LocalOllamaModel.from_env("ANALYSIS")
     embedding.verify_digest()
@@ -230,28 +238,105 @@ def evaluate(dataset, split):
             f"Benchmark snapshot differs from runtime: {json.dumps(config)}"
         )
     cases = prepare_cases(dataset, rows, split)
+    stop = len(cases) if limit is None else min(len(cases), offset + limit)
+    if offset >= stop:
+        raise ValueError("Query range is empty or starts outside the split")
     runs = []
-    for index, (target, target_id, style, query) in enumerate(cases, 1):
-        print(f"Evaluating {split} query {index}/{len(cases)}", flush=True)
-        for mode in MODES:
-            runs.append(
-                {
-                    "mode": mode,
-                    "style": style,
-                    "query": query,
-                    **{field: target[field] for field in VERSION_FIELDS},
-                    **run_case(mode, query, target_id),
-                }
-            )
+    with patch.object(patents, "RERANK_LIMIT", rerank_limit):
+        for index in range(offset, stop):
+            target, target_id, style, query = cases[index]
+            print(f"Evaluating {split} query {index + 1}/{len(cases)}", flush=True)
+            for mode in MODES:
+                runs.append(
+                    {
+                        "query_index": index,
+                        "mode": mode,
+                        "style": style,
+                        "query": query,
+                        **{field: target[field] for field in VERSION_FIELDS},
+                        **run_case(mode, query, target_id),
+                    }
+                )
     if fingerprint != corpus_sha(corpus_rows(embedding)):
         raise ValueError("Corpus or index coverage changed during evaluation")
     return {
-        "protocol": "known-item-v1",
+        "protocol": "known-item-v2",
         "split": split,
+        "query_range": [offset, stop],
+        "queries_in_split": len(cases),
+        "rerank_limit": rerank_limit,
         "dataset_sha256": digest(dataset),
         "snapshot": config,
         "documents": len(rows),
         "models": {"embedding": embedding.name, "reranker": reranker.name},
+        "summary": summarize(runs),
+        "runs": runs,
+    }
+
+
+def merge_reports(dataset, split, reports):
+    expected = [
+        {
+            "query_index": index,
+            "mode": mode,
+            "style": style,
+            "query": query,
+            **{field: target[field] for field in VERSION_FIELDS},
+        }
+        for index, (target, style, query) in enumerate(
+            (target, style, query)
+            for target in dataset["targets"]
+            if target["split"] == split
+            for style in VARIANTS
+            for query in (target["queries"][style],)
+        )
+        for mode in MODES
+    ]
+    if not expected or not reports:
+        raise ValueError("No expected queries or result shards")
+    expected_queries = len(expected) // len(MODES)
+    identity_fields = (
+        "protocol",
+        "split",
+        "dataset_sha256",
+        "snapshot",
+        "documents",
+        "models",
+        "queries_in_split",
+        "rerank_limit",
+    )
+    by_key = {}
+    reference = {key: reports[0][key] for key in identity_fields}
+    if (
+        reference["protocol"] != "known-item-v2"
+        or reference["split"] != split
+        or reference["dataset_sha256"] != digest(dataset)
+        or reference["snapshot"] != dataset["snapshot"]
+        or reference["queries_in_split"] != expected_queries
+    ):
+        raise ValueError("Result shards do not match the declared dataset or split")
+    for shard in reports:
+        if {key: shard[key] for key in identity_fields} != reference:
+            raise ValueError("Result shards have different evaluation configurations")
+        start, stop = shard["query_range"]
+        if not 0 <= start < stop <= expected_queries:
+            raise ValueError("Invalid shard query range")
+        identities = expected[start * len(MODES) : stop * len(MODES)]
+        if len(shard["runs"]) != len(identities):
+            raise ValueError("Shard contains incomplete or excess results")
+        for identity, row in zip(identities, shard["runs"], strict=True):
+            if any(row[field] != value for field, value in identity.items()):
+                raise ValueError("Shard result identity does not match the dataset")
+            key = (row["query_index"], row["mode"])
+            if key in by_key:
+                raise ValueError("Overlapping result shards")
+            by_key[key] = row
+    if len(by_key) != len(expected):
+        raise ValueError("Result shards do not cover the entire split")
+    runs = [by_key[(row["query_index"], row["mode"])] for row in expected]
+    return {
+        **reference,
+        "query_range": [0, expected_queries],
         "summary": summarize(runs),
         "runs": runs,
     }
@@ -263,6 +348,7 @@ def write_report(report, output):
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     fields = (
+        "query_index",
         "mode",
         "style",
         "query",
@@ -282,6 +368,7 @@ def write_report(report, output):
         "# 已知專利回找評估",
         "",
         f"集合 {report['split']} · 官方語料 {report['documents']} 個版本。",
+        f"查詢 {report['query_range'][0] + 1}–{report['query_range'][1]}／{report['queries_in_split']}，重排上限 {report['rerank_limit']}。",
         "此處量測指定文件版本的回找能力。延遲為本機 Python、資料庫與模型往返，未經 HTTP。",
         "失敗計為未命中。無法重排時仍保留融合順位，表列略過數。模型 token 與個別請求耗時見 JSON。",
         "",
@@ -303,13 +390,42 @@ def main():
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--split", choices=("development", "holdout"), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--offset", type=int, default=0, help="Zero-based query offset")
+    parser.add_argument("--limit", type=int, help="Maximum queries in this shard")
+    parser.add_argument(
+        "--rerank-limit", type=int, help="Candidate count for development experiments"
+    )
+    parser.add_argument(
+        "--merge",
+        nargs="+",
+        type=Path,
+        help="Merge complete non-overlapping JSON shards",
+    )
     args = parser.parse_args()
+    if args.merge and (
+        args.offset or args.limit is not None or args.rerank_limit is not None
+    ):
+        parser.error("Merge cannot be combined with query range or rerank options")
     if args.output.exists():
         parser.error("Output directory already exists")
     try:
-        report = evaluate(
-            json.loads(args.dataset.read_text(encoding="utf-8")), args.split
-        )
+        dataset = json.loads(args.dataset.read_text(encoding="utf-8"))
+        if args.merge:
+            report = merge_reports(
+                dataset,
+                args.split,
+                [json.loads(path.read_text(encoding="utf-8")) for path in args.merge],
+            )
+        else:
+            report = evaluate(
+                dataset,
+                args.split,
+                offset=args.offset,
+                limit=args.limit,
+                rerank_limit=RERANK_LIMIT
+                if args.rerank_limit is None
+                else args.rerank_limit,
+            )
         write_report(report, args.output)
     except (OSError, KeyError, ValueError, LocalModelError) as error:
         parser.exit(1, f"{error}\n")

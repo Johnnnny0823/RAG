@@ -5,7 +5,11 @@ from uuid import uuid4
 import pytest
 
 from scripts.evaluate_known_items import (
+    MODES,
+    VARIANTS,
     VERSION_FIELDS,
+    digest,
+    merge_reports,
     prepare_cases,
     rank_of,
     summarize,
@@ -95,3 +99,58 @@ def test_known_item_uses_exact_version_and_keeps_failed_cases_in_denominator():
     assert score["hit_at_5"] == score["hit_at_10"] == 0.5
     assert score["mrr_at_100"] == 0.25
     assert score["failed"] == 1 and score["p50_ms"] == 60 and score["p95_ms"] == 90
+
+
+def test_shards_reject_gaps_overlaps_and_config_or_query_mismatches():
+    target, _ = target_pair("123456789", "113109735", "development")
+    target["queries"] = dict(reversed(list(target["queries"].items())))
+    dataset = {"targets": [target], "snapshot": {"corpus_sha256": "pinned"}}
+    identity = {
+        "protocol": "known-item-v2",
+        "split": "development",
+        "dataset_sha256": digest(dataset),
+        "snapshot": dataset["snapshot"],
+        "documents": 1,
+        "models": {},
+        "queries_in_split": 4,
+        "rerank_limit": 8,
+    }
+
+    def shard(start, end):
+        return {
+            **identity,
+            "query_range": [start, end],
+            "runs": [
+                {
+                    "query_index": i,
+                    "mode": mode,
+                    "style": VARIANTS[i],
+                    "query": target["queries"][VARIANTS[i]],
+                    **{field: target[field] for field in VERSION_FIELDS},
+                    "rank": 1,
+                    "elapsed_ms": 10,
+                    "calls": [],
+                    "status": "ok",
+                }
+                for i in range(start, end)
+                for mode in MODES
+            ],
+        }
+
+    first, second = shard(0, 2), shard(2, 4)
+    merged = merge_reports(dataset, "development", [second, first])
+    assert merged["query_range"] == [0, 4]
+    assert [run["query_index"] for run in merged["runs"]] == [0] * 4 + [1] * 4 + [
+        2
+    ] * 4 + [3] * 4
+    assert all(result["cases"] == 4 for result in merged["summary"].values())
+    with pytest.raises(ValueError, match="entire split"):
+        merge_reports(dataset, "development", [first])
+    with pytest.raises(ValueError, match="Overlapping"):
+        merge_reports(dataset, "development", [first, first, second])
+    with pytest.raises(ValueError, match="different evaluation configurations"):
+        merge_reports(dataset, "development", [first, dict(second, rerank_limit=4)])
+    invalid = deepcopy(second)
+    invalid["runs"][0]["query"] = "altered"
+    with pytest.raises(ValueError, match="identity"):
+        merge_reports(dataset, "development", [first, invalid])

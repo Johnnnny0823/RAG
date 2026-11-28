@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 第二階段完整回找資料與排隊量測
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 e043fe2。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 固定 50 個官方全文及 200 筆查詢，提供可分批執行與嚴格合併的評估，以及完成背景工作延遲診斷。
+- Files changed (with purpose): evaluation/tipo_known_items_024019.json、scripts/evaluate_known_items.py、tests/test_known_items.py、scripts/benchmark_search_queue.py 及四份進度文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 從隔離 API 的 60 個現有全文選取 50 個，所有版本和查詢通過分組與識別碼檢查。Pytest 三項分批相關測試通過。排隊測試 15 筆均成功，桌面／平板／手機 Chromium 官源版本切換 3 項通過。
+- Tests NOT run and reason: 四模式全量執行中，完整集合報告尚未可用。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 從先前核對的 [TIPO 第 024019 期原件快照](../evaluation/tipo_024019_expansion.json)及隔離 API 讀取正式文件與請求項。
+- Known bugs / risks / blockers: 運行時間主要受本機 CPU 重排限制，歷史 HTTPS 同步秒級延遲仍未重現。
+- Decisions made (ADR links): 每份四種改寫；依申請案切分，使用 20 份開發和 30 份保留。每八筆落盤，只有完整範圍可彙總。已測的四筆試點保留原本分配。
+- Uncommitted changes / file ownership warnings: 輸出與執行日誌在忽略的 .patent-data 路徑。跑批期間保持檢索實作、模型設定及本機索引固定。
+- Next 1–3 concrete actions: 等待隔離環境全量執行並核對兩個合併報告。先用開發集讀取 4／8 候選重排 A/B，再決定後續設定。補驗遠端流程。
+- Exact reproduction steps: 見 [完整已知文件分批與排隊量測](TESTING.md#完整已知文件分批與排隊量測)。本機執行中可讀 .patent-data/quality-known-50.log。
+
+
 ## 第二階段官源證據支持回歸
 
 - Date/time (timezone): 2026-11-29（Asia/Taipei）。
