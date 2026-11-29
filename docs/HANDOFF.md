@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 第二階段工程驗收
+
+- Date/time (timezone): Asia/Taipei，驗收日期以本次 Git 提交為準。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，報告提交基準 `8304dfa`，第二階段開發基準 `4045a91`。
+- Current milestone and status: 第二階段工程驗收 DONE。原 M5 人工評估 IN_PROGRESS。
+- Goal of this session: 重建、核對並發布全量已知文件回找結果，確認官方完整瀏覽器流程。
+- Files changed (with purpose): `evaluation/reports/tipo-024019-v1/` 為兩集合的六份報告，`PROGRESS.md`、`TESTING.md`、`EVALUATION.md` 與本交接記載驗收結果。
+- Database migrations added/applied: 本次報告核對無遷移。評估快照含 160 個官方版本及 4,259 筆向量。
+- API/Schema changes: 本次報告核對無。
+- Commands actually run and results: 用 `scripts.evaluate_known_items.merge_reports` 重建 25 批、800 筆，重建報告與發布檔逐位元組相同。無失敗或略過。[一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46179870364) 與 [Official patent E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46178604736) 均成功。後者驗證實際取件與索引、引文支持程度、版本切換、研究歷史及私人報告。
+- Tests NOT run and reason: 官源工作本次未選額外的公報原件 PDF 取件。人工複核依既有決定留待辦，候選池未修改。
+- Data sources checked (exact URL/date) and license/access notes: 使用 [TIPO 發明公開說明書第 024019 期](https://data.gov.tw/dataset/15996) 的固定來源及現有官源索引，來源日期與條款見 [DATA_SOURCES.md](DATA_SOURCES.md)。
+- Known bugs / risks / blockers: 現行嚴格詞彙條件在保留集前十命中 0／120。重排首位低於未重排混合，P95 約 22.47 秒。測試快照只覆蓋有限領域及版本。
+- Decisions made (ADR links): 詞彙回退保留為離線實驗，重排保留原八候選基線。成果存放 Git 分支供審查。
+- Uncommitted changes / file ownership warnings: 25 批原始結果及模型日誌留在本機隔離資料目錄。Git 報告只有公開樣本衍生的查詢和結果。
+- Next 1–3 concrete actions: 用更大固定官源快照驗證詞彙回退與融合。為重排建立啟用門檻。待技術複核者可用時獨立完成 34 組候選。
+- Exact reproduction steps: [分批與合併](TESTING.md#完整已知文件分批與排隊量測)、[結果與三種輸出](EVALUATION.md#已知專利-50-份與背景工作時間)。
+
 ## 第二階段詞彙實驗與保留集設定
 
 - Date/time (timezone): 2026-11-29（Asia/Taipei）。

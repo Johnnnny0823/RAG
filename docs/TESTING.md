@@ -62,7 +62,7 @@ python scripts/evaluate_citations.py --api http://127.0.0.1:18285 --support-case
 python scripts/evaluate_citations.py --api http://127.0.0.1:18285
 ```
 
-本次六項支持案例與六段原文引文均通過。擴充語料上重跑既有桌面 Chromium 官源 PDF 案例，通過搜尋、引文、保存與下載。pytest 全套 160 通過，14 項為條件式跳過的 PostgreSQL 整合，另見第二階段獨立資料庫紀錄。對應單元測試涵蓋正向與反向否定、複合條件、無關引文和保留不確定判定。Official patent E2E 的 full 模式加入支持案例，失敗時保留 JSON；遠端尚未執行。
+本次六項支持案例與六段原文引文均通過。擴充語料上重跑既有桌面 Chromium 官源 PDF 案例，通過搜尋、引文、保存與下載。pytest 全套 160 通過，14 項為條件式跳過的 PostgreSQL 整合，另見第二階段獨立資料庫紀錄。對應單元測試涵蓋正向與反向否定、複合條件、無關引文和保留不確定判定。Official patent E2E 的 full 模式加入支持案例，失敗時保留 JSON；已在 [GitHub 官方完整工作流程](https://github.com/Johnnnny0823/RAG/actions/runs/46178604736)（712cbea）通過。工作流程涵蓋實際 TIPO 取件、索引、證據支持、工作台與私人 PDF。選用的公報原件 PDF 測試未在本次遠端執行。[一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46179870364)（8304dfa）也已通過。
 
 ## 完整已知文件分批與排隊量測
 
@@ -88,7 +88,7 @@ foreach ($split in @('development','holdout')) {
 python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 3 --output .patent-data/quality-queue-diagnostics.json
 ```
 
-每批先驗證快照，完成後輸出 JSON、CSV、Markdown。合併需要該集合完整的四種模式。用 --rerank-limit 4 測重排候選數時，另開輸出目錄且只使用開發集。背景基準用合成帳號測量，工作時間取自資料庫記錄，包含模型與保存，不含瀏覽器輪詢。輸出不含帳號、密碼、Token 或私人研究資料。另重跑官源版本切換，桌面、平板和手機 Chromium 共 3 項通過。
+25 批實際完成。重新合併開發集 10 批與保留集 15 批，分別核對 320 與 480 筆記錄，無失敗或略過。以程式從相同分批 JSON 重建報告，與發布的 [JSON、CSV、Markdown](EVALUATION.md#已知專利-50-份與背景工作時間) 逐位元組一致。每批先驗證快照，完成後輸出 JSON、CSV、Markdown。合併需要該集合完整的四種模式。用 --rerank-limit 4 測重排候選數時，另開輸出目錄且只使用開發集。背景基準用合成帳號測量，工作時間取自資料庫記錄，包含模型與保存，不含瀏覽器輪詢。輸出不含帳號、密碼、Token 或私人研究資料。另重跑官源版本切換，桌面、平板和手機 Chromium 共 3 項通過。
 
 ### 詞彙條件試驗
 

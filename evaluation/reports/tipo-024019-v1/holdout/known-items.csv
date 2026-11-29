@@ -1,0 +1,481 @@
+﻿query_index,mode,style,query,document_stage,publication_no,document_sha256,parser_version,content_scope,status,rank,candidates,elapsed_ms
+0,keyword,zh,限位引道送入針劑，偵測型式後把訊息傳給不同收存設備,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,,0,49.67
+0,vector,zh,限位引道送入針劑，偵測型式後把訊息傳給不同收存設備,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,100,498.03
+0,hybrid,zh,限位引道送入針劑，偵測型式後把訊息傳給不同收存設備,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,71,485.66
+0,hybrid_rerank,zh,限位引道送入針劑，偵測型式後把訊息傳給不同收存設備,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,71,20847.97
+1,keyword,en,A guided conveyor identifies injection-item types and routes them to separate receiving units,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,,0,43.58
+1,vector,en,A guided conveyor identifies injection-item types and routes them to separate receiving units,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,100,595.78
+1,hybrid,en,A guided conveyor identifies injection-item types and routes them to separate receiving units,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,69,606.89
+1,hybrid_rerank,en,A guided conveyor identifies injection-item types and routes them to separate receiving units,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,69,21469.15
+2,keyword,colloquial,把針劑放進有導槽的入口，機器辨認是哪種，再分到不同收納區,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,,0,48.11
+2,vector,colloquial,把針劑放進有導槽的入口，機器辨認是哪種，再分到不同收納區,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,100,641.82
+2,hybrid,colloquial,把針劑放進有導槽的入口，機器辨認是哪種，再分到不同收納區,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,69,758.18
+2,hybrid_rerank,colloquial,把針劑放進有導槽的入口，機器辨認是哪種，再分到不同收納區,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,69,22540.2
+3,keyword,synonym,針劑型態辨識連動多分流回收箱,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,,0,47.05
+3,vector,synonym,針劑型態辨識連動多分流回收箱,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,100,592.48
+3,hybrid,synonym,針劑型態辨識連動多分流回收箱,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,73,705.46
+3,hybrid_rerank,synonym,針劑型態辨識連動多分流回收箱,publication,202639093,6e55938fac9d0d7a8c7228406ad6a908337f744552ede96ed575387f020bebcf,tipo-issue-1,fulltext,ok,1,73,21531.98
+4,keyword,zh,兩條原水管透過接頭併入濾心進水，其中一支路由控制器開關抽水,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,,0,66.41
+4,vector,zh,兩條原水管透過接頭併入濾心進水，其中一支路由控制器開關抽水,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,100,677.62
+4,hybrid,zh,兩條原水管透過接頭併入濾心進水，其中一支路由控制器開關抽水,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,73,635.32
+4,hybrid_rerank,zh,兩條原水管透過接頭併入濾心進水，其中一支路由控制器開關抽水,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,3,73,19815.54
+5,keyword,en,"Two raw-water branches feed a filter inlet through a common fitting, one with a switched pump",publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,,0,64.55
+5,vector,en,"Two raw-water branches feed a filter inlet through a common fitting, one with a switched pump",publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,100,605.38
+5,hybrid,en,"Two raw-water branches feed a filter inlet through a common fitting, one with a switched pump",publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,74,634.66
+5,hybrid_rerank,en,"Two raw-water branches feed a filter inlet through a common fitting, one with a switched pump",publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,2,74,20782.87
+6,keyword,colloquial,兩條進水管接到同一組濾心，有一路可以控制水泵啟停,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,,0,53.71
+6,vector,colloquial,兩條進水管接到同一組濾心，有一路可以控制水泵啟停,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,100,674.07
+6,hybrid,colloquial,兩條進水管接到同一組濾心，有一路可以控制水泵啟停,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,75,688.5
+6,hybrid_rerank,colloquial,兩條進水管接到同一組濾心，有一路可以控制水泵啟停,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,75,20565.62
+7,keyword,synonym,雙水源匯流與支管泵浦切換式飲水過濾,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,,0,48.61
+7,vector,synonym,雙水源匯流與支管泵浦切換式飲水過濾,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,100,636.45
+7,hybrid,synonym,雙水源匯流與支管泵浦切換式飲水過濾,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,72,689.15
+7,hybrid_rerank,synonym,雙水源匯流與支管泵浦切換式飲水過濾,publication,202639208,439427e53e1415dfe81141c75adfca84ece81c929c6e255bbdb26f1311555319,tipo-issue-1,fulltext,ok,1,72,22641.05
+8,keyword,zh,移動隔板位於上下模之間，雙真空罩密封後抽氣再合模,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,,0,41.27
+8,vector,zh,移動隔板位於上下模之間，雙真空罩密封後抽氣再合模,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,100,577.13
+8,hybrid,zh,移動隔板位於上下模之間，雙真空罩密封後抽氣再合模,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,70,560.08
+8,hybrid_rerank,zh,移動隔板位於上下模之間，雙真空罩密封後抽氣再合模,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,2,70,22591.6
+9,keyword,en,Upper and lower vacuum hoods seal with an intermediate plate before evacuation and mold closing,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,,0,66.55
+9,vector,en,Upper and lower vacuum hoods seal with an intermediate plate before evacuation and mold closing,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,100,691.14
+9,hybrid,en,Upper and lower vacuum hoods seal with an intermediate plate before evacuation and mold closing,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,72,767.45
+9,hybrid_rerank,en,Upper and lower vacuum hoods seal with an intermediate plate before evacuation and mold closing,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,6,72,22795.37
+10,keyword,colloquial,上下模中間先插一片板，兩個罩子封住抽掉空氣後再壓合胚料,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,,0,49.75
+10,vector,colloquial,上下模中間先插一片板，兩個罩子封住抽掉空氣後再壓合胚料,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,100,641.8
+10,hybrid,colloquial,上下模中間先插一片板，兩個罩子封住抽掉空氣後再壓合胚料,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,72,690.64
+10,hybrid_rerank,colloquial,上下模中間先插一片板，兩個罩子封住抽掉空氣後再壓合胚料,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,72,21767.55
+11,keyword,synonym,雙罩真空抽氣與可移式中板的鞋材預成形,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,,0,41.26
+11,vector,synonym,雙罩真空抽氣與可移式中板的鞋材預成形,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,100,675.0
+11,hybrid,synonym,雙罩真空抽氣與可移式中板的鞋材預成形,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,71,687.21
+11,hybrid_rerank,synonym,雙罩真空抽氣與可移式中板的鞋材預成形,publication,202639320,2533575116022f2e71b4de5a098bc4a6ee3b21f5f8545a38ac0a648591dcdab5,tipo-issue-1,fulltext,ok,1,71,21419.36
+12,keyword,zh,按壓機體讓紙匣露出底端，再用限位件把已貼附的一張與紙疊分開,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,,0,50.13
+12,vector,zh,按壓機體讓紙匣露出底端，再用限位件把已貼附的一張與紙疊分開,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,100,698.7
+12,hybrid,zh,按壓機體讓紙匣露出底端，再用限位件把已貼附的一張與紙疊分開,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,69,712.02
+12,hybrid_rerank,zh,按壓機體讓紙匣露出底端，再用限位件把已貼附的一張與紙疊分開,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,69,22406.82
+13,keyword,en,A press stroke exposes the bottom of a sheet magazine and retaining tabs separate one applied label,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,,0,51.14
+13,vector,en,A press stroke exposes the bottom of a sheet magazine and retaining tabs separate one applied label,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,100,662.21
+13,hybrid,en,A press stroke exposes the bottom of a sheet magazine and retaining tabs separate one applied label,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,65,722.74
+13,hybrid_rerank,en,A press stroke exposes the bottom of a sheet magazine and retaining tabs separate one applied label,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,65,21896.83
+14,keyword,colloquial,像蓋章一樣按一下，把最下面那張貼紙貼過去，其餘留在匣裡,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,,0,42.45
+14,vector,colloquial,像蓋章一樣按一下，把最下面那張貼紙貼過去，其餘留在匣裡,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,100,644.99
+14,hybrid,colloquial,像蓋章一樣按一下，把最下面那張貼紙貼過去，其餘留在匣裡,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,70,676.75
+14,hybrid_rerank,colloquial,像蓋章一樣按一下，把最下面那張貼紙貼過去，其餘留在匣裡,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,70,20784.07
+15,keyword,synonym,齒條紙匣按壓出標與底張止退分離,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,,0,50.19
+15,vector,synonym,齒條紙匣按壓出標與底張止退分離,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,100,654.66
+15,hybrid,synonym,齒條紙匣按壓出標與底張止退分離,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,71,684.83
+15,hybrid_rerank,synonym,齒條紙匣按壓出標與底張止退分離,publication,202639396,75b8e59c27f88cef1a212fce8eb8b3a6e6ae16b847b0434e14535cb223b7ea06,tipo-issue-1,fulltext,ok,1,71,21502.45
+16,keyword,zh,在排水合流後到調整槽之前用接觸式儀器量測水質以估算負荷,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,,0,49.72
+16,vector,zh,在排水合流後到調整槽之前用接觸式儀器量測水質以估算負荷,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,100,633.95
+16,hybrid,zh,在排水合流後到調整槽之前用接觸式儀器量測水質以估算負荷,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,69,580.72
+16,hybrid_rerank,zh,在排水合流後到調整槽之前用接觸式儀器量測水質以估算負荷,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,69,21105.57
+17,keyword,en,An in-contact sensor estimates wastewater load downstream of stream confluence and upstream of the equalizing tank,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,,0,50.49
+17,vector,en,An in-contact sensor estimates wastewater load downstream of stream confluence and upstream of the equalizing tank,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,100,649.31
+17,hybrid,en,An in-contact sensor estimates wastewater load downstream of stream confluence and upstream of the equalizing tank,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,66,674.01
+17,hybrid_rerank,en,An in-contact sensor estimates wastewater load downstream of stream confluence and upstream of the equalizing tank,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,66,20440.79
+18,keyword,colloquial,好幾股廢水匯到一起之後、進調整槽之前先量水質，再算大概有多髒,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,,0,32.78
+18,vector,colloquial,好幾股廢水匯到一起之後、進調整槽之前先量水質，再算大概有多髒,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,100,567.82
+18,hybrid,colloquial,好幾股廢水匯到一起之後、進調整槽之前先量水質，再算大概有多髒,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,74,636.27
+18,hybrid_rerank,colloquial,好幾股廢水匯到一起之後、進調整槽之前先量水質，再算大概有多髒,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,5,74,20745.34
+19,keyword,synonym,均化槽前混流監測與污染負荷推估,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,,0,50.38
+19,vector,synonym,均化槽前混流監測與污染負荷推估,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,100,591.3
+19,hybrid,synonym,均化槽前混流監測與污染負荷推估,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,67,699.15
+19,hybrid_rerank,synonym,均化槽前混流監測與污染負荷推估,publication,202639442,dd1047b62104f617c9dd17af4e4d1fd65fa6729058fa7c69bfaac6b40a692db7,tipo-issue-1,fulltext,ok,1,67,20921.85
+20,keyword,zh,用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,,0,48.77
+20,vector,zh,用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,100,670.05
+20,hybrid,zh,用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,70,728.49
+20,hybrid_rerank,zh,用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,70,19620.4
+21,keyword,en,Optical measurement of nitrogen in an equalization tank to calculate additive dosage,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,,0,57.12
+21,vector,en,Optical measurement of nitrogen in an equalization tank to calculate additive dosage,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,100,750.51
+21,hybrid,en,Optical measurement of nitrogen in an equalization tank to calculate additive dosage,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,64,653.29
+21,hybrid_rerank,en,Optical measurement of nitrogen in an equalization tank to calculate additive dosage,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,64,20162.41
+22,keyword,colloquial,用光看污水裡有多少氮，再算要往槽裡加多少東西,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,,0,68.06
+22,vector,colloquial,用光看污水裡有多少氮，再算要往槽裡加多少東西,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,100,652.45
+22,hybrid,colloquial,用光看污水裡有多少氮，再算要往槽裡加多少東西,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,70,717.68
+22,hybrid_rerank,colloquial,用光看污水裡有多少氮，再算要往槽裡加多少東西,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,70,21524.54
+23,keyword,synonym,污水均化池的光學含氮監測與藥劑用量推算,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,,0,73.43
+23,vector,synonym,污水均化池的光學含氮監測與藥劑用量推算,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,100,614.42
+23,hybrid,synonym,污水均化池的光學含氮監測與藥劑用量推算,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,68,670.33
+23,hybrid_rerank,synonym,污水均化池的光學含氮監測與藥劑用量推算,publication,202639448,cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53,tipo-issue-1,fulltext,ok,1,68,22248.34
+24,keyword,zh,載體核心上的量子點外覆貼合層及具不規則表面的多孔擴光層,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,,0,20.75
+24,vector,zh,載體核心上的量子點外覆貼合層及具不規則表面的多孔擴光層,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,100,560.93
+24,hybrid,zh,載體核心上的量子點外覆貼合層及具不規則表面的多孔擴光層,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,71,581.67
+24,hybrid_rerank,zh,載體核心上的量子點外覆貼合層及具不規則表面的多孔擴光層,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,71,20816.14
+25,keyword,en,Quantum dots on a carrier core are protected by a conformal layer and an irregular porous light-spreading layer,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,,0,41.81
+25,vector,en,Quantum dots on a carrier core are protected by a conformal layer and an irregular porous light-spreading layer,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,100,660.75
+25,hybrid,en,Quantum dots on a carrier core are protected by a conformal layer and an irregular porous light-spreading layer,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,70,677.93
+25,hybrid_rerank,en,Quantum dots on a carrier core are protected by a conformal layer and an irregular porous light-spreading layer,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,70,21393.31
+26,keyword,colloquial,發光小粒黏在核心外面，先包一層保護膜再加一層有孔的散光材,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,,0,41.73
+26,vector,colloquial,發光小粒黏在核心外面，先包一層保護膜再加一層有孔的散光材,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,100,618.5
+26,hybrid,colloquial,發光小粒黏在核心外面，先包一層保護膜再加一層有孔的散光材,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,72,654.91
+26,hybrid_rerank,colloquial,發光小粒黏在核心外面，先包一層保護膜再加一層有孔的散光材,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,2,72,19876.02
+27,keyword,synonym,量子點雙層透光封裝與粗糙孔隙擴散,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,,0,42.86
+27,vector,synonym,量子點雙層透光封裝與粗糙孔隙擴散,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,100,666.02
+27,hybrid,synonym,量子點雙層透光封裝與粗糙孔隙擴散,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,71,706.37
+27,hybrid_rerank,synonym,量子點雙層透光封裝與粗糙孔隙擴散,publication,202639803,3c30cd4f7d299dfb803a3adb8b439a5c3fa4da07ad28f1cadfcbd8cb8928c059,tipo-issue-1,fulltext,ok,1,71,18961.21
+28,keyword,zh,鑽入端附近的螺牙上有兩側帶凹部的凸座，凸座連著較薄翅片,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,,0,71.36
+28,vector,zh,鑽入端附近的螺牙上有兩側帶凹部的凸座，凸座連著較薄翅片,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,100,693.26
+28,hybrid,zh,鑽入端附近的螺牙上有兩側帶凹部的凸座，凸座連著較薄翅片,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,76,654.04
+28,hybrid_rerank,zh,鑽入端附近的螺牙上有兩側帶凹部的凸座，凸座連著較薄翅片,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,76,20312.73
+29,keyword,en,A raised boss on a screw thread near the drill tip has adjacent recesses and a thinner wing,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,,0,43.79
+29,vector,en,A raised boss on a screw thread near the drill tip has adjacent recesses and a thinner wing,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,100,653.94
+29,hybrid,en,A raised boss on a screw thread near the drill tip has adjacent recesses and a thinner wing,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,73,720.58
+29,hybrid_rerank,en,A raised boss on a screw thread near the drill tip has adjacent recesses and a thinner wing,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,73,23374.08
+30,keyword,colloquial,自鑽螺絲尖端附近，多一塊厚凸台接薄翼，兩旁各有個凹口,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,,0,49.75
+30,vector,colloquial,自鑽螺絲尖端附近，多一塊厚凸台接薄翼，兩旁各有個凹口,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,100,689.78
+30,hybrid,colloquial,自鑽螺絲尖端附近，多一塊厚凸台接薄翼，兩旁各有個凹口,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,75,666.04
+30,hybrid_rerank,colloquial,自鑽螺絲尖端附近，多一塊厚凸台接薄翼，兩旁各有個凹口,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,75,20695.66
+31,keyword,synonym,帶凹槽翼座與間隔補助螺牙的自鑽緊固件,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,,0,51.2
+31,vector,synonym,帶凹槽翼座與間隔補助螺牙的自鑽緊固件,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,100,655.0
+31,hybrid,synonym,帶凹槽翼座與間隔補助螺牙的自鑽緊固件,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,72,706.2
+31,hybrid_rerank,synonym,帶凹槽翼座與間隔補助螺牙的自鑽緊固件,publication,202640033,4a72fd5cfbc9895cd2cf1c2b9ed595004be54f799bd2de3e3998284e444c2a60,tipo-issue-1,fulltext,ok,1,72,22474.05
+32,keyword,zh,面板背光的多層稜鏡中，第二層稜鏡頂角介於一百二十至一百七十度,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,,0,63.2
+32,vector,zh,面板背光的多層稜鏡中，第二層稜鏡頂角介於一百二十至一百七十度,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,100,528.94
+32,hybrid,zh,面板背光的多層稜鏡中，第二層稜鏡頂角介於一百二十至一百七十度,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,71,501.37
+32,hybrid_rerank,zh,面板背光的多層稜鏡中，第二層稜鏡頂角介於一百二十至一百七十度,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,2,71,18997.29
+33,keyword,en,A display backlight stacks prism optics with the second prism layer having an apex angle between 120 and 170 degrees,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,,0,37.71
+33,vector,en,A display backlight stacks prism optics with the second prism layer having an apex angle between 120 and 170 degrees,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,100,587.09
+33,hybrid,en,A display backlight stacks prism optics with the second prism layer having an apex angle between 120 and 170 degrees,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,72,639.53
+33,hybrid_rerank,en,A display backlight stacks prism optics with the second prism layer having an apex angle between 120 and 170 degrees,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,72,19924.38
+34,keyword,colloquial,背光板上疊了幾層稜鏡片，中間那層的三角尖角比較鈍,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,,0,42.22
+34,vector,colloquial,背光板上疊了幾層稜鏡片，中間那層的三角尖角比較鈍,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,100,674.77
+34,hybrid,colloquial,背光板上疊了幾層稜鏡片，中間那層的三角尖角比較鈍,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,73,737.65
+34,hybrid_rerank,colloquial,背光板上疊了幾層稜鏡片，中間那層的三角尖角比較鈍,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,2,73,19558.99
+35,keyword,synonym,導光板上方的多層增亮微稜鏡及第二層鈍角結構,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,,0,46.75
+35,vector,synonym,導光板上方的多層增亮微稜鏡及第二層鈍角結構,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,100,590.27
+35,hybrid,synonym,導光板上方的多層增亮微稜鏡及第二層鈍角結構,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,73,665.45
+35,hybrid_rerank,synonym,導光板上方的多層增亮微稜鏡及第二層鈍角結構,publication,202640273,2f432f513576de42c87ad08c73745364f1446880f1cd1763d4f10244db8e8cd1,tipo-issue-1,fulltext,ok,1,73,19468.49
+36,keyword,zh,低混濁度澄清顯影層覆於含染料顯影劑的微孔層之上,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,,0,41.75
+36,vector,zh,低混濁度澄清顯影層覆於含染料顯影劑的微孔層之上,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,100,686.66
+36,hybrid,zh,低混濁度澄清顯影層覆於含染料顯影劑的微孔層之上,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,72,637.79
+36,hybrid_rerank,zh,低混濁度澄清顯影層覆於含染料顯影劑的微孔層之上,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,72,21594.53
+37,keyword,en,A clear low-haze developer layer overlies a porous dye-developer layer in an imaging stack,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,,0,48.3
+37,vector,en,A clear low-haze developer layer overlies a porous dye-developer layer in an imaging stack,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,100,631.81
+37,hybrid,en,A clear low-haze developer layer overlies a porous dye-developer layer in an imaging stack,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,70,690.77
+37,hybrid_rerank,en,A clear low-haze developer layer overlies a porous dye-developer layer in an imaging stack,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,70,21318.51
+38,keyword,colloquial,成像片有兩層顯影料，一層是多孔的，上面再放一層比較透明的,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,,0,62.25
+38,vector,colloquial,成像片有兩層顯影料，一層是多孔的，上面再放一層比較透明的,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,100,678.59
+38,hybrid,colloquial,成像片有兩層顯影料，一層是多孔的，上面再放一層比較透明的,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,72,665.23
+38,hybrid_rerank,colloquial,成像片有兩層顯影料，一層是多孔的，上面再放一層比較透明的,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,72,20577.6
+39,keyword,synonym,低霧度透明層與多孔染料顯色層的雙層成像堆疊,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,,0,57.53
+39,vector,synonym,低霧度透明層與多孔染料顯色層的雙層成像堆疊,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,100,634.41
+39,hybrid,synonym,低霧度透明層與多孔染料顯色層的雙層成像堆疊,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,73,741.48
+39,hybrid_rerank,synonym,低霧度透明層與多孔染料顯色層的雙層成像堆疊,publication,202640295,61951b2af37461a0d44787e30dcbb09ac305f3691db1684ee4836c67af4ae3e1,tipo-issue-1,fulltext,ok,1,73,21450.74
+40,keyword,zh,兩端分持資料與神經網路模型，將加雜訊及洗牌的中間結果交第三端做非線性運算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,,0,57.61
+40,vector,zh,兩端分持資料與神經網路模型，將加雜訊及洗牌的中間結果交第三端做非線性運算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,100,465.47
+40,hybrid,zh,兩端分持資料與神經網路模型，將加雜訊及洗牌的中間結果交第三端做非線性運算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,67,439.71
+40,hybrid_rerank,zh,兩端分持資料與神經網路模型，將加雜訊及洗牌的中間結果交第三端做非線性運算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,2,67,18323.92
+41,keyword,en,Two parties holding data and a model submit masked shuffled intermediates to a third party for nonlinear neural computation,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,,0,49.62
+41,vector,en,Two parties holding data and a model submit masked shuffled intermediates to a third party for nonlinear neural computation,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,100,690.12
+41,hybrid,en,Two parties holding data and a model submit masked shuffled intermediates to a third party for nonlinear neural computation,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,65,663.28
+41,hybrid_rerank,en,Two parties holding data and a model submit masked shuffled intermediates to a third party for nonlinear neural computation,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,65,18328.69
+42,keyword,colloquial,資料在一台、模型在另一台，中間值打亂加雜訊才交給第三台算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,,0,32.09
+42,vector,colloquial,資料在一台、模型在另一台，中間值打亂加雜訊才交給第三台算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,100,605.66
+42,hybrid,colloquial,資料在一台、模型在另一台，中間值打亂加雜訊才交給第三台算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,68,684.21
+42,hybrid_rerank,colloquial,資料在一台、模型在另一台，中間值打亂加雜訊才交給第三台算,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,68,18658.2
+43,keyword,synonym,分散式神經推論以置換掩蔽保障資料及模型隱私,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,,0,68.85
+43,vector,synonym,分散式神經推論以置換掩蔽保障資料及模型隱私,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,100,672.96
+43,hybrid,synonym,分散式神經推論以置換掩蔽保障資料及模型隱私,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,69,705.48
+43,hybrid_rerank,synonym,分散式神經推論以置換掩蔽保障資料及模型隱私,publication,202640424,344b7eab3c7483ed694510d28a2d4465abdc61110477623ceb78ce36974822f6,tipo-issue-1,fulltext,ok,1,69,18581.34
+44,keyword,zh,異常帳戶的交易位置若靠近監視器拍攝位置，延長該錄影保存期限,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,,0,67.18
+44,vector,zh,異常帳戶的交易位置若靠近監視器拍攝位置，延長該錄影保存期限,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,100,641.28
+44,hybrid,zh,異常帳戶的交易位置若靠近監視器拍攝位置，延長該錄影保存期限,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,67,710.77
+44,hybrid_rerank,zh,異常帳戶的交易位置若靠近監視器拍攝位置，延長該錄影保存期限,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,7,67,20391.01
+45,keyword,en,Bank surveillance retention is extended for recordings geographically near transactions from accounts predicted to be anomalous,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,,0,46.14
+45,vector,en,Bank surveillance retention is extended for recordings geographically near transactions from accounts predicted to be anomalous,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,100,634.34
+45,hybrid,en,Bank surveillance retention is extended for recordings geographically near transactions from accounts predicted to be anomalous,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,62,598.91
+45,hybrid_rerank,en,Bank surveillance retention is extended for recordings geographically near transactions from accounts predicted to be anomalous,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,62,19637.21
+46,keyword,colloquial,帳戶被判有問題後，把靠近它交易地點的錄影留久一點,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,,0,32.25
+46,vector,colloquial,帳戶被判有問題後，把靠近它交易地點的錄影留久一點,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,100,571.2
+46,hybrid,colloquial,帳戶被判有問題後，把靠近它交易地點的錄影留久一點,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,68,627.46
+46,hybrid_rerank,colloquial,帳戶被判有問題後，把靠近它交易地點的錄影留久一點,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,68,20609.89
+47,keyword,synonym,異常金融交易與鄰近監視畫面的地理關聯保存,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,,0,51.68
+47,vector,synonym,異常金融交易與鄰近監視畫面的地理關聯保存,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,100,650.19
+47,hybrid,synonym,異常金融交易與鄰近監視畫面的地理關聯保存,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,68,636.26
+47,hybrid_rerank,synonym,異常金融交易與鄰近監視畫面的地理關聯保存,publication,202640462,55db503ec3f9ce4cdcb1a382a3e4429a7a1c5c8e1ca4845ab6e681bf6644218e,tipo-issue-1,fulltext,ok,1,68,18924.82
+48,keyword,zh,把施工區域參數建成三維模型，估出面積和材料後依施工條件計價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,,0,52.13
+48,vector,zh,把施工區域參數建成三維模型，估出面積和材料後依施工條件計價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,100,652.46
+48,hybrid,zh,把施工區域參數建成三維模型，估出面積和材料後依施工條件計價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,69,721.89
+48,hybrid_rerank,zh,把施工區域參數建成三維模型，估出面積和材料後依施工條件計價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,69,19055.38
+49,keyword,en,A three-dimensional model yields surface area and material quantities for pricing waterproofing work,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,,0,30.58
+49,vector,en,A three-dimensional model yields surface area and material quantities for pricing waterproofing work,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,100,658.63
+49,hybrid,en,A three-dimensional model yields surface area and material quantities for pricing waterproofing work,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,68,677.06
+49,hybrid_rerank,en,A three-dimensional model yields surface area and material quantities for pricing waterproofing work,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,2,68,19826.41
+50,keyword,colloquial,先把要做防水的地方畫成立體，再算做多大、用多少料和要花多少,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,,0,31.45
+50,vector,colloquial,先把要做防水的地方畫成立體，再算做多大、用多少料和要花多少,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,100,688.8
+50,hybrid,colloquial,先把要做防水的地方畫成立體，再算做多大、用多少料和要花多少,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,72,732.17
+50,hybrid_rerank,colloquial,先把要做防水的地方畫成立體，再算做多大、用多少料和要花多少,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,72,20004.4
+51,keyword,synonym,三維空間量體計算與防水工料報價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,,0,64.34
+51,vector,synonym,三維空間量體計算與防水工料報價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,100,668.14
+51,hybrid,synonym,三維空間量體計算與防水工料報價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,70,696.68
+51,hybrid_rerank,synonym,三維空間量體計算與防水工料報價,publication,202640481,192261d24047147e17ae11834c41031f283b8fb7460e404c110fab54c695e177,tipo-issue-1,fulltext,ok,1,70,20139.52
+52,keyword,zh,支付綁定時用帳號向信託端查契約的受益人識別資料，再決定是否接受,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,,0,62.69
+52,vector,zh,支付綁定時用帳號向信託端查契約的受益人識別資料，再決定是否接受,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,100,662.7
+52,hybrid,zh,支付綁定時用帳號向信託端查契約的受益人識別資料，再決定是否接受,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,65,670.58
+52,hybrid_rerank,zh,支付綁定時用帳號向信託端查契約的受益人識別資料，再決定是否接受,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,65,19326.79
+53,keyword,en,A payment binding request retrieves the corresponding beneficiary identifier from the trust contract before approval,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,,0,64.04
+53,vector,en,A payment binding request retrieves the corresponding beneficiary identifier from the trust contract before approval,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,100,652.25
+53,hybrid,en,A payment binding request retrieves the corresponding beneficiary identifier from the trust contract before approval,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,65,711.06
+53,hybrid_rerank,en,A payment binding request retrieves the corresponding beneficiary identifier from the trust contract before approval,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,65,19129.72
+54,keyword,colloquial,綁付款帳號前，先跟信託那端查是不是對得上真正的受益人,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,,0,49.4
+54,vector,colloquial,綁付款帳號前，先跟信託那端查是不是對得上真正的受益人,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,100,674.31
+54,hybrid,colloquial,綁付款帳號前，先跟信託那端查是不是對得上真正的受益人,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,69,711.73
+54,hybrid_rerank,colloquial,綁付款帳號前，先跟信託那端查是不是對得上真正的受益人,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,69,20084.74
+55,keyword,synonym,付款工具綁定的信託契約受益人資料對照,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,,0,31.07
+55,vector,synonym,付款工具綁定的信託契約受益人資料對照,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,100,697.64
+55,hybrid,synonym,付款工具綁定的信託契約受益人資料對照,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,68,674.07
+55,hybrid_rerank,synonym,付款工具綁定的信託契約受益人資料對照,publication,202640502,54416e1f5903abe0af938c69cd1b0c0c36c50f9ddfb185f855d017b129163d06,tipo-issue-1,fulltext,ok,1,68,20063.62
+56,keyword,zh,行動裝置把業務與客戶的聲音轉成文本和語氣情緒，用兩者生成提示,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,,0,40.98
+56,vector,zh,行動裝置把業務與客戶的聲音轉成文本和語氣情緒，用兩者生成提示,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,100,537.32
+56,hybrid,zh,行動裝置把業務與客戶的聲音轉成文本和語氣情緒，用兩者生成提示,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,64,558.59
+56,hybrid_rerank,zh,行動裝置把業務與客戶的聲音轉成文本和語氣情緒，用兩者生成提示,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,2,64,20447.16
+57,keyword,en,A mobile device derives transcript and customer emotion from a sales conversation to suggest a prompt,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,,0,68.07
+57,vector,en,A mobile device derives transcript and customer emotion from a sales conversation to suggest a prompt,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,100,622.88
+57,hybrid,en,A mobile device derives transcript and customer emotion from a sales conversation to suggest a prompt,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,62,697.58
+57,hybrid_rerank,en,A mobile device derives transcript and customer emotion from a sales conversation to suggest a prompt,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,62,20262.38
+58,keyword,colloquial,手機聽懂客戶說了什麼跟口氣如何，再提示業務員下一句可以說什麼,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,,0,43.08
+58,vector,colloquial,手機聽懂客戶說了什麼跟口氣如何，再提示業務員下一句可以說什麼,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,100,700.65
+58,hybrid,colloquial,手機聽懂客戶說了什麼跟口氣如何，再提示業務員下一句可以說什麼,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,69,684.33
+58,hybrid_rerank,colloquial,手機聽懂客戶說了什麼跟口氣如何，再提示業務員下一句可以說什麼,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,7,69,19893.02
+59,keyword,synonym,話術支援結合語音轉寫與客戶韻律情感判斷,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,,0,63.02
+59,vector,synonym,話術支援結合語音轉寫與客戶韻律情感判斷,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,100,711.44
+59,hybrid,synonym,話術支援結合語音轉寫與客戶韻律情感判斷,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,1,68,635.98
+59,hybrid_rerank,synonym,話術支援結合語音轉寫與客戶韻律情感判斷,publication,202640503,680f2f438eaa9f3b01e232903bccbea64c38705c3694d5e914d5055a5a7ef95d,tipo-issue-1,fulltext,ok,2,68,19307.48
+60,keyword,zh,每格放置區底部設可偵測存放重量變化的秤，並與主機物品清單對照,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,,0,52.93
+60,vector,zh,每格放置區底部設可偵測存放重量變化的秤，並與主機物品清單對照,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,100,673.25
+60,hybrid,zh,每格放置區底部設可偵測存放重量變化的秤，並與主機物品清單對照,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,68,705.32
+60,hybrid_rerank,zh,每格放置區底部設可偵測存放重量變化的秤，並與主機物品清單對照,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,68,20054.59
+61,keyword,en,Individual locker bays weigh changes in stored items and compare them with an inventory transmitted by a host,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,,0,46.02
+61,vector,en,Individual locker bays weigh changes in stored items and compare them with an inventory transmitted by a host,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,100,672.67
+61,hybrid,en,Individual locker bays weigh changes in stored items and compare them with an inventory transmitted by a host,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,66,708.71
+61,hybrid_rerank,en,Individual locker bays weigh changes in stored items and compare them with an inventory transmitted by a host,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,7,66,22178.84
+62,keyword,colloquial,櫃子的每個格子都能秤，放進去或拿出來就用重量變化跟清單核對,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,,0,49.87
+62,vector,colloquial,櫃子的每個格子都能秤，放進去或拿出來就用重量變化跟清單核對,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,100,747.97
+62,hybrid,colloquial,櫃子的每個格子都能秤，放進去或拿出來就用重量變化跟清單核對,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,70,679.53
+62,hybrid_rerank,colloquial,櫃子的每個格子都能秤，放進去或拿出來就用重量變化跟清單核對,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,70,20678.08
+63,keyword,synonym,逐格荷重感測連動中央品項資料庫的存取確認,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,,0,72.12
+63,vector,synonym,逐格荷重感測連動中央品項資料庫的存取確認,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,100,642.64
+63,hybrid,synonym,逐格荷重感測連動中央品項資料庫的存取確認,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,67,686.63
+63,hybrid_rerank,synonym,逐格荷重感測連動中央品項資料庫的存取確認,publication,202640553,58f5cef4393cb33728ee6639dcded2e3c1d1d91e1923be2091917838548fec79,tipo-issue-1,fulltext,ok,1,67,19958.82
+64,keyword,zh,快閃記憶體字線的錯誤位元率超過門檻時，由多階儲存改為單階,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,,0,35.64
+64,vector,zh,快閃記憶體字線的錯誤位元率超過門檻時，由多階儲存改為單階,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,100,464.96
+64,hybrid,zh,快閃記憶體字線的錯誤位元率超過門檻時，由多階儲存改為單階,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,75,488.84
+64,hybrid_rerank,zh,快閃記憶體字線的錯誤位元率超過門檻時，由多階儲存改為單階,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,75,20730.84
+65,keyword,en,Flash word lines switch from multilevel to single-level storage when the bit error rate crosses a threshold,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,,0,58.92
+65,vector,en,Flash word lines switch from multilevel to single-level storage when the bit error rate crosses a threshold,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,100,644.17
+65,hybrid,en,Flash word lines switch from multilevel to single-level storage when the bit error rate crosses a threshold,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,69,743.56
+65,hybrid_rerank,en,Flash word lines switch from multilevel to single-level storage when the bit error rate crosses a threshold,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,69,20034.25
+66,keyword,colloquial,如果快閃記憶體某條字線老是讀錯，就讓它每個單元存得簡單一點,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,,0,50.72
+66,vector,colloquial,如果快閃記憶體某條字線老是讀錯，就讓它每個單元存得簡單一點,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,100,657.73
+66,hybrid,colloquial,如果快閃記憶體某條字線老是讀錯，就讓它每個單元存得簡單一點,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,72,683.49
+66,hybrid_rerank,colloquial,如果快閃記憶體某條字線老是讀錯，就讓它每個單元存得簡單一點,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,72,19781.79
+67,keyword,synonym,依 ECC 位元錯誤率將部分字線降階到 SLC,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,,0,63.93
+67,vector,synonym,依 ECC 位元錯誤率將部分字線降階到 SLC,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,100,627.18
+67,hybrid,synonym,依 ECC 位元錯誤率將部分字線降階到 SLC,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,68,699.15
+67,hybrid_rerank,synonym,依 ECC 位元錯誤率將部分字線降階到 SLC,publication,202640616,68a5e9df6658ff2ae6fe6e58b575e0967fd1b0664125413a510497d334b6b45b,tipo-issue-1,fulltext,ok,1,68,18751.0
+68,keyword,zh,融合解剖與功能影像，對幾何輪廓及分佈輪廓交集進行定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,,0,59.37
+68,vector,zh,融合解剖與功能影像，對幾何輪廓及分佈輪廓交集進行定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,100,635.57
+68,hybrid,zh,融合解剖與功能影像，對幾何輪廓及分佈輪廓交集進行定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,75,736.56
+68,hybrid_rerank,zh,融合解剖與功能影像，對幾何輪廓及分佈輪廓交集進行定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,75,18640.43
+69,keyword,en,Quantitative analysis is limited to the intersection of anatomical geometry and a functional image distribution,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,,0,38.71
+69,vector,en,Quantitative analysis is limited to the intersection of anatomical geometry and a functional image distribution,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,100,566.97
+69,hybrid,en,Quantitative analysis is limited to the intersection of anatomical geometry and a functional image distribution,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,69,717.2
+69,hybrid_rerank,en,Quantitative analysis is limited to the intersection of anatomical geometry and a functional image distribution,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,69,20268.41
+70,keyword,colloquial,把身體構造圖和功能圖疊在一起，只對兩種輪廓重合的區域做定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,,0,57.84
+70,vector,colloquial,把身體構造圖和功能圖疊在一起，只對兩種輪廓重合的區域做定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,100,587.22
+70,hybrid,colloquial,把身體構造圖和功能圖疊在一起，只對兩種輪廓重合的區域做定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,74,680.31
+70,hybrid_rerank,colloquial,把身體構造圖和功能圖疊在一起，只對兩種輪廓重合的區域做定量,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,74,21161.55
+71,keyword,synonym,解剖功能影像配準後以輪廓重疊區量化,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,,0,36.37
+71,vector,synonym,解剖功能影像配準後以輪廓重疊區量化,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,100,658.05
+71,hybrid,synonym,解剖功能影像配準後以輪廓重疊區量化,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,72,712.73
+71,hybrid_rerank,synonym,解剖功能影像配準後以輪廓重疊區量化,publication,202640647,7d74cb614128e3d904fdc20e6bee4b78e1760875769e8348a96da5f3040b10d3,tipo-issue-1,fulltext,ok,1,72,20094.92
+72,keyword,zh,輔助繞組充入儲能單元，並由並聯調壓元件供控制器操作電壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,,0,30.07
+72,vector,zh,輔助繞組充入儲能單元，並由並聯調壓元件供控制器操作電壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,100,487.06
+72,hybrid,zh,輔助繞組充入儲能單元，並由並聯調壓元件供控制器操作電壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,74,491.39
+72,hybrid_rerank,zh,輔助繞組充入儲能單元，並由並聯調壓元件供控制器操作電壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,74,21630.29
+73,keyword,en,An auxiliary winding charges an energy store and a parallel regulator provides operating voltage for the converter controller,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,,0,32.51
+73,vector,en,An auxiliary winding charges an energy store and a parallel regulator provides operating voltage for the converter controller,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,100,670.22
+73,hybrid,en,An auxiliary winding charges an energy store and a parallel regulator provides operating voltage for the converter controller,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,68,640.73
+73,hybrid_rerank,en,An auxiliary winding charges an energy store and a parallel regulator provides operating voltage for the converter controller,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,68,16776.46
+74,keyword,colloquial,用變壓器額外一組線圈把電存起來，再調整電壓供控制晶片用,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,,0,54.11
+74,vector,colloquial,用變壓器額外一組線圈把電存起來，再調整電壓供控制晶片用,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,100,658.7
+74,hybrid,colloquial,用變壓器額外一組線圈把電存起來，再調整電壓供控制晶片用,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,70,739.94
+74,hybrid_rerank,colloquial,用變壓器額外一組線圈把電存起來，再調整電壓供控制晶片用,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,70,20830.77
+75,keyword,synonym,切換供電控制器的附加繞組、儲能與並接穩壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,,0,66.59
+75,vector,synonym,切換供電控制器的附加繞組、儲能與並接穩壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,100,644.83
+75,hybrid,synonym,切換供電控制器的附加繞組、儲能與並接穩壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,69,676.38
+75,hybrid_rerank,synonym,切換供電控制器的附加繞組、儲能與並接穩壓,publication,202640841,99335c2937fa4881a4208b066fac3f1e058e7373b3468233388d5ad5b42f9e07,tipo-issue-1,fulltext,ok,1,69,20384.71
+76,keyword,zh,四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,,0,65.93
+76,vector,zh,四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,100,723.69
+76,hybrid,zh,四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,74,682.71
+76,hybrid_rerank,zh,四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,74,18161.61
+77,keyword,en,A four transistor bridge coupled to a motor winding with adjustable braking current,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,,0,61.8
+77,vector,en,A four transistor bridge coupled to a motor winding with adjustable braking current,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,100,652.9
+77,hybrid,en,A four transistor bridge coupled to a motor winding with adjustable braking current,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,70,722.74
+77,hybrid_rerank,en,A four transistor bridge coupled to a motor winding with adjustable braking current,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,70,18211.89
+78,keyword,colloquial,讓馬達停下來時，可以調整流過線圈用來制動的電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,,0,32.45
+78,vector,colloquial,讓馬達停下來時，可以調整流過線圈用來制動的電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,100,604.28
+78,hybrid,colloquial,讓馬達停下來時，可以調整流過線圈用來制動的電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,73,691.34
+78,hybrid_rerank,colloquial,讓馬達停下來時，可以調整流過線圈用來制動的電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,8,73,18027.9
+79,keyword,synonym,馬達繞組 H 橋驅動與可變制動電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,,0,54.39
+79,vector,synonym,馬達繞組 H 橋驅動與可變制動電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,100,675.61
+79,hybrid,synonym,馬達繞組 H 橋驅動與可變制動電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,1,73,655.04
+79,hybrid_rerank,synonym,馬達繞組 H 橋驅動與可變制動電流,publication,202640842,d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e,tipo-issue-1,fulltext,ok,2,73,18521.02
+80,keyword,zh,晶片膠層的熱經填有導熱材料的貫穿孔傳到背面，背面接觸插槽散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,,0,40.08
+80,vector,zh,晶片膠層的熱經填有導熱材料的貫穿孔傳到背面，背面接觸插槽散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,100,520.23
+80,hybrid,zh,晶片膠層的熱經填有導熱材料的貫穿孔傳到背面，背面接觸插槽散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,69,551.28
+80,hybrid_rerank,zh,晶片膠層的熱經填有導熱材料的貫穿孔傳到背面，背面接觸插槽散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,69,21111.42
+81,keyword,en,Thermal vias link chip adhesive to a back-side layer that contacts a heat sink in a card slot,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,,0,64.17
+81,vector,en,Thermal vias link chip adhesive to a back-side layer that contacts a heat sink in a card slot,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,100,657.49
+81,hybrid,en,Thermal vias link chip adhesive to a back-side layer that contacts a heat sink in a card slot,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,69,694.47
+81,hybrid_rerank,en,Thermal vias link chip adhesive to a back-side layer that contacts a heat sink in a card slot,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,2,69,19994.45
+82,keyword,colloquial,插卡上晶片的熱，透過板子裡填料的孔帶到插槽的金屬散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,,0,61.48
+82,vector,colloquial,插卡上晶片的熱，透過板子裡填料的孔帶到插槽的金屬散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,100,628.13
+82,hybrid,colloquial,插卡上晶片的熱，透過板子裡填料的孔帶到插槽的金屬散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,73,780.59
+82,hybrid_rerank,colloquial,插卡上晶片的熱，透過板子裡填料的孔帶到插槽的金屬散熱片,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,73,21565.57
+83,keyword,synonym,模組板背部散熱介面與填充導熱貫穿孔,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,,0,52.13
+83,vector,synonym,模組板背部散熱介面與填充導熱貫穿孔,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,100,660.09
+83,hybrid,synonym,模組板背部散熱介面與填充導熱貫穿孔,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,71,692.05
+83,hybrid_rerank,synonym,模組板背部散熱介面與填充導熱貫穿孔,publication,202640966,2f8eab8af12a27d956597a2315c12696ffcafdbd67551f5e65ae2e6eed19e1be,tipo-issue-1,fulltext,ok,1,71,20943.11
+84,keyword,zh,接面場效區的下方摻雜濃度高於上方摻雜區,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,,0,69.66
+84,vector,zh,接面場效區的下方摻雜濃度高於上方摻雜區,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,100,666.1
+84,hybrid,zh,接面場效區的下方摻雜濃度高於上方摻雜區,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,70,661.76
+84,hybrid_rerank,zh,接面場效區的下方摻雜濃度高於上方摻雜區,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,70,19923.74
+85,keyword,en,"In a junction field-effect region, a lower doped region has higher dopant concentration than an upper region",publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,,0,38.1
+85,vector,en,"In a junction field-effect region, a lower doped region has higher dopant concentration than an upper region",publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,100,595.5
+85,hybrid,en,"In a junction field-effect region, a lower doped region has higher dopant concentration than an upper region",publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,69,629.02
+85,hybrid_rerank,en,"In a junction field-effect region, a lower doped region has higher dopant concentration than an upper region",publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,69,20402.79
+86,keyword,colloquial,同一個接面場效區，上層摻得少、底下那層摻得多,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,,0,55.31
+86,vector,colloquial,同一個接面場效區，上層摻得少、底下那層摻得多,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,100,637.89
+86,hybrid,colloquial,同一個接面場效區，上層摻得少、底下那層摻得多,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,73,713.4
+86,hybrid_rerank,colloquial,同一個接面場效區，上層摻得少、底下那層摻得多,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,73,19116.17
+87,keyword,synonym,垂直濃度差的 JFET 通道雙層摻雜,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,,0,65.65
+87,vector,synonym,垂直濃度差的 JFET 通道雙層摻雜,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,100,713.12
+87,hybrid,synonym,垂直濃度差的 JFET 通道雙層摻雜,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,70,651.16
+87,hybrid_rerank,synonym,垂直濃度差的 JFET 通道雙層摻雜,publication,202641045,21c8b1205dcf8894c5415ffe1afaf9ab5a96dbbd0d02e6226f4fafd79e6c8872,tipo-issue-1,fulltext,ok,1,70,19703.94
+88,keyword,zh,井區內隔開的兩個源極汲極區上，部分覆有多層閘介電質,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,,0,22.82
+88,vector,zh,井區內隔開的兩個源極汲極區上，部分覆有多層閘介電質,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,100,474.98
+88,hybrid,zh,井區內隔開的兩個源極汲極區上，部分覆有多層閘介電質,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,71,526.5
+88,hybrid_rerank,zh,井區內隔開的兩個源極汲極區上，部分覆有多層閘介電質,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,71,19996.42
+89,keyword,en,A multilayer gate dielectric partially overlaps both separated source-drain regions in a well,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,,0,61.87
+89,vector,en,A multilayer gate dielectric partially overlaps both separated source-drain regions in a well,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,100,670.32
+89,hybrid,en,A multilayer gate dielectric partially overlaps both separated source-drain regions in a well,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,69,731.42
+89,hybrid_rerank,en,A multilayer gate dielectric partially overlaps both separated source-drain regions in a well,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,69,19770.03
+90,keyword,colloquial,同一個井裡分開的兩塊源汲極，上面有多層絕緣膜疊著蓋過去,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,,0,27.41
+90,vector,colloquial,同一個井裡分開的兩塊源汲極，上面有多層絕緣膜疊著蓋過去,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,100,659.25
+90,hybrid,colloquial,同一個井裡分開的兩塊源汲極，上面有多層絕緣膜疊著蓋過去,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,72,685.47
+90,hybrid_rerank,colloquial,同一個井裡分開的兩塊源汲極，上面有多層絕緣膜疊著蓋過去,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,72,20133.09
+91,keyword,synonym,井區雙源汲端重疊的堆疊閘極絕緣層,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,,0,48.98
+91,vector,synonym,井區雙源汲端重疊的堆疊閘極絕緣層,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,100,678.85
+91,hybrid,synonym,井區雙源汲端重疊的堆疊閘極絕緣層,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,72,670.63
+91,hybrid_rerank,synonym,井區雙源汲端重疊的堆疊閘極絕緣層,publication,202641098,d97c57c84d7587701a9503f5148d3c4e026578bb27151410b54f0a488b00f909,tipo-issue-1,fulltext,ok,1,72,20312.79
+92,keyword,zh,發光高台與平台的表面覆有夾在絕緣層間的反射層，留高台出光口,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,,0,59.6
+92,vector,zh,發光高台與平台的表面覆有夾在絕緣層間的反射層，留高台出光口,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,100,614.87
+92,hybrid,zh,發光高台與平台的表面覆有夾在絕緣層間的反射層，留高台出光口,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,74,698.41
+92,hybrid_rerank,zh,發光高台與平台的表面覆有夾在絕緣層間的反射層，留高台出光口,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,74,20134.96
+93,keyword,en,A reflector between insulating layers covers mesa and platform surfaces while leaving a mesa light-extraction aperture,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,,0,62.81
+93,vector,en,A reflector between insulating layers covers mesa and platform surfaces while leaving a mesa light-extraction aperture,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,100,643.43
+93,hybrid,en,A reflector between insulating layers covers mesa and platform surfaces while leaving a mesa light-extraction aperture,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,71,646.24
+93,hybrid_rerank,en,A reflector between insulating layers covers mesa and platform surfaces while leaving a mesa light-extraction aperture,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,71,19519.97
+94,keyword,colloquial,高起來的發光區和旁邊平台都包反光結構，但高台要留出光的孔,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,,0,50.15
+94,vector,colloquial,高起來的發光區和旁邊平台都包反光結構，但高台要留出光的孔,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,100,724.76
+94,hybrid,colloquial,高起來的發光區和旁邊平台都包反光結構，但高台要留出光的孔,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,75,668.92
+94,hybrid_rerank,colloquial,高起來的發光區和旁邊平台都包反光結構，但高台要留出光的孔,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,75,19327.12
+95,keyword,synonym,發光台面與基座的介電夾層反射及窗口出光,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,,0,50.4
+95,vector,synonym,發光台面與基座的介電夾層反射及窗口出光,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,100,666.34
+95,hybrid,synonym,發光台面與基座的介電夾層反射及窗口出光,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,1,75,736.02
+95,hybrid_rerank,synonym,發光台面與基座的介電夾層反射及窗口出光,publication,202641133,ed8971847792b6ea79a348a959ad14a8a458cd74ce0bd27ee07f79319b15230e,tipo-issue-1,fulltext,ok,2,75,18277.74
+96,keyword,zh,銀電極和鈍化層間的偶氮苯層隨受光狀態調整電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,,0,34.75
+96,vector,zh,銀電極和鈍化層間的偶氮苯層隨受光狀態調整電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,100,560.7
+96,hybrid,zh,銀電極和鈍化層間的偶氮苯層隨受光狀態調整電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,597.79
+96,hybrid_rerank,zh,銀電極和鈍化層間的偶氮苯層隨受光狀態調整電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,20490.17
+97,keyword,en,An azobenzene layer between a silver electrode and passivation changes electrode work function with illumination in a perovskite cell,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,,0,46.11
+97,vector,en,An azobenzene layer between a silver electrode and passivation changes electrode work function with illumination in a perovskite cell,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,100,698.09
+97,hybrid,en,An azobenzene layer between a silver electrode and passivation changes electrode work function with illumination in a perovskite cell,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,706.43
+97,hybrid_rerank,en,An azobenzene layer between a silver electrode and passivation changes electrode work function with illumination in a perovskite cell,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,20566.87
+98,keyword,colloquial,光照有變化時，電池的銀電極旁邊一層感光材料會調整它的功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,,0,40.73
+98,vector,colloquial,光照有變化時，電池的銀電極旁邊一層感光材料會調整它的功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,100,707.31
+98,hybrid,colloquial,光照有變化時，電池的銀電極旁邊一層感光材料會調整它的功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,680.03
+98,hybrid_rerank,colloquial,光照有變化時，電池的銀電極旁邊一層感光材料會調整它的功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,71,19703.63
+99,keyword,synonym,偶氮苯光響應界面調制鈣鈦礦電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,,0,50.84
+99,vector,synonym,偶氮苯光響應界面調制鈣鈦礦電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,100,658.95
+99,hybrid,synonym,偶氮苯光響應界面調制鈣鈦礦電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,70,675.94
+99,hybrid_rerank,synonym,偶氮苯光響應界面調制鈣鈦礦電極功函數,publication,202641148,bacd0b42306f66f3e01e6fba5d736e25cb3cedd1be789fc9c44de1ecccd2a114,tipo-issue-1,fulltext,ok,1,70,21230.88
+100,keyword,zh,電阻式記憶體區與對準區共同沉積下電極，移除對準區電極和介電層形成凹槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,,0,47.85
+100,vector,zh,電阻式記憶體區與對準區共同沉積下電極，移除對準區電極和介電層形成凹槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,1,100,751.47
+100,hybrid,zh,電阻式記憶體區與對準區共同沉積下電極，移除對準區電極和介電層形成凹槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,1,68,576.74
+100,hybrid_rerank,zh,電阻式記憶體區與對準區共同沉積下電極，移除對準區電極和介電層形成凹槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,1,68,21165.8
+101,keyword,en,A bottom electrode is formed in memory and alignment regions then removed with dielectric in the alignment region to leave a recess,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,,0,51.86
+101,vector,en,A bottom electrode is formed in memory and alignment regions then removed with dielectric in the alignment region to leave a recess,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,100,612.82
+101,hybrid,en,A bottom electrode is formed in memory and alignment regions then removed with dielectric in the alignment region to leave a recess,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,68,605.26
+101,hybrid_rerank,en,A bottom electrode is formed in memory and alignment regions then removed with dielectric in the alignment region to leave a recess,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,68,19962.12
+102,keyword,colloquial,兩個區一起鍍底層電極，再把對位標記那區的膜挖掉做成槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,,0,37.97
+102,vector,colloquial,兩個區一起鍍底層電極，再把對位標記那區的膜挖掉做成槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,100,587.94
+102,hybrid,colloquial,兩個區一起鍍底層電極，再把對位標記那區的膜挖掉做成槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,70,720.63
+102,hybrid_rerank,colloquial,兩個區一起鍍底層電極，再把對位標記那區的膜挖掉做成槽,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,1,70,21120.3
+103,keyword,synonym,阻變記憶製程中的下電極成膜與對位凹槽開挖,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,,0,44.91
+103,vector,synonym,阻變記憶製程中的下電極成膜與對位凹槽開挖,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,100,595.39
+103,hybrid,synonym,阻變記憶製程中的下電極成膜與對位凹槽開挖,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,69,678.06
+103,hybrid_rerank,synonym,阻變記憶製程中的下電極成膜與對位凹槽開挖,publication,202641169,d6a994e8cfa17ff6a34f1fb0a5820303b2f193a7ed50c6200242c1031803c900,tipo-issue-1,fulltext,ok,2,69,19731.54
+104,keyword,zh,套在軸桿上的襯套以鍵接結構連接，軸桿底端安裝壓模,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,,0,67.62
+104,vector,zh,套在軸桿上的襯套以鍵接結構連接，軸桿底端安裝壓模,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,100,594.08
+104,hybrid,zh,套在軸桿上的襯套以鍵接結構連接，軸桿底端安裝壓模,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,75,541.71
+104,hybrid_rerank,zh,套在軸桿上的襯套以鍵接結構連接，軸桿底端安裝壓模,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,75,21450.06
+105,keyword,en,A keyed connection couples a shaft with its surrounding sleeve and the shaft carries a press die at its end,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,,0,50.45
+105,vector,en,A keyed connection couples a shaft with its surrounding sleeve and the shaft carries a press die at its end,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,100,656.0
+105,hybrid,en,A keyed connection couples a shaft with its surrounding sleeve and the shaft carries a press die at its end,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,69,712.06
+105,hybrid_rerank,en,A keyed connection couples a shaft with its surrounding sleeve and the shaft carries a press die at its end,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,69,21022.41
+106,keyword,colloquial,壓頭裝在桿子底下，外面的套筒用一個鍵跟桿子接在一起,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,,0,51.55
+106,vector,colloquial,壓頭裝在桿子底下，外面的套筒用一個鍵跟桿子接在一起,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,100,647.47
+106,hybrid,colloquial,壓頭裝在桿子底下，外面的套筒用一個鍵跟桿子接在一起,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,73,728.14
+106,hybrid_rerank,colloquial,壓頭裝在桿子底下，外面的套筒用一個鍵跟桿子接在一起,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,73,22617.76
+107,keyword,synonym,軸套鍵結連接的端置壓合模具,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,,0,65.88
+107,vector,synonym,軸套鍵結連接的端置壓合模具,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,100,659.72
+107,hybrid,synonym,軸套鍵結連接的端置壓合模具,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,72,714.08
+107,hybrid_rerank,synonym,軸套鍵結連接的端置壓合模具,publication,202641238,c7ab6fbb619e01c77f732a8637d6d9625cb119ca59845262fee97e6ed623b114,tipo-issue-1,fulltext,ok,1,72,21094.65
+108,keyword,zh,工件接觸承載器，環繞線圈感應加熱，噴嘴送冷卻氣體反覆循環,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,,0,40.28
+108,vector,zh,工件接觸承載器，環繞線圈感應加熱，噴嘴送冷卻氣體反覆循環,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,100,715.24
+108,hybrid,zh,工件接觸承載器，環繞線圈感應加熱，噴嘴送冷卻氣體反覆循環,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,73,685.02
+108,hybrid_rerank,zh,工件接觸承載器，環繞線圈感應加熱，噴嘴送冷卻氣體反覆循環,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,73,21734.43
+109,keyword,en,A workpiece carrier is surrounded by an induction coil and alternates heating with gas-jet cooling,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,,0,52.79
+109,vector,en,A workpiece carrier is surrounded by an induction coil and alternates heating with gas-jet cooling,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,100,682.73
+109,hybrid,en,A workpiece carrier is surrounded by an induction coil and alternates heating with gas-jet cooling,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,69,651.32
+109,hybrid_rerank,en,A workpiece carrier is surrounded by an induction coil and alternates heating with gas-jet cooling,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,69,22274.44
+110,keyword,colloquial,工件靠著載具，用外面線圈加熱，接著吹冷氣體降溫，一直輪流,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,,0,62.79
+110,vector,colloquial,工件靠著載具，用外面線圈加熱，接著吹冷氣體降溫，一直輪流,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,100,679.34
+110,hybrid,colloquial,工件靠著載具，用外面線圈加熱，接著吹冷氣體降溫，一直輪流,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,73,792.16
+110,hybrid_rerank,colloquial,工件靠著載具，用外面線圈加熱，接著吹冷氣體降溫，一直輪流,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,73,21226.12
+111,keyword,synonym,載具感應耦合與噴流對流冷卻的循環熱處理,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,,0,51.3
+111,vector,synonym,載具感應耦合與噴流對流冷卻的循環熱處理,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,100,627.56
+111,hybrid,synonym,載具感應耦合與噴流對流冷卻的循環熱處理,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,69,684.12
+111,hybrid_rerank,synonym,載具感應耦合與噴流對流冷卻的循環熱處理,publication,202641239,3eaf69e5d7d55b85463325a069b7a7b74030b41e180cc474cb5dbb67e4557c17,tipo-issue-1,fulltext,ok,1,69,21174.3
+112,keyword,zh,基板周邊設兩層接合元件，上層包覆下層的頂面與一側面,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,,0,27.82
+112,vector,zh,基板周邊設兩層接合元件，上層包覆下層的頂面與一側面,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,100,508.55
+112,hybrid,zh,基板周邊設兩層接合元件，上層包覆下層的頂面與一側面,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,623.52
+112,hybrid_rerank,zh,基板周邊設兩層接合元件，上層包覆下層的頂面與一側面,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,19531.45
+113,keyword,en,"A peripheral bond has two layers, with the upper layer wrapping the top and one side of the lower layer",publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,,0,62.46
+113,vector,en,"A peripheral bond has two layers, with the upper layer wrapping the top and one side of the lower layer",publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,100,678.18
+113,hybrid,en,"A peripheral bond has two layers, with the upper layer wrapping the top and one side of the lower layer",publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,622.22
+113,hybrid_rerank,en,"A peripheral bond has two layers, with the upper layer wrapping the top and one side of the lower layer",publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,20089.38
+114,keyword,colloquial,晶片基板邊邊拿來接合，第二層把第一層的上面和一個側邊都罩住,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,,0,57.47
+114,vector,colloquial,晶片基板邊邊拿來接合，第二層把第一層的上面和一個側邊都罩住,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,100,615.02
+114,hybrid,colloquial,晶片基板邊邊拿來接合，第二層把第一層的上面和一個側邊都罩住,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,73,713.66
+114,hybrid_rerank,colloquial,晶片基板邊邊拿來接合，第二層把第一層的上面和一個側邊都罩住,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,73,20821.81
+115,keyword,synonym,基板邊緣雙層覆包式接合結構,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,,0,66.08
+115,vector,synonym,基板邊緣雙層覆包式接合結構,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,100,689.64
+115,hybrid,synonym,基板邊緣雙層覆包式接合結構,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,699.52
+115,hybrid_rerank,synonym,基板邊緣雙層覆包式接合結構,publication,202641358,86f10e73b1f4fb4995334ccba0b04f4ffec301e1416a36e8deab1940d30000c1,tipo-issue-1,fulltext,ok,1,72,18789.54
+116,keyword,zh,在玻璃基板邊側附近設內嵌止裂結構，表面配置增層線路,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,,0,48.89
+116,vector,zh,在玻璃基板邊側附近設內嵌止裂結構，表面配置增層線路,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,100,638.96
+116,hybrid,zh,在玻璃基板邊側附近設內嵌止裂結構，表面配置增層線路,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,71,730.36
+116,hybrid_rerank,zh,在玻璃基板邊側附近設內嵌止裂結構，表面配置增層線路,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,71,19521.23
+117,keyword,en,A glass circuit substrate contains an embedded crack arrestor near a side surface and supports a build-up layer,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,,0,39.41
+117,vector,en,A glass circuit substrate contains an embedded crack arrestor near a side surface and supports a build-up layer,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,100,639.2
+117,hybrid,en,A glass circuit substrate contains an embedded crack arrestor near a side surface and supports a build-up layer,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,69,648.65
+117,hybrid_rerank,en,A glass circuit substrate contains an embedded crack arrestor near a side surface and supports a build-up layer,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,69,20866.87
+118,keyword,colloquial,玻璃線路板邊緣附近做一道擋裂結構，減少裂開時一路往裡跑,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,,0,53.78
+118,vector,colloquial,玻璃線路板邊緣附近做一道擋裂結構，減少裂開時一路往裡跑,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,100,795.6
+118,hybrid,colloquial,玻璃線路板邊緣附近做一道擋裂結構，減少裂開時一路往裡跑,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,76,729.15
+118,hybrid_rerank,colloquial,玻璃線路板邊緣附近做一道擋裂結構，減少裂開時一路往裡跑,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,76,17556.72
+119,keyword,synonym,玻璃核心側緣的裂紋阻隔與表面增層,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,,0,54.44
+119,vector,synonym,玻璃核心側緣的裂紋阻隔與表面增層,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,100,674.94
+119,hybrid,synonym,玻璃核心側緣的裂紋阻隔與表面增層,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,75,744.03
+119,hybrid_rerank,synonym,玻璃核心側緣的裂紋阻隔與表面增層,publication,202641367,63f9bd1629f44071b6a152f83f790250437d68ee4662f776ea54c248c74b86c4,tipo-issue-1,fulltext,ok,1,75,19056.34
