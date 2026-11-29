@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ComparisonMatrix, EvidenceLocator, verdicts } from "./comparison-matrix";
 import { ResearchSessions } from "./research-sessions";
 import { ResearchGuide } from "./research-guide";
+import { ProductResearch } from "./product-research";
 import { MAX_INVENTION_LENGTH } from "./invention";
 
 export type Feature = {
@@ -341,10 +342,10 @@ const searchJobErrors: Record<string, string> = {
 
 const exampleInvention = "我想設計一套小型工廠的廢水自動加藥系統。以光學感測器定時量測調整槽的總氮濃度，依目標碳氮比計算碳源投加量，再控制計量泵分次投加。投加後重新量測，若超過單次上限或感測器讀值異常，就暫停投加並告警。";
 
-const exampleApp = "我想做課綱提醒 App。從 PDF 擷取作業期限，再將確認過的期限匯出到行事曆。";
+export type Workspace = "patent" | "product";
 
-export function Research() {
-  const [ideaKind, setIdeaKind] = useState<"invention" | "app">("invention");
+export function Research({ workspace, onWorkspace }: { workspace: Workspace; onWorkspace: (workspace: Workspace) => void }) {
+  const [productKey, setProductKey] = useState(0);
   const [query, setQuery] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
   const [ipc, setIpc] = useState("");
@@ -429,7 +430,7 @@ export function Research() {
 
   function leaveAccount() {
     clearCurrentInvention();
-    setIdeaKind("invention");
+    setProductKey((key) => key + 1);
     setSession(null);
     setIngestionJobs(null);
     setSearchJobMessage("");
@@ -781,35 +782,35 @@ export function Research() {
   return (
     <>
       <nav className="research-nav" aria-label="專利研究">
+        <button type="button" disabled={!!busy} aria-pressed={workspace === "patent"} onClick={() => onWorkspace("patent")}>專利研究</button>
+        <button type="button" disabled={!!busy} aria-pressed={workspace === "product"} onClick={() => onWorkspace("product")}>App 產品研究</button>
         <a href="#research-guide">使用指南</a>
         <button type="button" onClick={() => workspaceHeading.current?.focus()}>
           {session ? "研究工作台" : "登入工作台"}
         </button>
       </nav>
+      <div hidden={workspace !== "product"}>
+        <ProductResearch key={productKey} token={session?.token} onPatent={(idea) => {
+          if (!query.trim()) setQuery(idea);
+          onWorkspace("patent");
+        }} />
+      </div>
+      {feedbackArea === "page" && error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
+      <div hidden={workspace !== "patent"}>
       <p className="mb-4 max-w-3xl text-slate-700">可匿名搜尋已索引的 TIPO 公開資料。比對僅供研究參考。</p>
       {feedbackArea === "page" && busy && <p className="mb-4 font-medium text-teal-900" role="status">{busy}</p>}
       {feedbackArea === "page" && searchJob && <button type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
-      {feedbackArea === "page" && error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="research-panel">
           <h2 ref={editorHeading} tabIndex={-1}>發明構想</h2>
           <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false), "search"); }}>
             <fieldset disabled={!!busy}>
-              <div className="my-3 flex flex-wrap gap-2" role="group" aria-label="構想類型">
-                <button type="button" aria-pressed={ideaKind === "invention"} onClick={() => setIdeaKind("invention")}>一般發明</button>
-                <button type="button" aria-pressed={ideaKind === "app"} onClick={() => setIdeaKind("app")}>App 構想</button>
-              </div>
-              {ideaKind === "app" && <p className="mb-3 text-sm text-slate-700">
-                寫下誰會用、想解決什麼問題、App 怎麼運作。這裡可拆解軟體技術並查臺灣專利。現成 App 的市場搜尋尚未開放。
-              </p>}
               <label className="research-field">構想描述（最多 {MAX_INVENTION_LENGTH} 字）
                 <textarea ref={ideaInput} rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
               </label>
               <div className="flex flex-wrap gap-2">
                 <button className="research-primary" type="button" disabled={!query.trim()} onClick={() => void run("AI 正在拆解技術特徵", analyze, "analysis")}>AI 拆解技術特徵</button>
-                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(ideaKind === "app" ? exampleApp : exampleInvention)}>
-                  {ideaKind === "app" ? "帶入課綱提醒 App 範例" : "帶入廢水加藥範例"}
-                </button>
+                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(exampleInvention)}>帶入廢水加藥範例</button>
                 {hasCurrentInvention && <button type="button" onClick={() => setConfirmClear(true)}>清除本次構想</button>}
               </div>
               {confirmClear && <div className="mt-3 rounded-lg border border-slate-300 p-3">
@@ -1187,12 +1188,19 @@ export function Research() {
           </div>
         </section>
       )}
+      </div>
       <section className="research-panel mt-6">
-        <h2 ref={workspaceHeading} tabIndex={-1}>私人搜尋歷史</h2>
+        <h2 ref={workspaceHeading} tabIndex={-1}>{workspace === "patent" ? "私人搜尋歷史" : "產品研究帳號"}</h2>
         {feedbackArea === "workspace" && busy && <p className="my-2 font-medium text-teal-900" role="status">{busy}</p>}
         {feedbackArea === "workspace" && error && <p className="my-2 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
         {accountDeleted && <p role="status" className="my-2 text-sm text-teal-900">帳號與伺服器上的私人研究資料已刪除。</p>}
-        {session ? <>
+        {session && workspace === "product" ? <>
+          <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
+          <button disabled={!!busy} onClick={() => void run("正在登出…", async () => {
+            await request<void>("/auth/logout", {}, session.token);
+            leaveAccount();
+          }, "workspace")}>登出此頁</button>
+        </> : session ? <>
           <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
           {session.canMonitorIngestion && (
             <details className="my-3">
@@ -1316,7 +1324,7 @@ export function Research() {
           {searchJobMessage && <p className="my-2 text-sm" role="status">{searchJobMessage}</p>}
           <details className="my-3">
             <summary>刪除帳號與私人資料</summary>
-            <p className="my-2 text-sm">此操作會永久刪除帳號、研究專案、搜尋、收藏與 AI Session，並撤銷所有登入。已下載的 PDF 和部署者備份須在各自位置管理。</p>
+            <p className="my-2 text-sm">此操作會永久刪除帳號、專利與產品研究紀錄、收藏及 AI Session，並撤銷所有登入。已下載的報告和部署者備份須在各自位置管理。</p>
             <form onSubmit={(event) => {
               event.preventDefault();
               const form = event.currentTarget;

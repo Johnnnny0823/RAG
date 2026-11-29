@@ -23,14 +23,11 @@ test("search is first and sign-in leaves the local draft intact", async ({ page 
 });
 
 
-test("App draft can be cleared and the guide is available from the homepage", async ({ page }) => {
+test("Patent draft can be cleared and the guide is available from the homepage", async ({ page }) => {
   await page.goto("/");
   const idea = page.getByLabel(/^構想描述（最多 /);
-  const app = page.getByRole("button", { name: "App 構想", exact: true });
-  await app.click();
-  await expect(app).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "帶入課綱提醒 App 範例" }).click();
-  await expect(idea).toHaveValue(/課綱提醒 App.*行事曆/);
+  await page.getByRole("button", { name: "帶入廢水加藥範例" }).click();
+  await expect(idea).toHaveValue(/廢水自動加藥系統.*光學感測器/);
   await page.getByRole("button", { name: "新增特徵" }).click();
   const feature = page.getByLabel("特徵描述", { exact: true });
   await feature.fill("轉換課綱的相對週次");
@@ -41,7 +38,7 @@ test("App draft can be cleared and the guide is available from the homepage", as
   const clear = page.getByRole("button", { name: "清除本次構想" });
   await clear.click();
   await page.getByRole("button", { name: "保留本次構想" }).click();
-  await expect(idea).toHaveValue(/課綱提醒 App/);
+  await expect(idea).toHaveValue(/廢水自動加藥系統/);
   await expect(ipc).toHaveValue("G06F");
   await clear.click();
   await page.getByRole("button", { name: "確認清除" }).click();
@@ -51,7 +48,7 @@ test("App draft can be cleared and the guide is available from the homepage", as
   await expect(ipc).not.toBeVisible();
   await page.getByText("進階篩選與排序", { exact: true }).click();
   await expect(ipc).toHaveValue("");
-  await expect(app).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "專利研究", exact: true })).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("link", { name: "使用指南" }).click();
   await expect(page).toHaveURL(/#research-guide$/);
@@ -60,7 +57,7 @@ test("App draft can be cleared and the guide is available from the homepage", as
   await expect(page.getByText(/第二階段擴大官方測試語料/)).toBeVisible();
 });
 
-test("pending analysis shows an indeterminate progress bar and keeps the App draft on failure", async ({ page }) => {
+test("pending analysis shows an indeterminate progress bar and keeps the patent draft on failure", async ({ page }) => {
   const endpoint = "**/api/v1/queries/analyze";
   let resume: () => void = () => {};
   const pending = new Promise<void>((resolve) => { resume = resolve; });
@@ -69,7 +66,6 @@ test("pending analysis shows an indeterminate progress bar and keeps the App dra
     await route.continue();
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "App 構想", exact: true }).click();
   const idea = page.getByLabel(/^構想描述（最多 /);
   await idea.fill("我想做課綱提醒 App，從 PDF 擷取作業期限，再匯出到行事曆。");
   const response = page.waitForResponse((entry) => entry.url().endsWith("/api/v1/queries/analyze"));

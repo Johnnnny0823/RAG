@@ -24,6 +24,10 @@ EXPORT_QUERIES = {
         SELECT id, project_id, request, settings, created_at FROM search_runs
         WHERE user_id = %s ORDER BY created_at, id
     """,
+    "product_research_runs": """
+        SELECT id, created_at, snapshot FROM product_research_runs
+        WHERE user_id = %s ORDER BY created_at, id
+    """,
     "search_candidates": """
         SELECT c.run_id, c.position, c.document_id, c.result
         FROM search_run_candidates c JOIN search_runs r ON r.id = c.run_id
@@ -62,6 +66,7 @@ class ResearchExport(BaseModel):
     saved_patents: list[dict]
     search_runs: list[dict]
     search_candidates: list[dict]
+    product_research_runs: list[dict]
     comparisons: list[dict]
     sessions: list[dict]
     messages: list[dict]

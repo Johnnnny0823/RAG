@@ -32,6 +32,7 @@ RESEARCH_GRANTS = {
     "login_failures": "SELECT, INSERT, DELETE",
     "projects": "SELECT, INSERT, UPDATE, DELETE",
     "search_runs": "SELECT, INSERT, UPDATE, DELETE",
+    "product_research_runs": "SELECT, INSERT",
     "search_jobs": "SELECT, INSERT, UPDATE, DELETE",
     "generated_reports": "SELECT, INSERT, UPDATE, DELETE",
     "search_run_candidates": "SELECT, INSERT",

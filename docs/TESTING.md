@@ -100,6 +100,14 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 第二階段之後以同一指令輸出到 .patent-data/quality-review-packet-v2.html。在 Chromium 打開新檔並匯入既有 AI 草稿，34 筆建議全部維持摺疊，34 個分數、理由欄和複核者欄均維持空白。離線 Playwright 回歸使用明示測試資料驗證填寫、匯出及重新匯入草稿；Pytest 確認只變更標籤狀態不足以把 AI 資料當作人工複核。
 
+## App 產品研究驗收
+
+- 一般 Playwright 27 項通過，包含同一構想依區域呼叫產品與專利路由、同意前阻擋搜尋，以及來源失效和無結果同時顯示。產品路由在瀏覽器測試使用明示 fixture。專利路由仍打隔離 API。
+- 隔離 PostgreSQL 15 項通過，空卷遷移至 `0024_product_research`，驗證產品歷史、明細、報告及帳號匯出。第一次指定了錯的測試資料庫名，改用專用 `patentscope_test` 後完整重跑。Windows 預設 pytest 暫存目錄另遇到權限錯誤，改用專案內專用 `--basetemp` 後重跑。
+- `python scripts/smoke_product_research.py --api http://127.0.0.1:18308 --allow-external --output .patent-data/product-intelligence/live-four-cases-final.json` 實測兩個來源。AI 自律、智慧冰箱、AI 履歷、IT 資產管理分別取得 8、8、7、7 筆候選，及 10、0、4、5 則議題標題。首次智慧冰箱泛用詞帶回食物銀行專案，改用較精準的 `fridge inventory` 重查。IT 資產回應仍含待核對項目。計數衡量來源回應及候選範圍。
+- 以實際瀏覽器勾選對外查詢後找到 FridgeBuddy、NoWaste 等候選，核對頁面候選卡、矩陣及下一步。截圖 `.patent-data/product-intelligence/live-product-results.jpg`。本機模型首次未取得可核對草稿，已加入逐字擷取規則備援，結果有獨立標示。
+- 目前的市場覆蓋限於 GitHub 儲存庫與議題、臺灣 App Store 上架資料。官網正文、商店評論、跨來源重複產品辨識及比較品質須繼續驗證。
+
 ## App 構想與使用指南驗收
 
 在隔離的 Compose 開發服務（18302）執行 Playwright 全套，共 24 項通過。新增斷言涵蓋 App 範例、進度提示在分析等待與失敗時的狀態、取消或確認清除、指南與歷史、匿名草稿帶入登入。測試延後送出真實分析請求，接收未設定模型的 503，確認畫面提供手動新增特徵的途徑。初跑發現工作台測試的頁首選擇器同時匹配站內指南，改為精確檢查 H1 後完整重跑通過。

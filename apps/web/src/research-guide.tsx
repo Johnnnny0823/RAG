@@ -7,10 +7,12 @@ export function ResearchGuide() {
       </p>
       <h3 className="mt-4">第一次使用</h3>
       <ol className="my-2 list-decimal space-y-1 pl-5">
-        <li>選一般發明或 App 構想，輸入你的想法，也可以帶入範例。</li>
+        <li>在專利研究輸入發明構想，也可以帶入範例。</li>
         <li>按 AI 拆解技術特徵，檢查模型整理的項目，補上遺漏的技術或檢索詞。</li>
         <li>搜尋臺灣專利，點開候選文件查看請求項與官方來源。需要留存時，登入工作台再使用搜尋並保存。</li>
       </ol>
+      <h3 className="mt-4">App 產品研究</h3>
+      <p className="my-2">整理產品需求與客群，另外確認可對外送出的公開關鍵詞。從 GitHub 與臺灣 App Store 找候選，逐項核對公開描述，再用最小原型驗證差異。登入後可保存產品研究與下載報告。</p>
       <h3 className="mt-4">各區功能</h3>
       <dl className="my-2 space-y-3">
         <div><dt>發明構想與進階篩選</dt><dd>編輯技術特徵、設定必要項目，並依公開／公告日期、分類或申請人縮小範圍。清除本次構想只會清掉目前的編輯和結果。</dd></div>

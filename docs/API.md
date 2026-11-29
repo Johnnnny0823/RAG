@@ -9,6 +9,18 @@
 
 HTTP 503 回應使用 `error.code`（`DATABASE_UNAVAILABLE`）、`error.message`（繁體中文）及 `error.request_id`（UUID）。就緒回應設為 `Cache-Control: no-store`。API 日誌僅記錄失敗類型與請求識別碼。
 
+## 產品構想驗證
+
+| 端點 | 行為 |
+| --- | --- |
+| `POST /api/v1/product-research/analyze` | 接受 `idea`。使用本機模型做有原文依據的需求草稿。模型未配置或輸出不可用時，以可回查原文的規則擷取（`status: rules`），若沒有匹配則回傳 `status: manual`。 |
+| `POST /api/v1/product-research/runs` | 由確認過的 `queries[{term,lane}]`、`sources`、`consent: true` 查公開來源。限 3 組詞，`needs`、`idea` 留在本機。選 `save: true` 時須提供帳號憑證。 |
+| `GET /api/v1/product-research/runs` | 回傳自己最近 30 筆產品研究摘要。 |
+| `GET /api/v1/product-research/runs/{id}` | 讀取本人的已存來源快照與判讀。 |
+| `GET /api/v1/product-research/runs/{id}/report.md` | 下載本人的 Markdown 產品報告。 |
+
+候選、描述重疊、議題線索及其來源一同回傳。查無與來源失效分別標記 `empty`、`unavailable`；另外有 `ok`、`partial` 與 `rate_limited`。完整構想與公開關鍵詞相同時拒絕查詢。產品 API 錯誤用 FastAPI `detail.code`、`detail.message`；表單驗證不回顯私人輸入，產品回應使用 `Cache-Control: no-store`。專利 API 契約維持原樣。
+
 ## 專利精確查詢與文件版本
 
 | 方法 | 路徑 | 結果 |
