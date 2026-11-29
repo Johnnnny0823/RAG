@@ -1,5 +1,23 @@
 # Agent Handoff
 
+## 2026-11-29 Web-first 與 PWA
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `948e8ea`。
+- Current milestone and status: 隔離版 PWA 安裝資格與瀏覽器回歸已驗收。M5 人工複核維持 IN_PROGRESS。Electron 維持 NOT_STARTED。
+- Goal of this session: 補齊桌面安裝資源、驗證一般網頁使用及兩個研究入口，維持未來桌面封裝空間。
+- Files changed (with purpose): Manifest 與 PNG 安裝圖示、Service Worker 靜態快取 v2、`pwa.spec.ts`、官源工作流程步驟標籤及操作、架構與驗收文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 前端 lint、正式建置、PWA Playwright 10 項、一般 E2E 27 項、真實產品 E2E 3 項通過。Chrome 和 Edge 暫用設定檔的安裝資格檢查無錯誤。
+- Tests NOT run and reason: 未在作業系統確認安裝或由桌面啟動，未更新正式本機 HTTPS 部署。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 真實產品測試依既有來源設定查 GitHub 與 Apple，見[來源與架構](ARCHITECTURE.md#app-產品研究)。本輪未擴充或重新標註專利語料。
+- Known bugs / risks / blockers: 已開啟的分頁或舊安裝視窗可能延後新版 Service Worker 啟用。人工相關性複核依決定維持待辦。
+- Decisions made (ADR links): 維持[瀏覽器與桌面封裝邊界](ARCHITECTURE.md#瀏覽器與未來桌面封裝)，安裝選項由瀏覽器決定。
+- Uncommitted changes / file ownership warnings: 本機 Playwright 跡證位於 `.patent-data/pwa-web-first/`。
+- Next 1–3 concrete actions: 擴充並核對來源覆蓋，持續改善檢索品質。正式部署換版時驗證受信任 HTTPS 與桌面啟動。
+- Exact reproduction steps: 依 [PWA 驗收指令](TESTING.md#web-first-與-pwa-驗收)使用封裝預覽 18308。
 ## 2026-11-29 產品構想驗證重構
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。

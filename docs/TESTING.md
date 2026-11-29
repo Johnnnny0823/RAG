@@ -1,5 +1,20 @@
 # 測試與驗收
 
+## Web-first 與 PWA 驗收
+
+2026-11-29，使用重建的 Nginx 封裝預覽 `http://127.0.0.1:18308` 執行下列指令。
+
+```powershell
+$env:PATENTSCOPE_E2E_URL = 'http://127.0.0.1:18308'
+$env:PATENTSCOPE_E2E_DEPLOY = '1'
+$env:PATENTSCOPE_E2E_CROSS_BROWSER = '1'
+npm run test:e2e --prefix apps/web -- pwa.spec.ts
+```
+
+10 項通過，涵蓋桌面、平板與手機模擬的 Chromium，以及桌面 Firefox、WebKit。確認 Manifest 回應類型、安裝識別、兩款 PNG 尺寸、專利和 App 產品入口、Service Worker 接管、公開 API 與私人產品歷史 API 皆走網路、離線備援和重新連線。另以 Windows 上的 Chrome 和 Edge 各開一個暫用設定檔檢查，兩者均回報零個安裝資格錯誤。未操作作業系統的安裝確認及桌面啟動，也未測實體手機。
+
+`npm run lint --prefix apps/web` 與 `npm run build --prefix apps/web` 通過。一般 Playwright 在 API 與資料庫相連的隔離預覽 18306 執行，27 項通過，3 項真實外部來源案例按配置略過。這 3 項另在 18308 以 `PATENTSCOPE_E2E_PRODUCT_LIVE=1` 對 `product-research.spec.ts --grep product-live` 單獨執行且全數通過，使用 GitHub／Apple 實際來源，驗證保存、重開、下載與匿名隔離。本輪未重算檢索品質，人工複核仍列待辦。
+
 每次功能變更先跑相關單元及 API 測試，再用隔離 Compose 專案與測試帳號驗證瀏覽器流程。不得將測試資料匯入正式索引。官方樣本的來源和重建方式見 [資料來源](DATA_SOURCES.md) 與 [環境設定](SETUP.md)。
 
 ```powershell
