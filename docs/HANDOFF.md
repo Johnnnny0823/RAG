@@ -10,7 +10,7 @@
 - Files changed (with purpose): `research.tsx`、`style.css` 調整入口、表單與回饋，Playwright 更新篩選操作並新增首屏回歸，README 與測試紀錄更新步驟。
 - Database migrations added/applied: 無新遷移。CI 型態與封裝型態的隔離環境可由空資料卷啟動。
 - API/Schema changes: 無。
-- Commands actually run and results: 前端 lint、型別檢查和 build 通過。一般 Playwright 完整重跑 18 項通過，背景搜尋接續 3 項、封裝 PWA 3 項、官方案號 3 項通過，官源完整桌面研究及特徵編輯 2 項通過。首次本機失敗及診斷見 TESTING。
+- Commands actually run and results: 前端 lint、型別檢查和 build 通過。一般 Playwright 完整重跑 18 項通過，背景搜尋接續 3 項、封裝 PWA 3 項、官方案號 3 項通過，官源完整研究及特徵編輯 6 項通過，覆蓋桌面、平板與手機。程式碼提交的一般 GitHub CI 通過。首次本機失敗及診斷見 TESTING。
 - Tests NOT run and reason: 本次未安裝實體裝置 PWA 或更新正式本機部署。產品查重維持線框圖。
 - Data sources checked (exact URL/date) and license/access notes: 本次沿用 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)與既有測試官源；未新增下載範圍或資料授權。
 - Known bugs / risks / blockers: 現用 18443 仍是上一版，待同意更新部署後才能看到新首頁。正式產品查重尚缺可核對的連線資料來源。

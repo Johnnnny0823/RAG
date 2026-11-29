@@ -106,7 +106,7 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 在 `docker-compose.deploy.yml` 的隔離封裝前端執行 `PATENTSCOPE_E2E_DEPLOY=1` 的 `pwa.spec.ts`，3 項通過。核對 manifest 從同一根路徑啟動、首頁入口存在、服務工作程序生效、離線提示與私人 API 無快取。實機安裝圖示未重跑。
 
-將同一封裝前端接到已有 TIPO 資料的隔離測試 API，設 `PATENTSCOPE_E2E_TIPO=versions` 執行 `patent-number.spec.ts`，3 項通過。設 `PATENTSCOPE_E2E_TIPO=1` 的 `tipo-research.spec.ts` 在桌面通過兩項，含官方搜尋、引文查證、歷史與 PDF，以及多條件特徵分析。另見 [GitHub 一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 與 [官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278)。
+將同一封裝前端接到已有 TIPO 資料的隔離測試 API，設 `PATENTSCOPE_E2E_TIPO=versions` 執行 `patent-number.spec.ts`，3 項通過。設 `PATENTSCOPE_E2E_TIPO=1` 的 `tipo-research.spec.ts` 在桌面、平板與手機合計 6 項通過（約 6 分半），含官方搜尋、引文查證、歷史與 PDF，以及多條件特徵分析。[GitHub 一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 已通過。[官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278) 已觸發，交付時仍在執行。
 
 ## Playwright TypeScript 冒煙測試
 
