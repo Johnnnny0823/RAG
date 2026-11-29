@@ -100,6 +100,14 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 
 第二階段之後以同一指令輸出到 .patent-data/quality-review-packet-v2.html。在 Chromium 打開新檔並匯入既有 AI 草稿，34 筆建議全部維持摺疊，34 個分數、理由欄和複核者欄均維持空白。離線 Playwright 回歸使用明示測試資料驗證填寫、匯出及重新匯入草稿；Pytest 確認只變更標籤狀態不足以把 AI 資料當作人工複核。
 
+## 正式前端與 PWA 共用研究流程
+
+在 CI 同型態的隔離 Compose 服務執行 `npm run test:e2e --prefix apps/web`。桌面、平板、手機 Chromium 共 18 項通過，涵蓋匿名首屏與工作台入口、工作台帳號與專案、範例查詢表單、進階篩選、逾時與重試。第一次平行工作共用 Playwright 輸出目錄，部分跡證被覆寫，另一次桌面註冊遇到 5 秒等待上限。以獨立輸出目錄完整重跑，未更改既有斷言。未啟動背景工作程序時，另執行 `PATENTSCOPE_E2E_PENDING_SEARCH=1` 的 `search-resume.spec.ts`，3 項均通過。
+
+在 `docker-compose.deploy.yml` 的隔離封裝前端執行 `PATENTSCOPE_E2E_DEPLOY=1` 的 `pwa.spec.ts`，3 項通過。核對 manifest 從同一根路徑啟動、首頁入口存在、服務工作程序生效、離線提示與私人 API 無快取。實機安裝圖示未重跑。
+
+將同一封裝前端接到已有 TIPO 資料的隔離測試 API，設 `PATENTSCOPE_E2E_TIPO=versions` 執行 `patent-number.spec.ts`，3 項通過。設 `PATENTSCOPE_E2E_TIPO=1` 的 `tipo-research.spec.ts` 在桌面通過兩項，含官方搜尋、引文查證、歷史與 PDF，以及多條件特徵分析。另見 [GitHub 一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 與 [官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278)。
+
 ## Playwright TypeScript 冒煙測試
 
 在獨立 Compose 專案執行，使用專用連接埠及新 PostgreSQL 資料卷。案例自行註冊合成帳號及新增測試專案，正常完成時透過 UI 刪除。若中途失敗，合成資料可能留在測試卷中。

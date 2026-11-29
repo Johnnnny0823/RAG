@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 2026-11-29 正式前端研究流程整合
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，程式碼 `6baf7da`。
+- Current milestone and status: 搜尋優先介面整合已通過本機驗收。舊部署未更新。
+- Goal of this session: 把核准的線框圖流程接到真實專利 API，同一正式前端供瀏覽器及 PWA 開啟。
+- Files changed (with purpose): `research.tsx`、`style.css` 調整入口、表單與回饋，Playwright 更新篩選操作並新增首屏回歸，README 與測試紀錄更新步驟。
+- Database migrations added/applied: 無新遷移。CI 型態與封裝型態的隔離環境可由空資料卷啟動。
+- API/Schema changes: 無。
+- Commands actually run and results: 前端 lint、型別檢查和 build 通過。一般 Playwright 完整重跑 18 項通過，背景搜尋接續 3 項、封裝 PWA 3 項、官方案號 3 項通過，官源完整桌面研究及特徵編輯 2 項通過。首次本機失敗及診斷見 TESTING。
+- Tests NOT run and reason: 本次未安裝實體裝置 PWA 或更新正式本機部署。產品查重維持線框圖。
+- Data sources checked (exact URL/date) and license/access notes: 本次沿用 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)與既有測試官源；未新增下載範圍或資料授權。
+- Known bugs / risks / blockers: 現用 18443 仍是上一版，待同意更新部署後才能看到新首頁。正式產品查重尚缺可核對的連線資料來源。
+- Decisions made (ADR links): 同一正式前端供網站和 PWA 使用。沿用既有帳號、API、資料庫及登入狀態行為。
+- Uncommitted changes / file ownership warnings: 截圖、失敗 trace 和本機結果留在 `.patent-data/ui-integration-evidence/`。
+- Next 1–3 concrete actions: 檢視 [一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 與 [官方 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278)。待使用者確認後更新本機部署。
+- Exact reproduction steps: [共用研究流程測試](TESTING.md#正式前端與-pwa-共用研究流程)與 [本機操作教學](../README.md#本機操作教學)。
+
 ## 2026-11-29 工作台教學與入口規劃
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。
