@@ -4,7 +4,7 @@
 
 **Research Before You Build. 先研究，再開發；讓創新建立在證據之上。**
 
-[![CI](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml/badge.svg?branch=codex%2Fretrieval-quality)](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml)
+[![CI](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml)
 ![Architecture](https://img.shields.io/badge/Architecture-Web--first-0f766e)
 ![Status](https://img.shields.io/badge/Status-MVP%20validation-informational)
 
@@ -239,6 +239,10 @@ PWA 使用同一網站。在支援的瀏覽器及安全來源下，可按「安�
 | [PROGRESS](docs/PROGRESS.md) / [HANDOFF](docs/HANDOFF.md) | 進度與接續工作 |
 | [DECISIONS](docs/DECISIONS.md) | 架構決策 |
 | [AGENTS](AGENTS.md) / [CLAUDE](CLAUDE.md) | AI 協作契約 |
+
+## 授權與第三方資料
+
+程式碼授權由維護者確認中，目前尚未提供專案 LICENSE。第三方套件與官方資料各自保留原授權及顯名要求，見 [第三方說明](docs/THIRD-PARTY.md)。
 
 ## 系統限制與研究責任
 

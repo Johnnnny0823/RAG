@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 2026-11-30 Release Audit
+
+- Date/time (timezone): 2026-11-30，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: codex/release-audit，基準 main 1507686。
+- Current milestone and status: CONDITIONAL GO，正式更新與發布待使用者確認。
+- Goal of this session: 凍結 MVP，驗證現有功能、資料、部署及必要風險。
+- Files changed (with purpose): README 的 main badge 與授權狀態；THIRD-PARTY、RELEASE-REVIEW、Release Notes 草稿、PROGRESS、TESTING 及本交接。
+- Database migrations added/applied: 無新增；正式備份的隔離還原由 0023 升級到 0024，原 32 表內容指紋一致。
+- API/Schema changes: 無。
+- Commands actually run and results: Ruff、169 Python、15 integration、27 一般 E2E、6 真實專利、3 真實產品、10 PWA、前端三項、HTTPS 與官源 smoke、23 原件核對通過。
+- Tests NOT run and reason: 正式 18443 尚未換版，需確認；800 次既有評估不重跑；Tag 未發布。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-30 以既有官源原件驗證、GitHub 與 Apple 實際來源查詢。來源條件見 DATA_SOURCES 及 ARCHITECTURE。
+- Known bugs / risks / blockers: 瀏覽器未信任本機 CA。Ollama 共用服務公開綁定 11434，遠端可達性未驗。產品模型此次走 rules 回退。程式碼授權待決定。
+- Decisions made (ADR links): 僅驗收與文件，人工相關性與擴充列後續 Roadmap。
+- Uncommitted changes / file ownership warnings: 使用者資料及備份僅在本機，未追蹤。
+- Next 1–3 concrete actions: 取得正式更新確認，依備份與既有設定換版並在 18443 重跑 Playwright；確認發布及授權。
+- Exact reproduction steps: 見 RELEASE-REVIEW 的版本、環境、指令與備份指標。
+
 ## 2026-11-29 README 產品敘事重構
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。
