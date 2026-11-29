@@ -105,8 +105,26 @@ python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 
 - 一般 Playwright 27 項通過，包含同一構想依區域呼叫產品與專利路由、同意前阻擋搜尋，以及來源失效和無結果同時顯示。產品路由在瀏覽器測試使用明示 fixture。專利路由仍打隔離 API。
 - 隔離 PostgreSQL 15 項通過，空卷遷移至 `0024_product_research`，驗證產品歷史、明細、報告及帳號匯出。第一次指定了錯的測試資料庫名，改用專用 `patentscope_test` 後完整重跑。Windows 預設 pytest 暫存目錄另遇到權限錯誤，改用專案內專用 `--basetemp` 後重跑。
 - `python scripts/smoke_product_research.py --api http://127.0.0.1:18308 --allow-external --output .patent-data/product-intelligence/live-four-cases-final.json` 實測兩個來源。AI 自律、智慧冰箱、AI 履歷、IT 資產管理分別取得 8、8、7、7 筆候選，及 10、0、4、5 則議題標題。首次智慧冰箱泛用詞帶回食物銀行專案，改用較精準的 `fridge inventory` 重查。IT 資產回應仍含待核對項目。計數衡量來源回應及候選範圍。
-- 以實際瀏覽器勾選對外查詢後找到 FridgeBuddy、NoWaste 等候選，核對頁面候選卡、矩陣及下一步。截圖 `.patent-data/product-intelligence/live-product-results.jpg`。本機模型首次未取得可核對草稿，已加入逐字擷取規則備援，結果有獨立標示。
+- 以實際瀏覽器勾選對外查詢後找到 FridgeBuddy、NoWaste 等候選，核對頁面候選卡、矩陣及下一步。截圖 `.patent-data/product-intelligence/live-product-results.jpg`。本機模型首次未取得可核對草稿，已加入逐字擷取規則備援，結果有獨立標示。 實際自律管理構想在模型逾時後回傳 `rules`，取得目標客群、痛點與兩項功能，四段描述均可在輸入逐字核對。
 - 目前的市場覆蓋限於 GitHub 儲存庫與議題、臺灣 App Store 上架資料。官網正文、商店評論、跨來源重複產品辨識及比較品質須繼續驗證。
+
+### 產品研究最終驗收
+
+`pytest -q --ignore=tests/integration --basetemp <專用目錄>` 為 168 passed；獨立 PostgreSQL 為 15 passed。一般 Playwright 27 passed。封裝 PWA 為 3 passed。前端 lint、型別檢查、建置與 Ruff 全部通過。既有 Starlette/httpx 測試介面有 1 則棄用警告。
+
+設定 `PATENTSCOPE_E2E_PRODUCT_LIVE=1`，以 `PATENTSCOPE_E2E_URL=http://127.0.0.1:18308` 執行 `product-research.spec.ts --grep product-live`，桌面、平板與手機 3 passed。測試用合成帳號保存真實來源的研究，清除當前構想後從歷史重新開啟、下載並檢查 Markdown，核對匿名讀取被拒絕及專利歷史不混入。帳號在測試結尾清理。
+
+| 要求 | 實際證據 |
+| --- | --- |
+| 產品領域分析 | 獨立 prompt 及需求 schema，產品來源只走固定 GitHub／Apple 來源。單元測試驗證虛構描述無法通過構想原文檢查。 |
+| 真實來源、缺漏與失敗 | 四構想煙霧測試逐筆保留 URL、時間與來源狀態，fixture API 測試驗證空結果、限流、部分來源失敗。 |
+| 對外隱私控制 | 同意前禁止搜尋，完整構想與公開詞相同則拒絕。傳輸測試核對只送使用者確認的公開詞。 |
+| 產品對照與判讀 | 來源文字對應需求維度，判讀使用文字重疊及未知，議題原文連回來源。定位、取捨、驗證與量測方式隨需求產生。 |
+| 歷史、報告與權限 | PostgreSQL 的雙帳號測試與實際來源瀏覽器保存／重開／下載流程。 |
+| 專利回歸 | [ab4a938 的一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46236725850) 和 [官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46236735089) 成功。 |
+| 資料庫 | 全新資料卷套用唯一 head `0024_product_research`，產品資料獨立於專利表，降版先檢查是否有研究資料。 |
+
+這次工程驗收提供可追溯的有限產品樣本。產品競爭力、使用者痛點是否普遍及市場缺口仍須使用者研究。公開議題只採標題，未擷取商店評論或官網正文。
 
 ## App 構想與使用指南驗收
 

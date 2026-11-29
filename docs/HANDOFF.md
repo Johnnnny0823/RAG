@@ -5,18 +5,18 @@
 - Date/time (timezone): 2026-11-29，Asia/Taipei。
 - Agent: Codex。
 - Branch / commit SHA: `codex/retrieval-quality`，基準 `89651d3`。
-- Current milestone and status: Product Intelligence IN_PROGRESS。
+- Current milestone and status: Product Intelligence 工程驗收 DONE。
 - Goal of this session: 解開原有 App 提示與專利流程的耦合，完成一條真實產品研究與保存路徑。
 - Files changed (with purpose): `services/product_intelligence/`、`services/api/product_research.py`、`apps/web/src/product-research.tsx` 與入口整合、Migration、單元／API／整合／Playwright 測試、煙霧腳本與契約文件。
 - Database migrations added/applied: `0024_product_research` 在新的隔離卷套用。產品快照、歷史、報告與專利資料分表隔離。
 - API/Schema changes: 新增 `/api/v1/product-research`。可編輯的產品需求、明確公開詞、來源狀態、議題線索及決策建議。既有專利 API 維持原樣。
-- Commands actually run and results: 隔離整合 15 項、一般 Playwright 27 項通過。真實查源四案例均有資料，手動 Playwright 瀏覽器完成智慧冰箱產品研究並保存畫面。細節見 [產品研究驗收](TESTING.md#app-產品研究驗收)。
-- Tests NOT run and reason: 新版本的完整官方專利 CI 須再跑；前版 runner 已通過。產品來源的候選相關性及產品商業判讀尚未有人工評估。
+- Commands actually run and results: 單元／API 168 項、隔離整合 15 項、一般 Playwright 27 項、PWA 3 項與真實來源的歷史／報告瀏覽器 3 項通過。真實查源四案例均有資料，手動 Playwright 瀏覽器完成智慧冰箱產品研究並保存畫面。細節見 [產品研究驗收](TESTING.md#app-產品研究驗收)。
+- Tests NOT run and reason: ab4a938 的一般 CI 及官方完整專利 E2E 均通過。產品來源的候選相關性及產品商業判讀尚未有人工評估。
 - Data sources checked (exact URL/date) and license/access notes: 2026-11-29 核對 GitHub REST 與 Apple software 搜尋，使用兩個固定官方來源的匿名請求。官網只保留來源提供的連結。見 [架構與來源](ARCHITECTURE.md#app-產品研究)。
 - Known bugs / risks / blockers: 舊 App 模式只改範例與文字，仍共用專利特徵、TIPO 與專利報告。新版外部用詞策略仍會帶回題意較遠的候選。Apple 評論及產品官網正文沒有自動採集。
 - Decisions made (ADR links): 同一 FastAPI 與 PostgreSQL；產品結果不自動查專利。只有使用者確認的公開詞送外部，產品描述與需求不送出。
 - Uncommitted changes / file ownership warnings: 本機跡證留在 `.patent-data/product-intelligence/`，其中真實查源結果及截圖不進 Git。
-- Next 1–3 concrete actions: 以本次提交跑官方完整專利回歸。補產品歷史及報告瀏覽器驗收，並檢查四組候選的關聯程度及官網／評論限制。
+- Next 1–3 concrete actions: 在更大題庫量測候選相關性，讓技術使用者核對產品差異與未滿足需求。需要擴充官網正文或評論時，先確認來源條款與存取方式。
 - Exact reproduction steps: 18308 隔離預覽，從「App 產品研究」選範例、整理或新增需求、確認公開詞，再搜尋。亦可用 `scripts/smoke_product_research.py` 取得四案例報告。
 
 ## 2026-11-29 App 構想入口與研究操作提示
