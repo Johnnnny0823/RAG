@@ -1,5 +1,275 @@
 # Agent Handoff
 
+## 2026-11-29 README 產品敘事重構
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 d7bf32e。
+- Current milestone and status: README 重構完成；M5 人工評估仍待辦。
+- Goal of this session: 依使用者完整寫作要求，呈現發想、雙引擎、差異化、工程證據與未來方向。
+- Files changed (with purpose): README.md 重新編排；docs/LOCAL_GUIDE.md 保存原 README 全文與有效操作；docs/screenshots/ 保存兩張真實介面；PROGRESS 與本交接更新。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: Python 核對文件與圖片相對路徑及圍欄；Playwright 開啟專利／產品工作台並擷取畫面；Mermaid 11 parser 通過；git diff --check 通過。另查 d7bf32e 的 CI 為 success。
+- Tests NOT run and reason: 本輪僅文件與截圖，未重跑完整產品單元、資料庫或官源 E2E。嘗試擷取新檢索結果時未出現預期文件，該張未保存或用於 README；既有案例均標示原紀錄日期。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 核對 https://www.patlytics.ai/claim-charts 及其 MCP 官方文章。TIPO https://www.tipo.gov.tw/tw/patents/515-99697.html 直接讀取 403，使用官方搜尋摘要。https://www.perplexity.ai/patents 無可讀正文，功能保留未確認。
+- Known bugs / risks / blockers: 人工相關性與專家驗證仍待；競品表屬公開文件核對，未做帳號內實測。
+- Decisions made (ADR links): 以原操作指南保留舊 README 細節；產品現況依程式與既有測試標示。
+- Uncommitted changes / file ownership warnings: 本輪僅文件及公開示範截圖。
+- Next 1–3 concrete actions: 取得競品可讀官方資訊時補表；人工標註後更新品質評估；持續驗證使用者價值。
+- Exact reproduction steps: GitHub 開啟 README，核對兩張圖片與 Mermaid，操作指南連到 LOCAL_GUIDE。
+
+
+## 2026-11-29 研究進度與產品比對線索
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `24ad3ee`。
+- Current milestone and status: 預覽修正完成。M5 人工複核維持 IN_PROGRESS。
+- Goal of this session: 修正預覽嵌入模型錯誤，讓產品證據與研究進度可閱讀。
+- Files changed (with purpose): `product_research.py`、`pipeline.py`、`sources.py`、`product-research.tsx`、`research.tsx`、`research-progress.tsx` 及回歸測試與文件。
+- Database migrations added/applied: 無新增遷移。專用預覽以既有官方批次樣本建詞彙與語意索引，117 個版本、1,624 筆向量。
+- API/Schema changes: 產品研究可選 NDJSON 進度串流，原 JSON 合約可繼續使用。
+- Commands actually run and results: Ruff、前端 lint、建置和 169 項 Python 測試通過。一般 Playwright 27 項與另行執行的真實產品保存、重開和匯出 3 項通過。另重現 AI 自律案例進度與 App Store 引文，及公開號 `202639611` 的專利混合檢索。
+- Tests NOT run and reason: 未更新正式本機 HTTPS 18443 或重跑人工相關性評估。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 以原驗收來源重新查詢 [TIPO 發明公開](https://data.gov.tw/dataset/15996)、[App Store Forest](https://apps.apple.com/tw/app/id866450515)及既有 GitHub 公開搜尋。匯入使用已驗證的官方樣本和雜湊。
+- Known bugs / risks / blockers: 尚無模型內部完成百分比。產品公開描述抽樣仍無法覆蓋所有需求。
+- Decisions made (ADR links): 產品進度顯示已處理來源的實際數量。現有同步模型請求顯示等待估計；以實際取得結果為完成條件。
+- Uncommitted changes / file ownership warnings: 本機驗收產物及官源原件留於隔離位置。
+- Next 1–3 concrete actions: 擴充可驗證的公開比對詞與官源覆蓋，後續另做人工品質評估。
+- Exact reproduction steps: 18308 的 App 產品研究選 AI 自律管理，查 `focus timer` 與 `專注計時`。專利研究查「光硬化性樹脂組成物」。
+
+## 2026-11-29 Web-first 與 PWA
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `948e8ea`。
+- Current milestone and status: 隔離版 PWA 安裝資格與瀏覽器回歸已驗收。M5 人工複核維持 IN_PROGRESS。Electron 維持 NOT_STARTED。
+- Goal of this session: 補齊桌面安裝資源、驗證一般網頁使用及兩個研究入口，維持未來桌面封裝空間。
+- Files changed (with purpose): Manifest 與 PNG 安裝圖示、Service Worker 靜態快取 v2、`pwa.spec.ts`、官源工作流程步驟標籤及操作、架構與驗收文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 前端 lint、正式建置、PWA Playwright 10 項、一般 E2E 27 項、真實產品 E2E 3 項、官方文件號 E2E 3 項通過。Chrome 和 Edge 暫用設定檔的安裝資格檢查無錯誤。[GitHub 官源工作流程](https://github.com/Johnnnny0823/RAG/actions/runs/46254296123)的封裝 PWA 步驟通過。
+- Tests NOT run and reason: 未在作業系統確認安裝或由桌面啟動，未更新正式本機 HTTPS 部署。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 真實產品測試依既有來源設定查 GitHub 與 Apple，見[來源與架構](ARCHITECTURE.md#app-產品研究)。本輪未擴充或重新標註專利語料。
+- Known bugs / risks / blockers: 已開啟的分頁或舊安裝視窗可能延後新版 Service Worker 啟用。人工相關性複核依決定維持待辦。
+- Decisions made (ADR links): 維持[瀏覽器與桌面封裝邊界](ARCHITECTURE.md#瀏覽器與未來桌面封裝)，安裝選項由瀏覽器決定。
+- Uncommitted changes / file ownership warnings: 本機 Playwright 跡證位於 `.patent-data/pwa-web-first/`。
+- Next 1–3 concrete actions: 擴充並核對來源覆蓋，持續改善檢索品質。正式部署換版時驗證受信任 HTTPS 與桌面啟動。
+- Exact reproduction steps: 依 [PWA 驗收指令](TESTING.md#web-first-與-pwa-驗收)使用封裝預覽 18308。
+## 2026-11-29 產品構想驗證重構
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `89651d3`。
+- Current milestone and status: Product Intelligence 工程驗收 DONE。
+- Goal of this session: 解開原有 App 提示與專利流程的耦合，完成一條真實產品研究與保存路徑。
+- Files changed (with purpose): `services/product_intelligence/`、`services/api/product_research.py`、`apps/web/src/product-research.tsx` 與入口整合、Migration、單元／API／整合／Playwright 測試、煙霧腳本與契約文件。
+- Database migrations added/applied: `0024_product_research` 在新的隔離卷套用。產品快照、歷史、報告與專利資料分表隔離。
+- API/Schema changes: 新增 `/api/v1/product-research`。可編輯的產品需求、明確公開詞、來源狀態、議題線索及決策建議。既有專利 API 維持原樣。
+- Commands actually run and results: 單元／API 168 項、隔離整合 15 項、一般 Playwright 27 項、PWA 3 項與真實來源的歷史／報告瀏覽器 3 項通過。真實查源四案例均有資料，手動 Playwright 瀏覽器完成智慧冰箱產品研究並保存畫面。細節見 [產品研究驗收](TESTING.md#app-產品研究驗收)。
+- Tests NOT run and reason: ab4a938 的一般 CI 及官方完整專利 E2E 均通過。產品來源的候選相關性及產品商業判讀尚未有人工評估。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 核對 GitHub REST 與 Apple software 搜尋，使用兩個固定官方來源的匿名請求。官網只保留來源提供的連結。見 [架構與來源](ARCHITECTURE.md#app-產品研究)。
+- Known bugs / risks / blockers: 舊 App 模式只改範例與文字，仍共用專利特徵、TIPO 與專利報告。新版外部用詞策略仍會帶回題意較遠的候選。Apple 評論及產品官網正文沒有自動採集。
+- Decisions made (ADR links): 同一 FastAPI 與 PostgreSQL；產品結果不自動查專利。只有使用者確認的公開詞送外部，產品描述與需求不送出。
+- Uncommitted changes / file ownership warnings: 本機跡證留在 `.patent-data/product-intelligence/`，其中真實查源結果及截圖不進 Git。
+- Next 1–3 concrete actions: 在更大題庫量測候選相關性，讓技術使用者核對產品差異與未滿足需求。需要擴充官網正文或評論時，先確認來源條款與存取方式。
+- Exact reproduction steps: 18308 隔離預覽，從「App 產品研究」選範例、整理或新增需求、確認公開詞，再搜尋。亦可用 `scripts/smoke_product_research.py` 取得四案例報告。
+
+## 2026-11-29 App 構想入口與研究操作提示
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `753af46`。
+- Current milestone and status: 前端研究操作改善已完成本機驗收。
+- Goal of this session: 增加 App 構想，提供分析進度、清除與站內教學。
+- Files changed (with purpose): `research.tsx`、`research-guide.tsx`、`style.css`、Playwright 規格及 README 和驗收文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。App 模式沿用技術特徵分析與混合檢索。
+- Commands actually run and results: `npm run lint --prefix apps/web`、`npm run build --prefix apps/web` 及 `git diff --check` 通過。隔離 Playwright 完整重跑 24 項、封裝 PWA 3 項通過。實際瀏覽器使用短 App 範例取得 3 項特徵，搜尋回傳真實 TIPO 候選，指南與歷史可開啟。
+- Tests NOT run and reason: 未更新 18443 正式本機部署或重新安裝實機 PWA。市場查重不在此階段。
+- Data sources checked (exact URL/date) and license/access notes: 使用既有 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)測試索引。本輪未擴充資料來源。
+- Known bugs / risks / blockers: 本機模型對較長的 App 描述曾回傳無效分析。已改用測試成功的短範例，失敗畫面可引導手動新增特徵。候選相關性未人工驗證。
+- Decisions made (ADR links): 專案歷史放在可收合的使用指南。清除只重設當前研究介面，登入保留匿名草稿。
+- Uncommitted changes / file ownership warnings: 截圖及測試跡證留在 `.patent-data/app-idea-ux-evidence/`。
+- Next 1–3 concrete actions: 需更新正式本機版時，採用核准的部署流程換版。市場查重等有可核對資料來源後另行驗收。
+- Exact reproduction steps: 隔離預覽 18303。按 App 構想、帶入範例、AI 拆解技術特徵、搜尋臺灣專利。見 [測試紀錄](TESTING.md#app-構想與使用指南驗收)。
+
+## 2026-11-29 正式前端研究流程整合
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，程式碼 `6baf7da`。
+- Current milestone and status: 搜尋優先介面整合已通過本機驗收。舊部署未更新。
+- Goal of this session: 把核准的線框圖流程接到真實專利 API，同一正式前端供瀏覽器及 PWA 開啟。
+- Files changed (with purpose): `research.tsx`、`style.css` 調整入口、表單與回饋，Playwright 更新篩選操作並新增首屏回歸，README 與測試紀錄更新步驟。
+- Database migrations added/applied: 無新遷移。CI 型態與封裝型態的隔離環境可由空資料卷啟動。
+- API/Schema changes: 無。
+- Commands actually run and results: 前端 lint、型別檢查和 build 通過。一般 Playwright 完整重跑 18 項通過，背景搜尋接續 3 項、封裝 PWA 3 項、官方案號 3 項通過，官源完整研究及特徵編輯 6 項通過，覆蓋桌面、平板與手機。程式碼提交的一般 GitHub CI 通過。首次本機失敗及診斷見 TESTING。
+- Tests NOT run and reason: 本次未安裝實體裝置 PWA 或更新正式本機部署。產品查重維持線框圖。
+- Data sources checked (exact URL/date) and license/access notes: 本次沿用 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)與既有測試官源；未新增下載範圍或資料授權。
+- Known bugs / risks / blockers: 現用 18443 仍是上一版，待同意更新部署後才能看到新首頁。正式產品查重尚缺可核對的連線資料來源。
+- Decisions made (ADR links): 同一正式前端供網站和 PWA 使用。沿用既有帳號、API、資料庫及登入狀態行為。
+- Uncommitted changes / file ownership warnings: 截圖、失敗 trace 和本機結果留在 `.patent-data/ui-integration-evidence/`。
+- Next 1–3 concrete actions: 檢視 [一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 與 [官方 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278)。待使用者確認後更新本機部署。
+- Exact reproduction steps: [共用研究流程測試](TESTING.md#正式前端與-pwa-共用研究流程)與 [本機操作教學](../README.md#本機操作教學)。
+
+## 2026-11-29 工作台教學與入口規劃
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `5ae062e`。
+- Current milestone and status: 文件修正 DONE。線框圖 IN_PROGRESS，待正式介面整合。
+- Goal of this session: 補齊操作步驟，說明正式本機版、PWA 與線框圖的關係。
+- Files changed (with purpose): README 新增工作台操作章，PROGRESS 和 HANDOFF 更新交付範圍。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 核對前端按鈕與 manifest 啟動路徑、確認 README 標題與相對連結、`git diff --check`。正式本機版就緒端點使用部署 CA 驗證並回傳 200。
+- Tests NOT run and reason: 本次為文件更新，未重新跑登入、歷史及 PDF 瀏覽器測試。既有操作驗收見 TESTING。
+- Data sources checked (exact URL/date) and license/access notes: 本次未新增或重新取得專利來源。
+- Known bugs / risks / blockers: 18296 線框圖沒有帳號、外部產品查詢及資料保存。正式站自簽 CA 需經個別瀏覽器或系統信任。
+- Decisions made (ADR links): 建議同一正式網站提供瀏覽器及 PWA 安裝入口，沿用同一帳號、API 與研究資料。這次僅補教學和規劃。
+- Uncommitted changes / file ownership warnings: 本機線框圖放在未追蹤的 .patent-data 目錄。
+- Next 1–3 concrete actions: 將核准的導航與表單流程接回正式前端。真實產品查重與保存各自驗收後再啟用。
+- Exact reproduction steps: 按 [工作台操作教學](../README.md#工作台操作教學)逐項操作。
+
+
+## 第二階段工程驗收
+
+- Date/time (timezone): Asia/Taipei，驗收日期以本次 Git 提交為準。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，報告提交基準 `8304dfa`，第二階段開發基準 `4045a91`。
+- Current milestone and status: 第二階段工程驗收 DONE。原 M5 人工評估 IN_PROGRESS。
+- Goal of this session: 重建、核對並發布全量已知文件回找結果，確認官方完整瀏覽器流程。
+- Files changed (with purpose): `evaluation/reports/tipo-024019-v1/` 為兩集合的六份報告，`PROGRESS.md`、`TESTING.md`、`EVALUATION.md` 與本交接記載驗收結果。
+- Database migrations added/applied: 本次報告核對無遷移。評估快照含 160 個官方版本及 4,259 筆向量。
+- API/Schema changes: 本次報告核對無。
+- Commands actually run and results: 用 `scripts.evaluate_known_items.merge_reports` 重建 25 批、800 筆，重建報告與發布檔逐位元組相同。無失敗或略過。[一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46179870364) 與 [Official patent E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46178604736) 均成功。後者驗證實際取件與索引、引文支持程度、版本切換、研究歷史及私人報告。
+- Tests NOT run and reason: 官源工作本次未選額外的公報原件 PDF 取件。人工複核依既有決定留待辦，候選池未修改。
+- Data sources checked (exact URL/date) and license/access notes: 使用 [TIPO 發明公開說明書第 024019 期](https://data.gov.tw/dataset/15996) 的固定來源及現有官源索引，來源日期與條款見 [DATA_SOURCES.md](DATA_SOURCES.md)。
+- Known bugs / risks / blockers: 現行嚴格詞彙條件在保留集前十命中 0／120。重排首位低於未重排混合，P95 約 22.47 秒。測試快照只覆蓋有限領域及版本。
+- Decisions made (ADR links): 詞彙回退保留為離線實驗，重排保留原八候選基線。成果存放 Git 分支供審查。
+- Uncommitted changes / file ownership warnings: 25 批原始結果及模型日誌留在本機隔離資料目錄。Git 報告只有公開樣本衍生的查詢和結果。
+- Next 1–3 concrete actions: 用更大固定官源快照驗證詞彙回退與融合。為重排建立啟用門檻。待技術複核者可用時獨立完成 34 組候選。
+- Exact reproduction steps: [分批與合併](TESTING.md#完整已知文件分批與排隊量測)、[結果與三種輸出](EVALUATION.md#已知專利-50-份與背景工作時間)。
+
+## 第二階段詞彙實驗與保留集設定
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 9b89cc2。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 量測現有全詞條件不足，固定可重現的詞彙回退方案以供獨立驗證。
+- Files changed (with purpose): benchmark_lexical_exploration.py、test_known_items.py 及評估與驗收文件。
+- Database migrations added/applied: 無。使用擴充後固定快照的唯讀隔離交易。
+- API/Schema changes: 無。現有詞彙 API 與混合檢索流程維持。
+- Commands actually run and results: 80 筆開發查詢各跑四種詞彙條件。既有條件 0／80 前十命中；任一詞元條件 75／80，P95 約 74 毫秒。代表性查詢已保存 EXPLAIN ANALYZE。提交 3135202 凍結回退方案後，120 筆保留集對照中，前十命中 0／120 → 110／120，P95 4.35 → 77.94 毫秒。4 項已知文件與詞彙規則單元測試通過。
+- Tests NOT run and reason: 完整四模式跑批仍在執行。大語料效能與詞彙回退融合效果待測。
+- Data sources checked (exact URL/date) and license/access notes: 使用已固定的第 024019 期 [TIPO 公開說明書](https://data.gov.tw/dataset/15996)及本機官源索引。
+- Known bugs / risks / blockers: 放寬匹配可能擴大候選。開發集的效能只適用於 160 份測試語料。
+- Decisions made (ADR links): 凍結「先用全詞、未命中時使用任一詞元」方案給保留集驗證，最多 100 筆並沿用欄位權重。預設不用於產品查詢。
+- Uncommitted changes / file ownership warnings: 診斷輸出留在本機 .patent-data。原跑批仍使用既有檢索程式和模型。
+- Next 1–3 concrete actions: 繼續監看既有四模式與官方 CI。評估回退方案在大語料與融合檢索上的效果。
+- Exact reproduction steps: 見 [詞彙條件試驗](TESTING.md#詞彙條件試驗)。
+
+## 第二階段複核來源與離線驗收
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 988aa49。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 阻止離線工具直接將已標示的 AI 初評移入人工複核欄，並以官方候選與瀏覽器實測。
+- Files changed (with purpose): review_packet.js、export_review_packet.py、evaluate_search.py、test_evaluate_search.py、review-packet.spec.ts 與四份紀錄。
+- Database migrations added/applied: 無。
+- API/Schema changes: 產品 API 不變。離線人工複核輸出新增 review_context。保留既有人工複核檔案的讀取。
+- Commands actually run and results: Playwright 測試先重現舊版匯入會把空白人工欄改成 AI 分數。新版用相同 34 筆官方候選及既有 AI 草稿驗證全部人工欄留白。pytest 評估器相關測試 9 項、全套 162 項通過（14 項條件式跳過）。桌面、平板和手機 Chromium 的離線草稿往返 3 項通過。JavaScript 語法、前端 lint 與 typecheck 通過。
+- Tests NOT run and reason: 未進行人工相關性評分；全量四模式回找與遠端官源流程繼續執行。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 由隔離 API 以已驗證雜湊的 [TIPO 官方資料](https://data.gov.tw/dataset/15996)重建原候選。
+- Known bugs / risks / blockers: 評估器可拒絕具 AI 來源標記的假成人工檔，無法以檔案自行驗證填寫者身分。完整四模式仍受本機 CPU 重排耗時影響。
+- Decisions made (ADR links): AI 初評可另行查閱，正式欄位要求複核者輸入，並保留「AI 建議可查閱」的來源紀錄。
+- Uncommitted changes / file ownership warnings: 替代離線 HTML 放在忽略的 .patent-data。官方候選池和既有 AI 草稿未變更。
+- Next 1–3 concrete actions: 持續核對四模式分批結果和遠端驗收。保留人工複核待辦。
+- Exact reproduction steps: 見 [既有人工複核表重建](TESTING.md#既有人工複核表重建)。
+
+
+## 第二階段完整回找資料與排隊量測
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 e043fe2。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 固定 50 個官方全文及 200 筆查詢，提供可分批執行與嚴格合併的評估，以及完成背景工作延遲診斷。
+- Files changed (with purpose): evaluation/tipo_known_items_024019.json、scripts/evaluate_known_items.py、tests/test_known_items.py、scripts/benchmark_search_queue.py 及四份進度文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 從隔離 API 的 60 個現有全文選取 50 個，所有版本和查詢通過分組與識別碼檢查。Pytest 三項分批相關測試通過。排隊測試 15 筆均成功，桌面／平板／手機 Chromium 官源版本切換 3 項通過。最後 pytest 為 161 通過、14 項條件式跳過；Ruff 檢查通過。4／8 候選 A/B 共 64 次檢索，保留上限 8。嵌入批次 2、8、24 各兩輪，共 144 筆向量。原 34 組離線複核表已重新匯出並驗證空白狀態。
+- Tests NOT run and reason: 四模式全量執行中，完整集合報告尚未可用。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 從先前核對的 [TIPO 第 024019 期原件快照](../evaluation/tipo_024019_expansion.json)及隔離 API 讀取正式文件與請求項。
+- Known bugs / risks / blockers: 運行時間主要受本機 CPU 重排限制，歷史 HTTPS 同步秒級延遲仍未重現。
+- Decisions made (ADR links): 每份四種改寫；依申請案切分，使用 20 份開發和 30 份保留。每八筆落盤，只有完整範圍可彙總。已測的四筆試點保留原本分配。
+- Uncommitted changes / file ownership warnings: 輸出與執行日誌在忽略的 .patent-data 路徑。跑批期間保持檢索實作、模型設定及本機索引固定。
+- Next 1–3 concrete actions: 等待隔離環境全量執行並核對兩個合併報告。分支 712cbea 的 [一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46178586151) 已通過。持續監看[官方全文流程](https://github.com/Johnnnny0823/RAG/actions/runs/46178604736)。
+- Exact reproduction steps: 見 [完整已知文件分批與排隊量測](TESTING.md#完整已知文件分批與排隊量測)。本機跑批入口為 .patent-data/run-known-50.ps1，日誌為 .patent-data/quality-known-50.log。若確認原行程已停止，可由該入口跳過已完成批次。
+
+
+## 第二階段官源證據支持回歸
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 b40c450。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 重現並處理可定位引文仍過度支持否定與複合條件的情況。
+- Files changed (with purpose): evidence.py 加入否定、詞彙相關性和各步驟核對。comparisons.py 揭露降級原因。test_evidence_support.py 與 evaluate_citations.py 補回歸；Official patent E2E full 模式加入支持案例並保存失敗 JSON。
+- Database migrations added/applied: 無。
+- API/Schema changes: comparison_version 升至 literal-dense-candidates-v3，欄位契約不變。
+- Commands actually run and results: 支持案例從 4／6 增至 6／6，既有 6 段引文的同版本、原文、字元、XPath 與雜湊均通過。相關單元測試 18 項通過。全套 pytest 為 160 passed、14 skipped，既有 14 項 PostgreSQL 整合在本階段前一切片另跑通過。擴充隔離語料的桌面 Chromium 私人搜尋、引文與 PDF 流程 1 項通過。Ruff 與工作流程 YAML 解析通過。
+- Tests NOT run and reason: 遠端 CI 未跑。跨段落支持、長語句與複雜同義改寫仍需增加獨立案例。
+- Data sources checked (exact URL/date) and license/access notes: 使用先前核對的 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)，2026-11-29，以公開 202639448 的全文與書目版本驗收。
+- Known bugs / risks / blockers: 規則只能降低信心。此版仍依同一片段判讀，多片段推論與技術人工複核待驗證。
+- Decisions made (ADR links): 保留原文引用與原版本，對有反向或缺步驟的候選回傳低一階或不確定。
+- Uncommitted changes / file ownership warnings: 程式由隔離分支執行，未改動長期部署。
+- Next 1–3 concrete actions: 擴充已知文件至 50／200，從開發集測試重排序候選數與延遲，增加跨段落證據案例。
+- Exact reproduction steps: 見 [官源引文支持回歸](TESTING.md#官源引文支持回歸)。
+
+
+## 第二階段擴充樣本、已知文件回找與延遲量測
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，特徵基準 6aeadfe。
+- Current milestone and status: 第二階段 IN_PROGRESS。
+- Goal of this session: 建立可重現的官方全文擴充樣本及四模式試點，診斷歷史延遲。
+- Files changed (with purpose): evaluation/tipo_024019_expansion.json 與 scripts/verify_tipo_snapshot.py 固定原件及重跑驗證。evaluation/tipo_known_items_pilot.json、scripts/evaluate_known_items.py、tests/test_known_items.py 固定目標版本、分離查詢集合和計分。更新 TESTING、PROGRESS、EVALUATION 與本節。
+- Database migrations added/applied: 無。隔離資料庫由 117 增為 160 個文件版本，新增 43 個全文及 2,635 筆向量。
+- API/Schema changes: 無。
+- Commands actually run and results: 固定 65 份 XML 校驗通過，篡改雜湊和來源時確實拒絕。兩次匯入第二次 reused: true。三筆新全文與官方檔逐項對照。新增全文以 Chromium 核對書目、全文、請求項與來源。已知文件兩組各 32 次，輸出 JSON、CSV 和 Markdown。EXPLAIN 七次與配對 HTTP／TLS 各八次已跑。六項相關單元測試通過。
+- Tests NOT run and reason: 未達 50 份與 200 筆，尚未跑大樣本正式驗收。未修改正式部署或跑遠端 CI。背景排隊時間與重排參數 A/B 待測。
+- Data sources checked (exact URL/date) and license/access notes: [官方資料集 15996](https://data.gov.tw/dataset/15996) 和 [固定 FTPS 清單與原件](../evaluation/tipo_024019_expansion.json)，2026-11-29。兩次 FTPS 425 已由既有退避重試恢復。60 份進全文、5 份個案保留書目並隔離 XML 解析。
+- Known bugs / risks / blockers: 詞彙基線對四類短自然語言改寫未命中指定文件。保留集混合加重排把兩筆移出首位。舊 HTTPS 秒級延遲未重現。實測支持錯誤已找到否定語句及複合條件各一案。
+- Decisions made (ADR links): 先用官源小樣本查核經過版本固定的回找。既有相關性初評及 34 組人工候選維持原狀。
+- Uncommitted changes / file ownership warnings: 原工作副本的匯入程式仍由原工作負責。基準及擴充各自以獨立測試專案使用專用資料庫。JSON 結果與測試憑證留在忽略的本機目錄。
+- Next 1–3 concrete actions: 強化否定與多條件引文驗證。擴充保留集與 ICT、半導體和機械案件。以開發集評估重排候選數。
+- Exact reproduction steps: 見 [官方擴充](TESTING.md#第二階段官方擴充重現)、[已知文件](EVALUATION.md#已知專利回找試點)及[延遲](EVALUATION.md#本機詞彙檢索的-http-與-tls-診斷)。
+
+## 第二階段技術特徵拆解與隔離基準
+
+- Date/time (timezone): 2026-11-29（Asia/Taipei）。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 4045a91。
+- Current milestone and status: 第二階段 IN_PROGRESS。既有 34 組人工複核維持待辦。
+- Goal of this session: 保留複雜構想的細部技術、條件及可編輯性，重建官方隔離基準。
+- Files changed (with purpose): query_features.py 換用原文約束的拆解，搜尋與比對 API 及 research.tsx 的上限同步為 8。test_query_features.py、tipo-research.spec.ts 擴充回歸。API、PROGRESS、EVALUATION、TESTING 和本節已更新。
+- Database migrations added/applied: 無新增。兩個獨立 Compose 專案從空白資料卷套用既有鏈。
+- API/Schema changes: 分析版次 technical-features-v2，保留原句。搜尋與比對仍接受原有欄位，features 上限由 5 放寬至 8。
+- Commands actually run and results: Ruff check 及 format 通過。pytest 使用工作區 basetemp 為 150 passed、14 skipped，另外在專用資料卷執行 PostgreSQL 為 14 passed。前端 lint、typecheck、Vite build 與 HTTP smoke 通過。固定 24 個官方檔案雜湊通過，匯入 117 個版本及 1,624 筆向量。Playwright 的桌面、平板及手機 Chromium 各通過原有官源 PDF 及新增八項編輯案例，共 6 項。
+- Tests NOT run and reason: 此分支未執行遠端 CI。人工相關性、全文擴充的重跑以及四模式回找待本階段後續檢查。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 查核 [發明公開說明書](https://data.gov.tw/dataset/15996) 及 [專利說明書](https://data.gov.tw/dataset/15987) 官方目錄。兩者均標示免費、每月更新及政府資料開放授權條款第 1 版。固定 XML 以專案既有 SHA-256 核對。
+- Known bugs / risks / blockers: 六項草稿有四項沒有可用的模型補充詞。過度密集的文字會為保持字數而分段，仍需要使用者確認。單次前後拆解延遲來自不同入口與負載。
+- Decisions made (ADR links): 以原句保證技術描述可追溯，模型補充詞仍需人工確認。此切片先保留既有檢索與比對架構。
+- Uncommitted changes / file ownership warnings: 原開發工作副本有既存未提交的匯入工作，本次使用另一工作副本。
+- Next 1–3 concrete actions: 以第 024019 期 65 筆個案確認擴充、重跑與向量索引，接著建立文件版本固定的已知文件評估。
+- Exact reproduction steps: 見 [第二階段技術特徵回歸](TESTING.md#第二階段技術特徵回歸)與[量測](EVALUATION.md#第二階段技術特徵基線)。
+
 ## 2026-11-28 Chrome 實測與使用教學
 
 - Date/time (timezone): 2026-11-28（Asia/Taipei）。

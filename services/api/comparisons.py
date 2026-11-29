@@ -24,11 +24,12 @@ from services.retrieval.evidence import (
     Verdict,
     indexed_excerpt,
     judge,
+    qualify_support,
     select_excerpt,
 )
 from services.retrieval.embeddings import LocalEmbeddingModel, model_id, vector_literal
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
-from services.retrieval.query_features import TechnicalFeature
+from services.retrieval.query_features import MAX_FEATURES, TechnicalFeature
 
 router = APIRouter(
     prefix="/api/v1/patents",
@@ -118,7 +119,7 @@ def semantic_excerpts(
 
 
 class CompareRequest(BaseModel):
-    features: list[TechnicalFeature] = Field(min_length=1, max_length=5)
+    features: list[TechnicalFeature] = Field(min_length=1, max_length=MAX_FEATURES)
     semantic_evidence: bool = True
 
 
@@ -243,6 +244,11 @@ def compare(document_id: UUID, request: CompareRequest):
                 if method == "semantic"
                 else "本機模型根據字詞命中的單一原文片段判定。"
             )
+            verdict, caveat = qualify_support(
+                feature, excerpt, verdict, literal=method == "literal"
+            )
+            if caveat:
+                basis += caveat
         items.append(
             FeatureComparison(
                 feature_id=feature.feature_id,

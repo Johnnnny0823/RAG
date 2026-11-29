@@ -1,0 +1,405 @@
+{
+  "checked_at": "2026-11-29",
+  "issue": "024019",
+  "limit": 65,
+  "index": {
+    "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/index.xml",
+    "sha256": "7befed78be2cc6067266f13afd4a34f6feca4730b9a717f3f99890d551da9b69"
+  },
+  "manifest": {
+    "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/index_all.xml",
+    "sha256": "2b338d71f59e0de4d987bd3651f0b9044f64182fab6bcda664beae57467a728f"
+  },
+  "specifications": [
+    {
+      "publication_no": "202639611",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639611/113133932-A0304.xml",
+      "cache_key": "655447df78d48e28b5d5631e01890db323dffc1a10f8bb78176660b8f01c27b7",
+      "sha256": "0537aedd633f9c63e7fe06790732cb0bf06e240e0bebf360c725abf9bc98d70a"
+    },
+    {
+      "publication_no": "202639427",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639427/113139336-A0304.xml",
+      "cache_key": "afaf460794fda51d8abac758269536290698b680fc9edfc8962ffab2bae6cecd",
+      "sha256": "5d7598a6e8a8b60ff4ace80ab047f7c22e96d6707fe9244b8cd3543c30b7bd17"
+    },
+    {
+      "publication_no": "202640295",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640295/113150273-A0304.xml",
+      "cache_key": "5a7bc773d826c0b90d6357c598ba675199ff956ff43c4a48b4f6de81eff167a2",
+      "sha256": "e8d2c092e79d2071dea8a510652d926d42e108e4578298b2b5f9d00d256da844"
+    },
+    {
+      "publication_no": "202639396",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639396/114100651-A0304.xml",
+      "cache_key": "fa325a2e5da94ba3559fd5d369c3d6d7a8fdc9b9e549f6c1cd89b08af1d9af42",
+      "sha256": "5ef8785f593905a48656491372cb38dd6ce447444abeef21f8b1489c638fc6ea"
+    },
+    {
+      "publication_no": "202639442",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639442/114100774-A0304.xml",
+      "cache_key": "572ddc25223cbef1534d518209322c95942a4443487c9a55c02bbe1287357e15",
+      "sha256": "c58e0b450d5ff2fe9e7bfd7887b747a4b1d8c88f02fb4344cfbcc3f3dc8536e6"
+    },
+    {
+      "publication_no": "202639320",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639320/114101433-A0304.xml",
+      "cache_key": "898a2eb048b7321defd648e2619085e3da2819cd705a995a17ef1172e1aeed11",
+      "sha256": "768f032256d1fd80caa90e76421e6738f0d359f2704bbf06d43f43fedf186763"
+    },
+    {
+      "publication_no": "202640989",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640989/114104452-A0304.xml",
+      "cache_key": "8cdc42fba8d7393b90e51ca74b8856a665c22e1257fa551563b8979e16a54d1f",
+      "sha256": "ebbb91c5de33e39f62d2f6ac825e84b5db3dc1abb90dafbf47f70806ad45ec0b"
+    },
+    {
+      "publication_no": "202640910",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640910/114106310-A0304.xml",
+      "cache_key": "49158d02b0708fb666c0cd865949f0e1b15a96bce350e52e3af498b7fc8261a0",
+      "sha256": "19243125634c86a4d3dc93249fddec313c6accb22bccdf591054798e6546e253"
+    },
+    {
+      "publication_no": "202640162",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640162/114106690-A0304.xml",
+      "cache_key": "7456eb91b6a3745941e109326e9bc3c17af375d21c572d82f1ca21d603bb878c",
+      "sha256": "838091d244ebaf021106f9efa390c33beb4140a92590b9fbe613c5ed5937d047"
+    },
+    {
+      "publication_no": "202639327",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639327/114108308-A0304.xml",
+      "cache_key": "fcbbd42b7268b1068bd218003a5806652ecc3348db207a81e0208ac7b51d909a",
+      "sha256": "2a279ebee063c9bb5345dd3f0023adb3a7a7a199a6deedaaa54c9795fecda608"
+    },
+    {
+      "publication_no": "202640441",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640441/114109708-A0304.xml",
+      "cache_key": "0c689b3781483a17640d4ac9bb365f7ca284eed7c0324a751517b6ddbec57f5d",
+      "sha256": "7bc1f3224eeefd14d47fb3811c68868cece44edcd0989985ce99ab70af32e725"
+    },
+    {
+      "publication_no": "202640273",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640273/114109719-A0304.xml",
+      "cache_key": "cfa336bae5fcf375e6376849f4839a36cfe2550afca1d33a607cf0d120a42aec",
+      "sha256": "601dbe1f92e25921c402ea16db4204dcec281245d1d02a49477b27e6127de95b"
+    },
+    {
+      "publication_no": "202641358",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641358/114109720-A0304.xml",
+      "cache_key": "95c30539dfaee62c34caed2f13ce0b1a8da09238713aa7350fe2530339d197a2",
+      "sha256": "9781720488530b447dfc4d9c1fe458e9fa061828c70c946b71f86a0ef7d4b6c6"
+    },
+    {
+      "publication_no": "202639448",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639448/114109735-A0304.xml",
+      "cache_key": "abdc6285159c57f7eece6c03dbc0d3a9405bc85cb59d073675641660d26f1172",
+      "sha256": "77ae3a1674a18b5d3505014f10b814ea835887616b8a1df782ddbdc9036306ef"
+    },
+    {
+      "publication_no": "202641133",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641133/114109759-A0304.xml",
+      "cache_key": "cbdafd1007decaab89b0f2a67f8a3e172039a25ac9156a5ed49f2ce62fe1de11",
+      "sha256": "aca4c4d603d6807c212c0ef9139668d00a1da4b8cba66f332bb9d1c0d39df83e"
+    },
+    {
+      "publication_no": "202640647",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640647/114109761-A0304.xml",
+      "cache_key": "499e4615f62a1de56aef7f7c73d52e23ca799a53cdc8f3361744101029a8d7ad",
+      "sha256": "e486ed5590590da6fe59689fb4d47df59dcc163b421a5aa21f3903955b025543"
+    },
+    {
+      "publication_no": "202639291",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639291/114109775-A0304.xml",
+      "cache_key": "887fcfeb77a3719908af852dc331fa71032113300309f3e63d5870272fff9dd6",
+      "sha256": "0c67d45d0a556b97aa24e735bd5a4f05ce4fbbf640b6f891046cf525c0472634"
+    },
+    {
+      "publication_no": "202639803",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639803/114109778-A0304.xml",
+      "cache_key": "8e749f6d5c1d0d56c20623f5a1fab157642f229a28a58acb08e0d33a1a7aac74",
+      "sha256": "7e8ba9700cc5de40d4e0677e62e935a6e7ee0456fd9f5093df332db96f744178"
+    },
+    {
+      "publication_no": "202640537",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640537/114109785-A0304.xml",
+      "cache_key": "ae84ba03b2635a017f5637794c9f240973e5d4fed3538f6149c5a0cd2f5c0cd3",
+      "sha256": "f6261f0d3acd7bc906aecec9160522d0f512a0f0de43c6f1f9bd44ee8c0e0ec4"
+    },
+    {
+      "publication_no": "202640851",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640851/114109786-A0304.xml",
+      "cache_key": "3849177ec7a9ee11c1d3ba967dc236f83f756d4e8379dc1e9f2be2aa41549c2d",
+      "sha256": "9c588784318e1064eccda446251a8699ebd5b867aa7365187e149188e4fe8d3d"
+    },
+    {
+      "publication_no": "202640439",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640439/114109788-A0304.xml",
+      "cache_key": "c310faf671556cc502012d3fe63a90b70f46be09db2a4dcada66a56f00c6edb1",
+      "sha256": "e1356a4d74dfe59640fdd6478ed1ceeaae544aa13551946292c6890614ba7b22"
+    },
+    {
+      "publication_no": "202640992",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640992/114109789-A0304.xml",
+      "cache_key": "67e3a3b40612e707e08ec493e60d6124fcefc75170b6a63731ccf0c4313c25c5",
+      "sha256": "bf6274d18b2e53d2cd8647eaf102348cb97dbfa23794c02d1b81c7b5248e27aa"
+    },
+    {
+      "publication_no": "202640502",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640502/114109807-A0304.xml",
+      "cache_key": "df3b5aa0390b7945d14ec8baaf1845430a678ab6d48f018fa66f433553bc1ddd",
+      "sha256": "6052021581e79bbaed847c43ffaf2a8d3096bac84d7a4f35e2df7c00884b92bf"
+    },
+    {
+      "publication_no": "202640462",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640462/114109809-A0304.xml",
+      "cache_key": "12bc74416eab4f7b52de787985207174057f82591eae4d1a66b129a25344e708",
+      "sha256": "051cbb0c3958444fa1d33a72bd6704d47ddfa7afec291f5ef345ed79512ab227"
+    },
+    {
+      "publication_no": "202640463",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640463/114109811-A0304.xml",
+      "cache_key": "5c8ac31dae340090eb7207564778b44858f69724d6a96c8aac3982b66515f702",
+      "sha256": "f9985764cbb307fcee4ac092ea46b1ee467b38f2499ebbf21b66bf5954b56ae8"
+    },
+    {
+      "publication_no": "202640842",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640842/114109815-A0304.xml",
+      "cache_key": "7776c7ebbdc15537402dc4fd525753324258670cd35731f8681827926b5c3b16",
+      "sha256": "77f2e04fa2a0b12a89fc70215ffc147181a6bf4be68631d45cdf252c04416022"
+    },
+    {
+      "publication_no": "202641238",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641238/114109826-A0304.xml",
+      "cache_key": "8fb71a61ca561c7d9d84522b72eb760ce6f05829e272760876bb1e2e8d8c21b5",
+      "sha256": "db79576e5d7434e2b48097217f58ea5246393b5915508a9c0a3fd4ef015c3859"
+    },
+    {
+      "publication_no": "202641169",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641169/114109830-A0304.xml",
+      "cache_key": "ba5b5bc01fd7877ac5d5d45c91ee900c3db16e0a8e36bfdb1ebcc250d4108a31",
+      "sha256": "08d013d0025c6dc32e2535f2750f916c507efa67a1de7b70699f59ed035e73e1"
+    },
+    {
+      "publication_no": "202641044",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641044/114109839-A0304.xml",
+      "cache_key": "6ef4ab79576736613798cbf0afcdeaf4f9df081f374c494a407ef4990465e4e6",
+      "sha256": "0b78878237cb8eb925501a74c2331fd3747ba5a4684056c1374fcb970bf425e6"
+    },
+    {
+      "publication_no": "202641098",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641098/114109848-A0304.xml",
+      "cache_key": "54a562ba2fc665c025e3302e1b91a30f89aae459c37f7b2169e900a658d565f1",
+      "sha256": "7274d86a1f05210ddbdbac93c1e99c0169ba4454054af0a1425edea1df21b0cd"
+    },
+    {
+      "publication_no": "202639997",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639997/114109858-A0304.xml",
+      "cache_key": "6904969e9f065011f6d360df862531772e118816a7010ac5160a5698bc056776",
+      "sha256": "6a6c668be65e58c584879ba2252e584833f97fe2a87e5134994798ac119fba3f"
+    },
+    {
+      "publication_no": "202641028",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641028/114109859-A0304.xml",
+      "cache_key": "f3ee5e44bfdc17eaf566ff42c04a1dd610b0a2d207254bdd322d9073e8a46bd4",
+      "sha256": "9e9a7f396bc880f1cb88aec85d08d7ae608ffdb6bda7d509602a21ce5e1ff78d"
+    },
+    {
+      "publication_no": "202640616",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640616/114109861-A0304.xml",
+      "cache_key": "77e5742d4a7b6fb57b914bd48190ac94bb9f247c1ac6d086696d6c692b2d9f80",
+      "sha256": "6b9ea38474e9768907c4266496e28f6923b2f7e88caad609da734d701dbdd49c"
+    },
+    {
+      "publication_no": "202640025",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640025/114109862-A0304.xml",
+      "cache_key": "45fb7d804916d9d7b95527f8bf6f4cf22076eb64b04d2c410c512207ebdf2562",
+      "sha256": "ca1e11e5569c3f9e1d64ac8c14f81a54b6ae9e5ac8b210d7bf7e96057f873714"
+    },
+    {
+      "publication_no": "202640503",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640503/114109863-A0304.xml",
+      "cache_key": "6f7faea37f047fc20c475da54e4918d558bd7f0f2b4ce3cd280ba88c32d74d43",
+      "sha256": "d62f9ca912845c05bb9a4a9148ed565704e7aea306057e699aebc984fccea8a7"
+    },
+    {
+      "publication_no": "202640095",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640095/114109865-A0304.xml",
+      "cache_key": "48b385e890139f003f595ccd3f722c0e9d5203d4e0a2cd39489f320fa525928c",
+      "sha256": "9581649c74450514f6fb2e59f966cc65fbefa96b7e186c0389e8aec48d1eda40"
+    },
+    {
+      "publication_no": "202640450",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640450/114109869-A0304.xml",
+      "cache_key": "ce122a59eb9378c26bbdcad543e9d952ea4873eaf35dff746fea22c967aeedc3",
+      "sha256": "ddd42b98bcedec80175d4bb63da9fe8559075e9be652260d64dfe54071865895"
+    },
+    {
+      "publication_no": "202639195",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639195/114109870-A0304.xml",
+      "cache_key": "c35ca6f0180b9f536e940ba4bdd82bff500a8600c7ee782ffea0c30929f9a050",
+      "sha256": "75c44f07c33cd85942c7bcea25e4345a03724682220f000985454b9151d03cea"
+    },
+    {
+      "publication_no": "202641367",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641367/114109876-A0304.xml",
+      "cache_key": "e39e50e115c33e33a72cce36c5f6ea8edfb97dc443a8c44082faee8ac65d85d6",
+      "sha256": "944adfdf4d4b87ba4b40cdf7f5cb6ec2deb8299433d0d84b9ed7eed5a0b9c94c"
+    },
+    {
+      "publication_no": "202640594",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640594/114109879-A0304.xml",
+      "cache_key": "8b0945a751e895bdcb96cc29d43eb797588cb8f35e48a0e89905a25aed75929e",
+      "sha256": "c3d006cea13910abab6e308c0a1b4427d19a9656302e345d7075a3519559e058"
+    },
+    {
+      "publication_no": "202640424",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640424/114109880-A0304.xml",
+      "cache_key": "f9913892075260c097f0f93af083fb9371403816004f4d77c9228733fd454b78",
+      "sha256": "ca3cc5119abe6143dd539af52b2c6d470123f97fd0bb76fe3b46f8397d6bfb3d"
+    },
+    {
+      "publication_no": "202640138",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640138/114109883-A0304.xml",
+      "cache_key": "6f8fa759a40f35111d79cc8e439bbc4645e661dfeafb6469d5c7f06b8c204a1b",
+      "sha256": "6e66c155ddbe4e4be6c20b6d6c48457de6f03afb820a5b0fd5882a2fb8c86c07"
+    },
+    {
+      "publication_no": "202639263",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639263/114109885-A0304.xml",
+      "cache_key": "bc4ac48d61fff50d71d61c783b7f4d592b3ecba296df79420684d8a98622849d",
+      "sha256": "cf250399b466e5d3517632999ad1c435191199aeee5954d9738b31374bf0cecc"
+    },
+    {
+      "publication_no": "202639767",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639767/114109886-A0304.xml",
+      "cache_key": "4446f52d7667306fd291e55bcbfaaea8c910df4ac0a3b66aed9b74e9ea447cbf",
+      "sha256": "55fd69c809081ddd59983651518970aef45ca2c1dfc654b4a53d6f4fddc5f533"
+    },
+    {
+      "publication_no": "202639093",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639093/114109887-A0304.xml",
+      "cache_key": "0eeb9687c4d4508b6e0c08fb3d4c7bf274151a1e67311b011ac5a6c8e372325a",
+      "sha256": "0c8fd1b585baf8af6b08b816ee2b0bfdd91c376dac0f3127c6cddd06bad69b1f"
+    },
+    {
+      "publication_no": "202640553",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640553/114109888-A0304.xml",
+      "cache_key": "635d85c7057b1b06fd3e0d214c3d53d446c5ba682193dba4ee445b9ae84c1050",
+      "sha256": "5b4f94facdc0321985255e5f8bad8527845aa552d6101a41bc11fdb3b63b7193"
+    },
+    {
+      "publication_no": "202640421",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640421/114109894-A0304.xml",
+      "cache_key": "f61acbde6a5945224d530174512b2318fffb86ea4e436c13a9c54bf0d8999148",
+      "sha256": "b0efcd6dd8f6209f58a01364c6d882b8312823e288f1b147ac159b66372088c8"
+    },
+    {
+      "publication_no": "202640089",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640089/114109895-A0304.xml",
+      "cache_key": "40c731c12a635e8b27447c74e669b244dbda7ceefb9117c7a88be2ea9d3be031",
+      "sha256": "e8517e6c3713e50f4c90e0b8273c30d828576aaf80abbef9c2f481110dfc6c75"
+    },
+    {
+      "publication_no": "202639467",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639467/114109898-A0304.xml",
+      "cache_key": "4f9d6bb10c95b9b05efe4c3336e7e56a64572979e4cccf50cdc567816d8dea79",
+      "sha256": "9137b73ed690c1d8932d1b2114c6cd20ba2df348d43f2d261f9d83200926c4ac"
+    },
+    {
+      "publication_no": "202641239",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641239/114109903-A0304.xml",
+      "cache_key": "4588e599d8a95b1ef4d6d77e890c50b4742651f177615a7866a0a09a4fd3260b",
+      "sha256": "ed3515bdc410f52343b86bb554895e029c005766c586205f6540a969deafc167"
+    },
+    {
+      "publication_no": "202640128",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640128/114109904-A0304.xml",
+      "cache_key": "9282776ca9f46ca07df65028f3e89cc29a7a1a44435d9aa752c308e173bca3f9",
+      "sha256": "0348efcac39f0c958fd4f9cac5a7dc1b07468f1aa341c311d8fcafae3c2371f2"
+    },
+    {
+      "publication_no": "202639186",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639186/114109908-A0304.xml",
+      "cache_key": "985447d7820d1a14b6c7b125416ec8051e224b8f8bf1333e6619d7d19c605906",
+      "sha256": "cee991484fdb679fd7070fe6bd408bfd84b1c14dd3d1c5fd3cf32b37dbf1e0f8"
+    },
+    {
+      "publication_no": "202639085",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639085/114109909-A0304.xml",
+      "cache_key": "f1590b9ddb858698432f0c56a43c1c7f36ad5123b3a38ae6a16a7112c7522ac2",
+      "sha256": "26d9160657ff5f1e776d087cf31f42dc869ae4bae5f33d93e608be6bc7a6ba77"
+    },
+    {
+      "publication_no": "202641148",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641148/114109913-A0304.xml",
+      "cache_key": "0ca98e465792fa729055268463584a16406673abd3bfe2e90adb0019d2c6a5f4",
+      "sha256": "736e008c561955a6cf97741739891448c1b197d53c3c7a6f7f03f9ee53b0ac5a"
+    },
+    {
+      "publication_no": "202639045",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639045/114109917-A0304.xml",
+      "cache_key": "42c949992bf062159c89fe8d6456dc201885d4579634e4d3aa5b06ded6387846",
+      "sha256": "db861fdc7826156ddf7a7104ea1fc54f1b85b45e6501833a9d17738cce21fa4a"
+    },
+    {
+      "publication_no": "202640841",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640841/114109918-A0304.xml",
+      "cache_key": "ba267fb8c79def61adf8068cf7621adadbf2d3ce3c8cd5454d6f2ac9adf02be1",
+      "sha256": "a358c05bdb40a6c51ce711888e4f289ff6a720b4b31d42177f59d65da256f922"
+    },
+    {
+      "publication_no": "202639313",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639313/114109924-A0304.xml",
+      "cache_key": "ab3bb480aaf59869946af380ee96319058865876bfb438c1907ec839757843c4",
+      "sha256": "c55ae43b9a26a95f5b9a770e21ca181957c6a9cf76dd1067dc6ba62ce6e60a34"
+    },
+    {
+      "publication_no": "202640672",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640672/114109926-A0304.xml",
+      "cache_key": "2980c951bc6fcd16d7870aabbdd076a226c507de28e1cd30176531f01574c67f",
+      "sha256": "2d806faa6dc247b9293f2f9ba9eadb1eeb44f47655c7cda58c18fda90e865cb5"
+    },
+    {
+      "publication_no": "202640033",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640033/114109927-A0304.xml",
+      "cache_key": "ad86d4efc57ea0045db65f1b68baab3a9733dbf6776950b167bc070a5eef1634",
+      "sha256": "7dec62e5b66ef4001f7da51e76426d14e35dd4f12ba833ee5e3838ee1d3f9178"
+    },
+    {
+      "publication_no": "202640966",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640966/114109930-A0304.xml",
+      "cache_key": "9d4b09b375191bb717db5d5bd9fce5e924b1069c1f6639110a76625c4dc4a853",
+      "sha256": "0e3d4c182541cd79980100a63b9157da2dd6ca7a742ddd48bafd00629c800452"
+    },
+    {
+      "publication_no": "202640443",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640443/114109933-A0304.xml",
+      "cache_key": "cc5dd903968ddf2540125784c7ca588b7174480235da7497617b53d27d55272f",
+      "sha256": "82614b71b8b1d8b6f10b2bb5ea272d3980044223524ecaab665da61d7ffc8a37"
+    },
+    {
+      "publication_no": "202640481",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640481/114109934-A0304.xml",
+      "cache_key": "3e1e04e31d9cfbada88eda8aeaa999f0951ec83b94b6ecfe5ac1ca48cabba79a",
+      "sha256": "86a15d5ed9bc5cad962eb037e759f83f02e6a47064f24ee1f89eb26691247a02"
+    },
+    {
+      "publication_no": "202641045",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202641045/114109935-A0304.xml",
+      "cache_key": "56a7754a37db37bcf96e33e275b52f83a380b2a6e78da43d5c7fcf798f8f5778",
+      "sha256": "cb2da7764f5651acea278f75f834c24e2aafb3c1d5fd4982c4ddfa17f0635f72"
+    },
+    {
+      "publication_no": "202640674",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202640674/114109940-A0304.xml",
+      "cache_key": "e33b2110b692a55710147c0cfb583cc58247b1ba3ee87b154f58c9077c94f7ff",
+      "sha256": "e9ff5e72a63f220a3da72671816dc2587661584285c5f7214270b3a75e79f74f"
+    },
+    {
+      "publication_no": "202639208",
+      "source_url": "ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019/2419202639208/114109948-A0304.xml",
+      "cache_key": "05a6ca84ab09c73cc232e87a7db420727a779f4e8b5f290a4db7bcac7f6c4772",
+      "sha256": "3fba3f792bdda083b2f842a18375bc35a0a08edebd3078c0143e812987e44fcf"
+    }
+  ]
+}

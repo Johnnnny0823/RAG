@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ComparisonMatrix, EvidenceLocator, verdicts } from "./comparison-matrix";
 import { ResearchSessions } from "./research-sessions";
+import { ResearchGuide } from "./research-guide";
+import { ProductResearch } from "./product-research";
 import { MAX_INVENTION_LENGTH } from "./invention";
+import { ResearchProgress } from "./research-progress";
 
 export type Feature = {
   feature_id: string;
@@ -12,6 +15,8 @@ export type Feature = {
   confidence: "low" | "medium" | "high";
   ipc_candidates: string[];
 };
+const MAX_FEATURES = 8;
+
 type Draft = Omit<Feature, "keywords_zh" | "keywords_en"> & {
   keywords_zh: string;
   keywords_en: string;
@@ -336,8 +341,14 @@ const searchJobErrors: Record<string, string> = {
   SEARCH_JOB_EXPIRED: "搜尋工作已逾時，請重新送出。",
 };
 
-export function Research() {
+const exampleInvention = "我想設計一套小型工廠的廢水自動加藥系統。以光學感測器定時量測調整槽的總氮濃度，依目標碳氮比計算碳源投加量，再控制計量泵分次投加。投加後重新量測，若超過單次上限或感測器讀值異常，就暫停投加並告警。";
+
+export type Workspace = "patent" | "product";
+
+export function Research({ workspace, onWorkspace }: { workspace: Workspace; onWorkspace: (workspace: Workspace) => void }) {
+  const [productKey, setProductKey] = useState(0);
   const [query, setQuery] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
   const [ipc, setIpc] = useState("");
   const [filters, setFilters] = useState(emptyFilters);
   const [rerank, setRerank] = useState(false);
@@ -346,6 +357,7 @@ export function Research() {
   const [relatedVersions, setRelatedVersions] = useState<PatentVersion[] | null>(null);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [busy, setBusy] = useState("");
+  const [feedbackArea, setFeedbackArea] = useState<"page" | "analysis" | "search" | "workspace">("page");
   const [searchJob, setSearchJob] = useState<SearchJob | null>(null);
   const [searchJobMessage, setSearchJobMessage] = useState("");
   const [error, setError] = useState("");
@@ -357,9 +369,17 @@ export function Research() {
   const [session, setSession] = useState<{ token: string; email: string; canMonitorIngestion: boolean } | null>(null);
   const workspaceHeading = useRef<HTMLHeadingElement>(null);
   const editorHeading = useRef<HTMLHeadingElement>(null);
+  const ideaInput = useRef<HTMLTextAreaElement>(null);
+  const featureHeading = useRef<HTMLHeadingElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  const advancedFilters = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (session) workspaceHeading.current?.focus();
   }, [session]);
+  useEffect(() => {
+    if (selected) detailHeading.current?.focus();
+  }, [selected]);
   const [ingestionJobs, setIngestionJobs] = useState<IngestionJob[] | null>(null);
   const [accountDeleted, setAccountDeleted] = useState(false);
   const [registering, setRegistering] = useState(false);
@@ -387,29 +407,16 @@ export function Research() {
     ? compared.find((item) => item.document.document_id === selected.hit.document_id)?.comparison
     : undefined;
 
-  function leaveAccount() {
-    setSession(null);
-    setIngestionJobs(null);
-    setSearchJobMessage("");
-    setAccountDeleted(false);
-    setHistory(null);
-    setHistoryOffset(0);
+  function clearCurrentInvention() {
     setSaved(null);
+    setAssignment("");
     setConfirmSearchRemoval(false);
     setSearchRemoved(false);
-    setProjects([]);
-    setProjectFilter("");
-    setConfirmProjectRemoval(false);
-    setProjectMessage("");
-    setAssignment("");
-    setBookmarks(null);
-    setBookmarkOffset(0);
-    setBookmarkProject("");
-    setBookmarkMessage("");
-    setPendingRemoval(null);
     setSearch(null);
     setResults(null);
     setSelected(null);
+    setRelatedVersions(null);
+    setHighlight(null);
     setPreviewComparisons([]);
     setQuery("");
     setIpc("");
@@ -418,6 +425,28 @@ export function Research() {
     setSortBy("relevance");
     setDrafts([]);
     setError("");
+    setConfirmClear(false);
+    if (advancedFilters.current) advancedFilters.current.open = false;
+  }
+
+  function leaveAccount() {
+    clearCurrentInvention();
+    setProductKey((key) => key + 1);
+    setSession(null);
+    setIngestionJobs(null);
+    setSearchJobMessage("");
+    setAccountDeleted(false);
+    setHistory(null);
+    setHistoryOffset(0);
+    setProjects([]);
+    setProjectFilter("");
+    setConfirmProjectRemoval(false);
+    setProjectMessage("");
+    setBookmarks(null);
+    setBookmarkOffset(0);
+    setBookmarkProject("");
+    setBookmarkMessage("");
+    setPendingRemoval(null);
   }
 
   async function signIn(credentials: { email: string; password: string }) {
@@ -428,7 +457,7 @@ export function Research() {
     const { access_token } = await request<{ access_token: string }>("/auth/login", credentials);
     const account = await request<{ email: string; can_monitor_ingestion: boolean }>("/me", undefined, access_token);
     const accountProjects = await request<Project[]>("/projects?limit=100", undefined, access_token);
-    leaveAccount();
+    setAccountDeleted(false);
     setSession({ token: access_token, email: account.email, canMonitorIngestion: account.can_monitor_ingestion });
     setProjects(accountProjects);
   }
@@ -552,9 +581,11 @@ export function Research() {
     await loadBookmarks(projectFilter, token);
   }
 
-  async function run(label: string, operation: () => Promise<void>) {
+  async function run(label: string, operation: () => Promise<void>, area: typeof feedbackArea = "page") {
+    setFeedbackArea(area);
     setBusy(label);
     setError("");
+    setConfirmClear(false);
     try {
       await operation();
     } catch (failure) {
@@ -572,9 +603,9 @@ export function Research() {
   }
 
   function addDraft() {
-    const feature_id = ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9"]
+    const feature_id = Array.from({ length: MAX_FEATURES }, (_, index) => "f" + (index + 1))
       .find((id) => !drafts.some((draft) => draft.feature_id === id));
-    if (!feature_id || drafts.length >= 5) return;
+    if (!feature_id || drafts.length >= MAX_FEATURES) return;
     setDrafts([...drafts, {
       feature_id, description_zh: "", keywords_zh: "", keywords_en: "",
       must_have: false, confidence: "low", ipc_candidates: [],
@@ -584,6 +615,7 @@ export function Research() {
   async function analyze() {
     const data = await request<{ features: Feature[] }>("/queries/analyze", { query: query.trim() });
     loadFeatureDrafts(data.features);
+    featureHeading.current?.focus();
   }
 
   function loadFeatureDrafts(features: Feature[]) {
@@ -606,6 +638,11 @@ export function Research() {
     });
     setRerank(strategy.rerank);
     setSortBy(strategy.sort_by ?? "relevance");
+    if (advancedFilters.current && (strategy.ipc || strategy.loc || strategy.published_from ||
+      strategy.published_to || strategy.document_stage || strategy.content_scope || strategy.applicant ||
+      strategy.rerank || (strategy.sort_by && strategy.sort_by !== "relevance"))) {
+      advancedFilters.current.open = true;
+    }
     editorHeading.current?.focus();
   }
 
@@ -617,7 +654,10 @@ export function Research() {
     setSearchRemoved(false);
     setResults(data);
     setSelected(null);
-    if (newSearch) setPreviewComparisons([]);
+    if (newSearch) {
+      setPreviewComparisons([]);
+      resultsHeading.current?.focus();
+    }
   }
 
   async function submitSearch(save: boolean) {
@@ -681,6 +721,7 @@ export function Research() {
       }
       setHistory(null);
       await openRun(job.run_id, token);
+      resultsHeading.current?.focus();
     } finally {
       setSearchJob(null);
     }
@@ -736,211 +777,56 @@ export function Research() {
   const descriptionSections = selected?.detail.sections.filter((section) => !section.section_type.startsWith("abstract-")) ?? [];
   const drawings = selected?.detail.sources.filter((source) => source.record_locator.startsWith("/specification/drawings/figure[")) ?? [];
 
+  const hasCurrentInvention = Boolean(query || drafts.length || search || ipc || rerank ||
+    sortBy !== "relevance" || Object.values(filters).some(Boolean));
+
   return (
     <>
-      <p className="mb-6 max-w-3xl text-slate-700">描述你的構想，從已索引的 TIPO 公開資料找出相關技術。涵蓋範圍以本機已匯入的批次為限。比對僅供研究參考。</p>
-      <p className="mb-4 font-medium text-teal-900" role="status">{busy}</p>
-      {searchJob && <button type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
-      {error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
-      <section className="research-panel mb-6">
-        <h2 ref={workspaceHeading} tabIndex={-1}>私人搜尋歷史</h2>
-        {accountDeleted && <p role="status" className="my-2 text-sm text-teal-900">帳號與伺服器上的私人研究資料已刪除。</p>}
-        {session ? <>
-          <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
-          {session.canMonitorIngestion && (
-            <details className="my-3">
-              <summary>官方匯入與索引狀態</summary>
-              <button className="my-2" disabled={!!busy} onClick={() => void run("正在查詢匯入工作…", async () => {
-                setIngestionJobs(await request<IngestionJob[]>("/admin/ingestion/jobs", undefined, session.token));
-              })}>更新最近 20 筆工作</button>
-              {ingestionJobs?.length === 0 && <p>目前沒有已記錄的匯入工作。</p>}
-              <ul className="space-y-2">
-                {ingestionJobs?.map((job) => (
-                  <li key={job.id} className="rounded border border-slate-300 p-2">
-                    <p>期別 {job.batch_key} · {ingestionStages[job.stage]} · {ingestionStatuses[job.status]}</p>
-                    <p className="text-sm">最後更新 <time dateTime={job.updated_at}>{new Date(job.updated_at).toLocaleString("zh-TW")}</time></p>
-                    {job.counts.import && <p className="text-sm">
-                      全文 {job.counts.import.fulltext ?? 0} · 書目 {job.counts.import.metadata ?? 0}
-                      {job.counts.import.grants_with_claims !== undefined && ` · 公告請求項文件 ${job.counts.import.grants_with_claims}`}
-                      {" · "}隔離 {job.counts.import.quarantined_specs ?? 0} · 下載失敗 {job.counts.import.download_failures ?? 0}
-                    </p>}
-                    {job.counts.lexical && <p className="text-sm">新增詞彙索引版本 {job.counts.lexical.versions}</p>}
-                    {job.counts.semantic && <p className="text-sm">新增向量 {job.counts.semantic.vectors}</p>}
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-          <details className="my-3">
-            <summary>建立研究專案</summary>
-            <form className="my-3" onSubmit={(event) => {
-              event.preventDefault();
-              const form = event.currentTarget;
-              const data = new FormData(form);
-              void run("正在建立專案…", async () => {
-                await createProject({ name: String(data.get("name")), description: String(data.get("description")) }, session.token);
-                form.reset();
-              });
-            }}>
-              <fieldset disabled={!!busy}>
-                <label className="research-field">專案名稱<input name="name" required maxLength={120} /></label>
-                <label className="research-field">專案說明<textarea name="description" rows={2} maxLength={2000} /></label>
-                <button type="submit">新增研究專案</button>
-              </fieldset>
-            </form>
-          </details>
-          <label className="research-field">依研究專案篩選
-            <select value={projectFilter} disabled={!!busy} onChange={(event) => selectProject(event.target.value)}>
-              <option value="">所有搜尋紀錄</option>
-              {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-            </select>
-          </label>
-          {projectMessage && <p role="status" className="my-2 text-sm text-teal-900">{projectMessage}</p>}
-          {activeProject && <>
-            <p className="my-2 whitespace-pre-wrap break-words text-sm">{activeProject.description}</p>
-            <details className="my-3" key={activeProject.id}>
-              <summary>管理研究專案</summary>
-              <form className="my-3" onSubmit={(event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                void run("正在更新研究專案…", () => editProject(activeProject.id, {
-                  name: String(data.get("name")), description: String(data.get("description")),
-                }, session.token));
-              }}>
-                <fieldset disabled={!!busy}>
-                  <label className="research-field">修改專案名稱<input name="name" defaultValue={activeProject.name} maxLength={120} required /></label>
-                  <label className="research-field">修改專案說明<textarea name="description" defaultValue={activeProject.description} rows={2} maxLength={2000} /></label>
-                  <button type="submit">保存專案資料</button>
-                </fieldset>
-              </form>
-              <p className="mb-2 text-sm">僅可刪除沒有搜尋紀錄、收藏或 AI Session 的專案。</p>
-              {confirmProjectRemoval ? <div className="flex flex-wrap gap-2">
-                <button disabled={!!busy} onClick={() => void run("正在刪除研究專案…", () => deleteProject(activeProject.id, session.token))}>確認刪除空白專案</button>
-                <button disabled={!!busy} onClick={() => setConfirmProjectRemoval(false)}>取消刪除專案</button>
-              </div> : <button disabled={!!busy} onClick={() => setConfirmProjectRemoval(true)}>刪除空白專案</button>}
-            </details>
-          </>}
-          {projectFilter && <ResearchSessions key={projectFilter} projectId={projectFilter} token={session.token}
-            request={request} run={run} busy={!!busy} onUse={(idea, features) => {
-              setQuery(idea);
-              loadFeatureDrafts(features);
-            }} />}
-          {projectFilter && <section className="my-4 rounded-lg border border-slate-200 p-3">
-            <h3>專案收藏</h3>
-            <button className="my-2" disabled={!!busy} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token))}>載入專案收藏</button>
-            {bookmarkMessage && <p role="status" className="text-sm text-teal-900">{bookmarkMessage}</p>}
-            {bookmarks?.length === 0 && <p>此專案還沒有收藏。</p>}
-            {bookmarks?.slice(0, 20).map((item) => <article className="my-3 border-t border-slate-200 pt-3" key={item.document_id}>
-              <p className="text-sm">{stage[item.document_stage]} {item.publication_no} {item.kind_code} · {scope[item.content_scope]}</p>
-              <button className="my-2" disabled={!!busy} onClick={() => void run("正在載入收藏詳情…", () => openPatent(item, false))}>{title(item)}</button>
-              <form onSubmit={(event) => {
-                event.preventDefault();
-                const note = String(new FormData(event.currentTarget).get("note"));
-                void run("正在保存筆記…", () => updateBookmark(item.document_id, session.token, note));
-              }}>
-                <label className="research-field">私人筆記 · {item.publication_no}
-                  <textarea key={item.note} name="note" defaultValue={item.note} maxLength={4000} rows={2} disabled={!!busy} />
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  <button disabled={!!busy} type="submit">保存筆記</button>
-                  {pendingRemoval === item.document_id ? <>
-                    <button disabled={!!busy} type="button" onClick={() => void run("正在移除收藏…", () => removeBookmark(item.document_id, session.token))}>確認移除收藏及筆記</button>
-                    <button disabled={!!busy} type="button" onClick={() => setPendingRemoval(null)}>取消移除</button>
-                  </> : <button disabled={!!busy} type="button" onClick={() => setPendingRemoval(item.document_id)}>移除收藏</button>}
-                </div>
-              </form>
-            </article>)}
-            {!!bookmarks?.length && <div className="flex gap-2">
-              <button disabled={!!busy || bookmarkOffset === 0} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token, bookmarkOffset - 20))}>上一頁收藏</button>
-              <button disabled={!!busy || bookmarks.length < 21} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token, bookmarkOffset + 20))}>下一頁收藏</button>
-            </div>}
-          </section>}
-          <div className="flex flex-wrap gap-2">
-            <button disabled={!!busy} onClick={() => void run("正在查看背景搜尋…", () => resumeSearch(session.token))}>查看背景搜尋</button>
-            <button disabled={!!busy} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token))}>載入搜尋歷史</button>
-            <button disabled={!!busy} onClick={() => void run("正在匯出私人研究資料…",
-              () => downloadPrivate("/me/export", "patentscope-research.json", session.token, "目前無法匯出研究資料。"),
-            )}>匯出我的研究資料（JSON）</button>
-            <button disabled={!!busy} onClick={() => void run("正在登出…", async () => {
-              await request<void>("/auth/logout", {}, session.token);
-              leaveAccount();
-            })}>登出此頁</button>
-          </div>
-          {searchJobMessage && <p className="my-2 text-sm" role="status">{searchJobMessage}</p>}
-          <details className="my-3">
-            <summary>刪除帳號與私人資料</summary>
-            <p className="my-2 text-sm">此操作會永久刪除帳號、研究專案、搜尋、收藏與 AI Session，並撤銷所有登入。已下載的 PDF 和部署者備份須在各自位置管理。</p>
-            <form onSubmit={(event) => {
-              event.preventDefault();
-              const form = event.currentTarget;
-              const password = String(new FormData(form).get("password"));
-              form.reset();
-              void run("正在刪除帳號…", async () => {
-                await request<void>("/me", { password }, session.token, "DELETE");
-                leaveAccount();
-                setAccountDeleted(true);
-              });
-            }}>
-              <fieldset disabled={!!busy}>
-                <label className="research-field">確認帳號密碼
-                  <input name="password" type="password" autoComplete="current-password" minLength={12} maxLength={128} required />
-                </label>
-                <button type="submit">永久刪除我的帳號</button>
-              </fieldset>
-            </form>
-          </details>
-          {history?.length === 0 && <p className="mt-3">{projectFilter ? "此專案還沒有搜尋紀錄。" : "此帳號還沒有保存的搜尋。"}</p>}
-          {!!history?.length && <>
-            <ul className="my-3 space-y-2">
-              {history.slice(0, 20).map((item) => <li key={item.id}>
-                <button className="max-w-full break-words text-left" disabled={!!busy} onClick={() => void run("正在開啟搜尋紀錄…", () => openRun(item.id, session.token))}>
-                  <strong className="block">{item.query_preview || "已保存的搜尋"}</strong>{" "}
-                  <time className="text-sm" dateTime={item.created_at}>{new Date(item.created_at).toLocaleString("zh-TW")}</time> · {item.id.slice(0, 8)}
-                </button>
-              </li>)}
-            </ul>
-            <div className="flex gap-2">
-              <button disabled={!!busy || historyOffset === 0} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token, historyOffset - 20))}>較新紀錄</button>
-              <button disabled={!!busy || history.length < 21} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token, historyOffset + 20))}>較舊紀錄</button>
-            </div>
-          </>}
-        </> : <>
-          <p className="my-2 text-sm">登入可主動保存查詢與比對。重新整理頁面後需重新登入。</p>
-          <form onSubmit={(event) => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const data = new FormData(form);
-            const credentials = { email: String(data.get("email")), password: String(data.get("password")) };
-            form.reset();
-            void run(registering ? "正在註冊…" : "正在登入…", () => signIn(credentials));
-          }}>
-            <fieldset disabled={!!busy}>
-              <div className="grid gap-x-4 sm:grid-cols-2">
-                <label className="research-field">電子郵件
-                  <input name="email" type="email" required maxLength={254} autoComplete="username" />
-                </label>
-                <label className="research-field">密碼（至少 12 字元）
-                  <input name="password" type="password" required minLength={12} maxLength={128} autoComplete={registering ? "new-password" : "current-password"} />
-                </label>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <button type="submit">{registering ? "註冊並登入" : "登入"}</button>
-                <button type="button" onClick={() => { setRegistering(!registering); setError(""); }}>{registering ? "返回登入" : "建立帳號"}</button>
-              </div>
-            </fieldset>
-          </form>
-        </>}
-      </section>
+      <nav className="research-nav" aria-label="專利研究">
+        <button type="button" disabled={!!busy} aria-pressed={workspace === "patent"} onClick={() => onWorkspace("patent")}>專利研究</button>
+        <button type="button" disabled={!!busy} aria-pressed={workspace === "product"} onClick={() => onWorkspace("product")}>App 產品研究</button>
+        <a href="#research-guide">使用指南</a>
+        <button type="button" onClick={() => workspaceHeading.current?.focus()}>
+          {session ? "研究工作台" : "登入工作台"}
+        </button>
+      </nav>
+      <div hidden={workspace !== "product"}>
+        <ProductResearch key={productKey} token={session?.token} onPatent={(idea) => {
+          if (!query.trim()) setQuery(idea);
+          onWorkspace("patent");
+        }} />
+      </div>
+      {feedbackArea === "page" && error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
+      <div hidden={workspace !== "patent"}>
+      <p className="mb-4 max-w-3xl text-slate-700">可匿名搜尋已索引的 TIPO 公開資料。比對僅供研究參考。</p>
+      {feedbackArea === "page" && busy && <p className="mb-4 font-medium text-teal-900" role="status">{busy}</p>}
+      {feedbackArea === "page" && searchJob && <button type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="research-panel">
           <h2 ref={editorHeading} tabIndex={-1}>發明構想</h2>
-          <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false)); }}>
+          <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false), "search"); }}>
             <fieldset disabled={!!busy}>
               <label className="research-field">構想描述（最多 {MAX_INVENTION_LENGTH} 字）
-                <textarea rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
+                <textarea ref={ideaInput} rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
               </label>
-              <button type="button" disabled={!query.trim()} onClick={() => void run("正在拆解技術特徵…", analyze)}>AI 拆解技術特徵</button>
-              <h3 className="mt-5">技術特徵</h3>
+              <div className="flex flex-wrap gap-2">
+                <button className="research-primary" type="button" disabled={!query.trim()} onClick={() => void run("AI 正在拆解技術特徵", analyze, "analysis")}>AI 拆解技術特徵</button>
+                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(exampleInvention)}>帶入廢水加藥範例</button>
+                {hasCurrentInvention && <button type="button" onClick={() => setConfirmClear(true)}>清除本次構想</button>}
+              </div>
+              {confirmClear && <div className="mt-3 rounded-lg border border-slate-300 p-3">
+                <p className="mb-2 text-sm">將清除這次的構想、技術特徵、篩選和畫面上的結果。工作台裡已保存的研究仍可開啟。</p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => { clearCurrentInvention(); ideaInput.current?.focus(); }}>確認清除</button>
+                  <button type="button" onClick={() => setConfirmClear(false)}>保留本次構想</button>
+                </div>
+              </div>}
+              {feedbackArea === "analysis" && busy && <ResearchProgress label={busy} name="AI 拆解進行中" seconds={40} />}
+              {feedbackArea === "analysis" && error && <div className="mt-3 rounded-lg bg-red-50 p-3 text-red-900">
+                <p role="alert">{error}</p>
+                <p className="mt-1 text-sm">可縮短描述後重試，也可按「新增特徵」手動整理後搜尋。</p>
+              </div>}
+              <h3 className="mt-5" ref={featureHeading} tabIndex={-1}>技術特徵</h3>
               {drafts.length === 0 && <p className="my-2 text-sm text-slate-700">可先讓 AI 草擬，也可自行新增。</p>}
               {drafts.map((draft, index) => (
                 <fieldset key={draft.feature_id} className="my-3 min-w-0 rounded-lg border border-slate-300 p-3">
@@ -961,52 +847,64 @@ export function Research() {
                   </div>
                 </fieldset>
               ))}
-              <button type="button" disabled={drafts.length >= 5} onClick={addDraft}>新增特徵</button>
-              <label className="research-field mt-5">IPC 篩選（選填）
-                <input value={ipc} maxLength={24} onChange={(event) => setIpc(event.target.value)} />
-              </label>
-              <label className="research-field">LOC 設計分類（選填）
-                <input value={filters.loc} maxLength={12} onChange={(event) => setFilters({ ...filters, loc: event.target.value })} />
-              </label>
-              <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
-                <label className="research-field">公開／公告起日
-                  <input type="date" value={filters.published_from} onChange={(event) => setFilters({ ...filters, published_from: event.target.value })} />
-                </label>
-                <label className="research-field">公開／公告迄日
-                  <input type="date" value={filters.published_to} onChange={(event) => setFilters({ ...filters, published_to: event.target.value })} />
-                </label>
+              <button type="button" disabled={drafts.length >= MAX_FEATURES} onClick={addDraft}>新增特徵</button>
+              <details className="my-4 border-y border-slate-200 py-3" ref={advancedFilters}>
+                <summary>進階篩選與排序</summary>
+                <div className="mt-3">
+                  <label className="research-field">IPC 篩選（選填）
+                    <input value={ipc} maxLength={24} onChange={(event) => setIpc(event.target.value)} />
+                  </label>
+                  <label className="research-field">LOC 設計分類（選填）
+                    <input value={filters.loc} maxLength={12} onChange={(event) => setFilters({ ...filters, loc: event.target.value })} />
+                  </label>
+                  <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
+                    <label className="research-field">公開／公告起日
+                      <input type="date" value={filters.published_from} onChange={(event) => setFilters({ ...filters, published_from: event.target.value })} />
+                    </label>
+                    <label className="research-field">公開／公告迄日
+                      <input type="date" value={filters.published_to} onChange={(event) => setFilters({ ...filters, published_to: event.target.value })} />
+                    </label>
+                  </div>
+                  <label className="research-field">文件種類
+                    <select value={filters.document_stage} onChange={(event) => setFilters({ ...filters, document_stage: event.target.value })}>
+                      <option value="">所有文件</option>
+                      <option value="publication">公開</option>
+                      <option value="grant">公告</option>
+                    </select>
+                  </label>
+                  <label className="research-field">文件內容
+                    <select value={filters.content_scope} onChange={(event) => setFilters({ ...filters, content_scope: event.target.value })}>
+                      <option value="">不限</option>
+                      <option value="fulltext">全文</option>
+                      <option value="claims_only">書目與請求項</option>
+                      <option value="metadata_and_abstract">書目與摘要</option>
+                    </select>
+                  </label>
+                  <label className="research-field">申請人（中英文名稱）
+                    <input value={filters.applicant} maxLength={120} onChange={(event) => setFilters({ ...filters, applicant: event.target.value })} />
+                  </label>
+                  <label className="my-3 block"><input type="checkbox" checked={rerank} onChange={(event) => setRerank(event.target.checked)} /> 使用本機模型重排序</label>
+                  <label className="research-field">候選排序
+                    <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SearchSort)}>
+                      {Object.entries(searchSortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </label>
+                </div>
+              </details>
+              <div className="flex flex-wrap gap-2">
+                <button className="research-primary" disabled={!query.trim()} type="submit">搜尋臺灣專利</button>
+                {session && <button type="button" disabled={!query.trim()} onClick={() => void run("正在檢索並保存…", () => submitSearch(true), "search")}>搜尋並保存</button>}
               </div>
-              <label className="research-field">文件種類
-                <select value={filters.document_stage} onChange={(event) => setFilters({ ...filters, document_stage: event.target.value })}>
-                  <option value="">所有文件</option>
-                  <option value="publication">公開</option>
-                  <option value="grant">公告</option>
-                </select>
-              </label>
-              <label className="research-field">文件內容
-                <select value={filters.content_scope} onChange={(event) => setFilters({ ...filters, content_scope: event.target.value })}>
-                  <option value="">不限</option>
-                  <option value="fulltext">全文</option>
-                  <option value="claims_only">書目與請求項</option>
-                  <option value="metadata_and_abstract">書目與摘要</option>
-                </select>
-              </label>
-              <label className="research-field">申請人（中英文名稱）
-                <input value={filters.applicant} maxLength={120} onChange={(event) => setFilters({ ...filters, applicant: event.target.value })} />
-              </label>
-              <label className="my-3 block"><input type="checkbox" checked={rerank} onChange={(event) => setRerank(event.target.checked)} /> 使用本機模型重排序</label>
-              <label className="research-field">候選排序
-                <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SearchSort)}>
-                  {Object.entries(searchSortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              </label>
-              <button className="research-primary" disabled={!query.trim()} type="submit">搜尋臺灣專利</button>
-              {session && <button className="ml-2" type="button" disabled={!query.trim()} onClick={() => void run("正在檢索並保存…", () => submitSearch(true))}>搜尋並保存</button>}
             </fieldset>
+            {feedbackArea === "search" && busy && <ResearchProgress label={busy}
+              progress={searchJob ? { value: searchJob.status === "queued" ? 0 : 1, max: 2,
+                detail: searchJob.status === "queued" ? "等待背景執行" : "背景搜尋已開始" } : undefined} />}
+            {feedbackArea === "search" && searchJob && <button className="mt-2" type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
+            {feedbackArea === "search" && error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
           </form>
         </section>
         <section className="research-panel" aria-busy={busy === "正在檢索專利…"}>
-          <h2>檢索結果</h2>
+          <h2 ref={resultsHeading} tabIndex={-1}>檢索結果</h2>
           {searchRemoved && <p role="status" className="my-2 text-sm text-teal-900">已刪除保存的搜尋紀錄與比對。</p>}
           {!results && <p className="mt-3 text-slate-700">完成搜尋後，這裡會顯示候選文件與排序資訊。</p>}
           {search && results && <>
@@ -1123,7 +1021,7 @@ export function Research() {
       }))} />}
       {selected && (
         <section className="research-panel mt-6">
-          <h2>專利詳情</h2>
+          <h2 ref={detailHeading} tabIndex={-1}>專利詳情</h2>
           <div className={`grid gap-6 ${comparison ? "lg:grid-cols-2" : ""}`}>
           <div className="min-w-0">
           <h3 className="mt-2 text-xl">{title(selected.hit)}</h3>
@@ -1289,6 +1187,205 @@ export function Research() {
           </div>
         </section>
       )}
+      </div>
+      <section className="research-panel mt-6">
+        <h2 ref={workspaceHeading} tabIndex={-1}>{workspace === "patent" ? "私人搜尋歷史" : "產品研究帳號"}</h2>
+        {feedbackArea === "workspace" && busy && <p className="my-2 font-medium text-teal-900" role="status">{busy}</p>}
+        {feedbackArea === "workspace" && error && <p className="my-2 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
+        {accountDeleted && <p role="status" className="my-2 text-sm text-teal-900">帳號與伺服器上的私人研究資料已刪除。</p>}
+        {session && workspace === "product" ? <>
+          <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
+          <button disabled={!!busy} onClick={() => void run("正在登出…", async () => {
+            await request<void>("/auth/logout", {}, session.token);
+            leaveAccount();
+          }, "workspace")}>登出此頁</button>
+        </> : session ? <>
+          <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
+          {session.canMonitorIngestion && (
+            <details className="my-3">
+              <summary>官方匯入與索引狀態</summary>
+              <button className="my-2" disabled={!!busy} onClick={() => void run("正在查詢匯入工作…", async () => {
+                setIngestionJobs(await request<IngestionJob[]>("/admin/ingestion/jobs", undefined, session.token));
+              })}>更新最近 20 筆工作</button>
+              {ingestionJobs?.length === 0 && <p>目前沒有已記錄的匯入工作。</p>}
+              <ul className="space-y-2">
+                {ingestionJobs?.map((job) => (
+                  <li key={job.id} className="rounded border border-slate-300 p-2">
+                    <p>期別 {job.batch_key} · {ingestionStages[job.stage]} · {ingestionStatuses[job.status]}</p>
+                    <p className="text-sm">最後更新 <time dateTime={job.updated_at}>{new Date(job.updated_at).toLocaleString("zh-TW")}</time></p>
+                    {job.counts.import && <p className="text-sm">
+                      全文 {job.counts.import.fulltext ?? 0} · 書目 {job.counts.import.metadata ?? 0}
+                      {job.counts.import.grants_with_claims !== undefined && ` · 公告請求項文件 ${job.counts.import.grants_with_claims}`}
+                      {" · "}隔離 {job.counts.import.quarantined_specs ?? 0} · 下載失敗 {job.counts.import.download_failures ?? 0}
+                    </p>}
+                    {job.counts.lexical && <p className="text-sm">新增詞彙索引版本 {job.counts.lexical.versions}</p>}
+                    {job.counts.semantic && <p className="text-sm">新增向量 {job.counts.semantic.vectors}</p>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <details className="my-3">
+            <summary>建立研究專案</summary>
+            <form className="my-3" onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              void run("正在建立專案…", async () => {
+                await createProject({ name: String(data.get("name")), description: String(data.get("description")) }, session.token);
+                form.reset();
+              });
+            }}>
+              <fieldset disabled={!!busy}>
+                <label className="research-field">專案名稱<input name="name" required maxLength={120} /></label>
+                <label className="research-field">專案說明<textarea name="description" rows={2} maxLength={2000} /></label>
+                <button type="submit">新增研究專案</button>
+              </fieldset>
+            </form>
+          </details>
+          <label className="research-field">依研究專案篩選
+            <select value={projectFilter} disabled={!!busy} onChange={(event) => selectProject(event.target.value)}>
+              <option value="">所有搜尋紀錄</option>
+              {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+            </select>
+          </label>
+          {projectMessage && <p role="status" className="my-2 text-sm text-teal-900">{projectMessage}</p>}
+          {activeProject && <>
+            <p className="my-2 whitespace-pre-wrap break-words text-sm">{activeProject.description}</p>
+            <details className="my-3" key={activeProject.id}>
+              <summary>管理研究專案</summary>
+              <form className="my-3" onSubmit={(event) => {
+                event.preventDefault();
+                const data = new FormData(event.currentTarget);
+                void run("正在更新研究專案…", () => editProject(activeProject.id, {
+                  name: String(data.get("name")), description: String(data.get("description")),
+                }, session.token));
+              }}>
+                <fieldset disabled={!!busy}>
+                  <label className="research-field">修改專案名稱<input name="name" defaultValue={activeProject.name} maxLength={120} required /></label>
+                  <label className="research-field">修改專案說明<textarea name="description" defaultValue={activeProject.description} rows={2} maxLength={2000} /></label>
+                  <button type="submit">保存專案資料</button>
+                </fieldset>
+              </form>
+              <p className="mb-2 text-sm">僅可刪除沒有搜尋紀錄、收藏或 AI Session 的專案。</p>
+              {confirmProjectRemoval ? <div className="flex flex-wrap gap-2">
+                <button disabled={!!busy} onClick={() => void run("正在刪除研究專案…", () => deleteProject(activeProject.id, session.token))}>確認刪除空白專案</button>
+                <button disabled={!!busy} onClick={() => setConfirmProjectRemoval(false)}>取消刪除專案</button>
+              </div> : <button disabled={!!busy} onClick={() => setConfirmProjectRemoval(true)}>刪除空白專案</button>}
+            </details>
+          </>}
+          {projectFilter && <ResearchSessions key={projectFilter} projectId={projectFilter} token={session.token}
+            request={request} run={run} busy={!!busy} onUse={(idea, features) => {
+              setQuery(idea);
+              loadFeatureDrafts(features);
+            }} />}
+          {projectFilter && <section className="my-4 rounded-lg border border-slate-200 p-3">
+            <h3>專案收藏</h3>
+            <button className="my-2" disabled={!!busy} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token))}>載入專案收藏</button>
+            {bookmarkMessage && <p role="status" className="text-sm text-teal-900">{bookmarkMessage}</p>}
+            {bookmarks?.length === 0 && <p>此專案還沒有收藏。</p>}
+            {bookmarks?.slice(0, 20).map((item) => <article className="my-3 border-t border-slate-200 pt-3" key={item.document_id}>
+              <p className="text-sm">{stage[item.document_stage]} {item.publication_no} {item.kind_code} · {scope[item.content_scope]}</p>
+              <button className="my-2" disabled={!!busy} onClick={() => void run("正在載入收藏詳情…", () => openPatent(item, false))}>{title(item)}</button>
+              <form onSubmit={(event) => {
+                event.preventDefault();
+                const note = String(new FormData(event.currentTarget).get("note"));
+                void run("正在保存筆記…", () => updateBookmark(item.document_id, session.token, note));
+              }}>
+                <label className="research-field">私人筆記 · {item.publication_no}
+                  <textarea key={item.note} name="note" defaultValue={item.note} maxLength={4000} rows={2} disabled={!!busy} />
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <button disabled={!!busy} type="submit">保存筆記</button>
+                  {pendingRemoval === item.document_id ? <>
+                    <button disabled={!!busy} type="button" onClick={() => void run("正在移除收藏…", () => removeBookmark(item.document_id, session.token))}>確認移除收藏及筆記</button>
+                    <button disabled={!!busy} type="button" onClick={() => setPendingRemoval(null)}>取消移除</button>
+                  </> : <button disabled={!!busy} type="button" onClick={() => setPendingRemoval(item.document_id)}>移除收藏</button>}
+                </div>
+              </form>
+            </article>)}
+            {!!bookmarks?.length && <div className="flex gap-2">
+              <button disabled={!!busy || bookmarkOffset === 0} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token, bookmarkOffset - 20))}>上一頁收藏</button>
+              <button disabled={!!busy || bookmarks.length < 21} onClick={() => void run("正在載入收藏…", () => loadBookmarks(projectFilter, session.token, bookmarkOffset + 20))}>下一頁收藏</button>
+            </div>}
+          </section>}
+          <div className="flex flex-wrap gap-2">
+            <button disabled={!!busy} onClick={() => void run("正在查看背景搜尋…", () => resumeSearch(session.token))}>查看背景搜尋</button>
+            <button disabled={!!busy} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token))}>載入搜尋歷史</button>
+            <button disabled={!!busy} onClick={() => void run("正在匯出私人研究資料…",
+              () => downloadPrivate("/me/export", "patentscope-research.json", session.token, "目前無法匯出研究資料。"),
+            )}>匯出我的研究資料（JSON）</button>
+            <button disabled={!!busy} onClick={() => void run("正在登出…", async () => {
+              await request<void>("/auth/logout", {}, session.token);
+              leaveAccount();
+            })}>登出此頁</button>
+          </div>
+          {searchJobMessage && <p className="my-2 text-sm" role="status">{searchJobMessage}</p>}
+          <details className="my-3">
+            <summary>刪除帳號與私人資料</summary>
+            <p className="my-2 text-sm">此操作會永久刪除帳號、專利與產品研究紀錄、收藏及 AI Session，並撤銷所有登入。已下載的報告和部署者備份須在各自位置管理。</p>
+            <form onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const password = String(new FormData(form).get("password"));
+              form.reset();
+              void run("正在刪除帳號…", async () => {
+                await request<void>("/me", { password }, session.token, "DELETE");
+                leaveAccount();
+                setAccountDeleted(true);
+              });
+            }}>
+              <fieldset disabled={!!busy}>
+                <label className="research-field">確認帳號密碼
+                  <input name="password" type="password" autoComplete="current-password" minLength={12} maxLength={128} required />
+                </label>
+                <button type="submit">永久刪除我的帳號</button>
+              </fieldset>
+            </form>
+          </details>
+          {history?.length === 0 && <p className="mt-3">{projectFilter ? "此專案還沒有搜尋紀錄。" : "此帳號還沒有保存的搜尋。"}</p>}
+          {!!history?.length && <>
+            <ul className="my-3 space-y-2">
+              {history.slice(0, 20).map((item) => <li key={item.id}>
+                <button className="max-w-full break-words text-left" disabled={!!busy} onClick={() => void run("正在開啟搜尋紀錄…", () => openRun(item.id, session.token))}>
+                  <strong className="block">{item.query_preview || "已保存的搜尋"}</strong>{" "}
+                  <time className="text-sm" dateTime={item.created_at}>{new Date(item.created_at).toLocaleString("zh-TW")}</time> · {item.id.slice(0, 8)}
+                </button>
+              </li>)}
+            </ul>
+            <div className="flex gap-2">
+              <button disabled={!!busy || historyOffset === 0} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token, historyOffset - 20))}>較新紀錄</button>
+              <button disabled={!!busy || history.length < 21} onClick={() => void run("正在讀取歷史…", () => loadHistory(session.token, historyOffset + 20))}>較舊紀錄</button>
+            </div>
+          </>}
+        </> : <>
+          <p className="my-2 text-sm">登入可主動保存查詢與比對。重新整理頁面後需重新登入。</p>
+          <form onSubmit={(event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = new FormData(form);
+            const credentials = { email: String(data.get("email")), password: String(data.get("password")) };
+            form.reset();
+            void run(registering ? "正在註冊…" : "正在登入…", () => signIn(credentials), "workspace");
+          }}>
+            <fieldset disabled={!!busy}>
+              <div className="grid gap-x-4 sm:grid-cols-2">
+                <label className="research-field">電子郵件
+                  <input name="email" type="email" required maxLength={254} autoComplete="username" />
+                </label>
+                <label className="research-field">密碼（至少 12 字元）
+                  <input name="password" type="password" required minLength={12} maxLength={128} autoComplete={registering ? "new-password" : "current-password"} />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="submit">{registering ? "註冊並登入" : "登入"}</button>
+                <button type="button" onClick={() => { setRegistering(!registering); setError(""); }}>{registering ? "返回登入" : "建立帳號"}</button>
+              </div>
+            </fieldset>
+          </form>
+        </>}
+      </section>
+      <ResearchGuide />
     </>
   );
 }

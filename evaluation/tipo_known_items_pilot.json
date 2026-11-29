@@ -1,0 +1,74 @@
+{
+  "dataset_id": "tipo-known-items-024019-pilot-v1",
+  "snapshot": {
+    "corpus_sha256": "95efe9465f3be456bf269eacf7898e01ead16f6a42214eb2e6f97a085688ef77",
+    "embedding": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "reranker": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "tokenizer": "han-bigram-v1",
+    "vector_pipeline": "patent-dense-v1",
+    "query_expansion": "sentence-expansion-v2",
+    "reranker_version": "ollama-listwise-v2"
+  },
+  "targets": [
+    {
+      "document_stage": "publication",
+      "publication_no": "202640439",
+      "document_sha256": "4820bbbfdb8d4b4d057e9f0119f1aa7b40f1ce391f560f3f6c4c83605ea8cb3c",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "多個從屬運算裝置各自用弱分類器判讀，再由主裝置匯整分類結果",
+        "en": "Distributed weak classifiers on separate computing nodes report predictions to a coordinating node",
+        "colloquial": "讓幾台小電腦各自判斷資料是哪一類，再交給一台主機合成結果",
+        "synonym": "邊緣節點弱分類預測與中央聚合"
+      }
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640992",
+      "document_sha256": "2ae7a2fb4714f0a72384dede443aa21875a0cd0530dd7301ad7ad44fd51d429a",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "development",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "埋置字元線之間的位元線具有下層富矽的氮化鈦矽層",
+        "en": "A silicon-rich lower titanium silicon nitride layer in a bit line between buried word lines",
+        "colloquial": "兩條埋在基板的線中間拉出位元線，夾層下面的矽含量比較高",
+        "synonym": "埋入式字線間的導電堆疊使用矽含量不同的 TiSiN 上下層"
+      }
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202640842",
+      "document_sha256": "d9e9f1b50da7f29179da682d80346b9e2d8a069e282ef1b7372b50330005f88e",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 1,
+      "queries": {
+        "zh": "四個電晶體耦合馬達線圈的橋式開關，煞車模式能調整電流",
+        "en": "A four transistor bridge coupled to a motor winding with adjustable braking current",
+        "colloquial": "讓馬達停下來時，可以調整流過線圈用來制動的電流",
+        "synonym": "馬達繞組 H 橋驅動與可變制動電流"
+      }
+    },
+    {
+      "document_stage": "publication",
+      "publication_no": "202639448",
+      "document_sha256": "cdaeebe6cbd3578f6d71ef440d3da13f90e6f848422f4d24ff35cab4a54e6c53",
+      "parser_version": "tipo-issue-1",
+      "content_scope": "fulltext",
+      "split": "holdout",
+      "claim_number_for_query_authoring": 2,
+      "queries": {
+        "zh": "用光學儀器量測廢水調整槽水質，再依氮含量和比例決定投加量",
+        "en": "Optical measurement of nitrogen in an equalization tank to calculate additive dosage",
+        "colloquial": "用光看污水裡有多少氮，再算要往槽裡加多少東西",
+        "synonym": "污水均化池的光學含氮監測與藥劑用量推算"
+      }
+    }
+  ]
+}

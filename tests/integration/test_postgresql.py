@@ -570,3 +570,52 @@ def test_background_search_reclaims_stale_job_and_saves_once(accounts, monkeypat
         assert conn.exec_driver_sql(
             "SELECT request IS NULL FROM search_jobs WHERE id = %s", (expired_id,)
         ).scalar_one()
+
+
+def test_product_history_report_and_export_do_not_leak_between_accounts(
+    accounts, monkeypatch
+):
+    from services.product_intelligence import sources
+
+    monkeypatch.setattr(
+        sources,
+        "fetch_json",
+        lambda *_: {"items": []},
+    )
+    client, ((owner_id, owner, _), (_, stranger, _)) = accounts
+    route = "/api/v1/product-research/runs"
+    body = {
+        "idea": "私人的課綱提醒構想",
+        "needs": [{"dimension": "feature", "description": "課程提醒"}],
+        "queries": [{"term": "course reminder", "lane": "alternative"}],
+        "sources": ["github"],
+        "consent": True,
+        "save": True,
+    }
+    result = client.post(route, headers=owner, json=body)
+    assert result.status_code == 200
+    run_id = result.json()["id"]
+    assert run_id
+    assert [row["id"] for row in client.get(route, headers=owner).json()] == [run_id]
+    assert client.get(route, headers=stranger).json() == []
+    assert client.get(route).status_code == 401
+    assert client.get(f"{route}/{run_id}", headers=stranger).status_code == 404
+    assert (
+        client.get(f"{route}/{run_id}/report.md", headers=stranger).status_code == 404
+    )
+    assert client.get(f"{route}/{run_id}", headers=owner).json() == result.json()
+    report = client.get(f"{route}/{run_id}/report.md", headers=owner)
+    assert report.status_code == 200
+    assert report.headers["cache-control"] == "no-store"
+    assert "私人的課綱提醒構想" in report.text and "course reminder" in report.text
+    assert client.get(f"/api/v1/search-runs/{run_id}", headers=owner).status_code == 404
+    exported = client.get("/api/v1/me/export", headers=owner).json()
+    assert [row["id"] for row in exported["product_research_runs"]] == [run_id]
+    assert exported["search_runs"] == []
+    with engine.connect() as conn:
+        assert (
+            conn.exec_driver_sql(
+                "SELECT user_id FROM product_research_runs WHERE id=%s", (UUID(run_id),)
+            ).scalar_one()
+            == owner_id
+        )

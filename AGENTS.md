@@ -43,6 +43,12 @@
 
 **Target users:** Taiwan-based inventors, students, R&D teams; UI primarily Traditional Chinese.
 
+### Product Intelligence boundary
+
+The App product workspace validates a product idea against public product catalog and repository evidence. It has its own need schema, local extraction prompt, source adapters, comparisons, private history, and reports. It shares the monolith, database, local model transport and account system. It must not invoke patent routes or reuse patent results automatically. A user may explicitly take an idea to patent research.
+
+Send only the reviewed public terms to enabled sources, with affirmative consent and source limits. Preserve attributed observations and their collection time. Missing evidence, textual overlap and hypotheses remain distinct. Never infer market absence or success from a limited sample. Follow the approved source terms and record reproducible acceptance and known gaps in the accompanying docs.
+
 ## 2. Architecture decisions (initial)
 
 | Layer | Choice | Notes |

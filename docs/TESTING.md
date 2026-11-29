@@ -1,5 +1,26 @@
 # 測試與驗收
 
+## 研究進度與產品比對
+
+2026-11-29，`pytest -q --ignore=tests/integration` 共 169 項通過，含 NDJSON 階段、原文命中與無證據情況。Ruff、前端 lint 及建置通過。無模型隔離環境 18306 的一般 Playwright 27 項通過，另外 3 項真實產品案例在封裝預覽 18308 單獨執行且全數通過，含進度事件順序、私人快照及報告。
+
+在 18308 以 AI 自律管理的四條需求查 GitHub 和臺灣 App Store，逐次收到來源進度 1/4 至 4/4，再收到整理和產出階段。16 個候選中有 3 個 App 的公開描述含「專注時間」，另以瀏覽器展開 Forest 引文及來源連結。專利混合檢索「光硬化性樹脂組成物」回應 HTTP 200，首筆公開號 `202639611`，詞彙與向量範圍各 117 個官方文件版本。這次測試核對功能及引文，人工相關性評估另列待辦。
+
+## Web-first 與 PWA 驗收
+
+2026-11-29，使用重建的 Nginx 封裝預覽 `http://127.0.0.1:18308` 執行下列指令。
+
+```powershell
+$env:PATENTSCOPE_E2E_URL = 'http://127.0.0.1:18308'
+$env:PATENTSCOPE_E2E_DEPLOY = '1'
+$env:PATENTSCOPE_E2E_CROSS_BROWSER = '1'
+npm run test:e2e --prefix apps/web -- pwa.spec.ts
+```
+
+10 項通過，涵蓋桌面、平板與手機模擬的 Chromium，以及桌面 Firefox、WebKit。確認 Manifest 回應類型、安裝識別、兩款 PNG 尺寸、專利和 App 產品入口、Service Worker 接管、公開 API 與私人產品歷史 API 皆走網路、離線備援和重新連線。另以 Windows 上的 Chrome 和 Edge 各開一個暫用設定檔檢查，兩者均回報零個安裝資格錯誤。未操作作業系統的安裝確認及桌面啟動，也未測實體手機。
+
+`npm run lint --prefix apps/web` 與 `npm run build --prefix apps/web` 通過。一般 Playwright 在 API 與資料庫相連的隔離預覽 18306 執行，27 項通過，3 項真實外部來源案例按配置略過。這 3 項另在 18308 以 `PATENTSCOPE_E2E_PRODUCT_LIVE=1` 對 `product-research.spec.ts --grep product-live` 單獨執行且全數通過，使用 GitHub／Apple 實際來源，驗證保存、重開、下載與匿名隔離。已載入真實 TIPO 樣本的隔離環境 18298 以 `PATENTSCOPE_E2E_TIPO=versions` 重跑 `patent-number.spec.ts`，公開及公告版本查詢 3 項通過。本輪未重算檢索品質，人工複核仍列待辦。
+
 每次功能變更先跑相關單元及 API 測試，再用隔離 Compose 專案與測試帳號驗證瀏覽器流程。不得將測試資料匯入正式索引。官方樣本的來源和重建方式見 [資料來源](DATA_SOURCES.md) 與 [環境設定](SETUP.md)。
 
 ```powershell
@@ -24,6 +45,121 @@ npm run build --prefix apps/web
 測試失敗時先保留錯誤訊息與相關 API 回應、畫面、Trace 或服務日誌。修正後重跑失敗案例及相關回歸。同一根因最多自主修復三輪，仍失敗則記錄原因與復現步驟。只使用公開測試輸入及測試帳號，避免保存真實憑證或私人構想到除錯產物。
 
 功能驗收需具備可執行的實作、前後端及資料庫整合、相關單元與 API 測試、可重跑的關鍵瀏覽器流程，以及 PROGRESS 和 HANDOFF 的實測紀錄。無法驗證的項目應標明待驗證。
+
+## 第二階段技術特徵回歸
+
+在獨立的 patentscope-quality 專案使用既有固定官方語料，依 [官方樣本](#自動建立固定官方樣本)重建。以 README 的廢水為公開測試構想。新增單元測試核對模型遺漏時保留原句、拒絕虛構描述和未出現的中文檢索詞、保留複合條件，以及 1,200 字輸入尾端與搜尋／比對上限。瀏覽器案例檢查多步驟拆解，編輯其中一項、加入第 6–8 項，再核對搜尋請求和實際套用的特徵 ID。
+
+測試輸入、資料庫及瀏覽器產物只在隔離環境。首次 Python 測試使用 Windows 的共用暫存路徑，因讀取權限失敗。改用隔離的 --basetemp 後，150 項通過、14 項 PostgreSQL 整合另跑。Ruff 格式與 lint、前端 lint 與正式建置均通過。 專用 patentscope_test 資料庫在埠 18287 通過 14 項 PostgreSQL 整合。隔離 Web 埠 18286 的桌面、平板與手機 Chromium 各通過官源流程及新增複合構想流程，共 6 項。
+
+## 第二階段官方擴充重現
+
+先用 [固定官方樣本](#自動建立固定官方樣本)建立專用 Compose 專案，並指定同一份下載快取。針對第 024019 期索引前 65 筆個案查閱官方清單。這批包括集成學習、半導體記憶體、馬達控制和機械加工文件，維持官方索引的原始順序。
+
+```powershell
+$cache = (Resolve-Path .patent-data/quality-fixture).Path
+$source = 'ftps://ftp.tipo.gov.tw/InventionPubXML/115/InventionPubXML_024019'
+$compose = @('--env-file', '.env.example', '-p', 'patentscope-quality')
+$mount = $cache + ':/inputs'
+python -m services.ingestion.import_issue --index "$cache/index.xml" --index-source-url "$source/index.xml" --batch 024019 --manifest "$cache/index_all.xml" --manifest-url "$source/index_all.xml" --objects "$cache/objects" --limit 65 --verified-tipo --fetch-only
+python -m scripts.verify_tipo_snapshot evaluation/tipo_024019_expansion.json $cache
+$import = @('run', '--rm', '--no-deps', '-v', $mount, 'migrate', 'python', '-m', 'services.ingestion.import_issue', '--index', '/inputs/index.xml', '--index-source-url', "$source/index.xml", '--batch', '024019', '--manifest', '/inputs/index_all.xml', '--manifest-url', "$source/index_all.xml", '--objects', '/inputs/objects', '--limit', '65', '--verified-tipo', '--cache-only')
+docker compose @compose @import
+docker compose @compose @import
+docker compose @compose run --rm --no-deps migrate python -m services.retrieval.index_lexical
+docker compose @compose run --rm --no-deps migrate python -m services.retrieval.index_semantic --batch-size 24 --request-timeout 180
+```
+
+只在測試專案執行。驗證器會比對索引、清單、官方路徑及每份 XML 的 SHA-256。下載期間兩次 FTPS 425 經既有退避後恢復，65 份均成功取得。匯入的 65 份中，60 份可保存全文、5 份個案解析隔離且保留書目摘要。第二次匯入回傳 reused: true。兩種索引都覆蓋 160 個版本，新增 43 個全文版本、2,602 個詞彙索引片段及 2,635 筆向量。
+
+用 verify_document 從原件核對 202640439 的 16 項請求項及 98 段說明書、202640992 的 16 項及 54 段、202640842 的 24 項及 14 段。同源 Web API 以「弱分類器」搜尋全文，回傳 202640439。原有 I941082 仍只有請求項範圍。另以桌面 Chromium 驗證 202640439 的書目版及全文版各自可開啟，詳情顯示 16 項請求項、98 段說明書及個案官方查詢連結。
+
+## 官源引文支持回歸
+
+在已索引固定 TIPO 樣本並啟動本機分析模型的隔離站，執行以下兩套檢查。第一套用公開 202639448 的全文及書目兩版本跑六項支持案例，核對模型降低否定誤判與多條件過度支持。第二套沿用既有的原文完整性與版本檢查。
+
+```powershell
+python scripts/evaluate_citations.py --api http://127.0.0.1:18285 --support-cases
+python scripts/evaluate_citations.py --api http://127.0.0.1:18285
+```
+
+本次六項支持案例與六段原文引文均通過。擴充語料上重跑既有桌面 Chromium 官源 PDF 案例，通過搜尋、引文、保存與下載。pytest 全套 160 通過，14 項為條件式跳過的 PostgreSQL 整合，另見第二階段獨立資料庫紀錄。對應單元測試涵蓋正向與反向否定、複合條件、無關引文和保留不確定判定。Official patent E2E 的 full 模式加入支持案例，失敗時保留 JSON；已在 [GitHub 官方完整工作流程](https://github.com/Johnnnny0823/RAG/actions/runs/46178604736)（712cbea）通過。工作流程涵蓋實際 TIPO 取件、索引、證據支持、工作台與私人 PDF。選用的公報原件 PDF 測試未在本次遠端執行。[一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46179870364)（8304dfa）也已通過。
+
+## 完整已知文件分批與排隊量測
+
+使用 [第 024019 期擴充後](#第二階段官方擴充重現)的獨立 PostgreSQL，依 SETUP 設定 PG 與本機分析及嵌入模型。先前的試點報告仍保留，以下使用獨立的凍結資料：
+
+```powershell
+$data = 'evaluation/tipo_known_items_024019.json'
+$root = '.patent-data/quality-known-50'
+foreach ($split in @('development','holdout')) {
+  $count = if ($split -eq 'development') { 80 } else { 120 }
+  $parts = @()
+  for ($offset = 0; $offset -lt $count; $offset += 8) {
+    $folder = Join-Path $root ('{0}-{1:000}' -f $split, $offset)
+    if (!(Test-Path (Join-Path $folder 'known-items.md'))) {
+      python -m scripts.evaluate_known_items $data --split $split --offset $offset --limit 8 --output $folder
+      if ($LASTEXITCODE -ne 0) { throw 'Known-item shard failed' }
+    }
+    $parts += Join-Path $folder 'known-items.json'
+  }
+  python -m scripts.evaluate_known_items $data --split $split --output (Join-Path $root $split) --merge @parts
+  if ($LASTEXITCODE -ne 0) { throw 'Known-item merge failed' }
+}
+python -m scripts.benchmark_search_queue --api http://127.0.0.1:18285 --repeats 3 --output .patent-data/quality-queue-diagnostics.json
+```
+
+25 批實際完成。重新合併開發集 10 批與保留集 15 批，分別核對 320 與 480 筆記錄，無失敗或略過。以程式從相同分批 JSON 重建報告，與發布的 [JSON、CSV、Markdown](EVALUATION.md#已知專利-50-份與背景工作時間) 逐位元組一致。每批先驗證快照，完成後輸出 JSON、CSV、Markdown。合併需要該集合完整的四種模式。用 --rerank-limit 4 測重排候選數時，另開輸出目錄且只使用開發集。背景基準用合成帳號測量，工作時間取自資料庫記錄，包含模型與保存，不含瀏覽器輪詢。輸出不含帳號、密碼、Token 或私人研究資料。另重跑官源版本切換，桌面、平板和手機 Chromium 共 3 項通過。
+
+### 詞彙條件試驗
+
+使用同一隔離 PostgreSQL 與既有環境變數，執行 python -m scripts.benchmark_lexical_exploration evaluation/tipo_known_items_024019.json --output .patent-data/quality-lexical-exploration.json。報告含 80 筆開發查詢的四種條件、實際候選數、SQL 往返時間與首例查詢計畫。預設使用開發集，比對固定快照後以唯讀交易執行。完成開發集選型後，以 --confirm-fallback 及新輸出檔驗收保留集。該模式只比較既有嚴格條件與凍結的回退方案。實測完成 120 筆對照。
+
+### 既有人工複核表重建
+
+在相同隔離 API 以 python -m scripts.export_review_packet --api http://127.0.0.1:18285 --pool evaluation/tipo_official_117_review.json --output .patent-data/quality-review-packet.html 重新匯出。離線 HTML 的嵌入資料與原始候選池相等。34 組固定文件版本、複核者空白及待複核狀態均通過檢查。這份工具供日後獨立判讀，AI 初評仍保留原分類。
+
+第二階段之後以同一指令輸出到 .patent-data/quality-review-packet-v2.html。在 Chromium 打開新檔並匯入既有 AI 草稿，34 筆建議全部維持摺疊，34 個分數、理由欄和複核者欄均維持空白。離線 Playwright 回歸使用明示測試資料驗證填寫、匯出及重新匯入草稿；Pytest 確認只變更標籤狀態不足以把 AI 資料當作人工複核。
+
+## App 產品研究驗收
+
+- 一般 Playwright 27 項通過，包含同一構想依區域呼叫產品與專利路由、同意前阻擋搜尋，以及來源失效和無結果同時顯示。產品路由在瀏覽器測試使用明示 fixture。專利路由仍打隔離 API。
+- 隔離 PostgreSQL 15 項通過，空卷遷移至 `0024_product_research`，驗證產品歷史、明細、報告及帳號匯出。第一次指定了錯的測試資料庫名，改用專用 `patentscope_test` 後完整重跑。Windows 預設 pytest 暫存目錄另遇到權限錯誤，改用專案內專用 `--basetemp` 後重跑。
+- `python scripts/smoke_product_research.py --api http://127.0.0.1:18308 --allow-external --output .patent-data/product-intelligence/live-four-cases-final.json` 實測兩個來源。AI 自律、智慧冰箱、AI 履歷、IT 資產管理分別取得 8、8、7、7 筆候選，及 10、0、4、5 則議題標題。首次智慧冰箱泛用詞帶回食物銀行專案，改用較精準的 `fridge inventory` 重查。IT 資產回應仍含待核對項目。計數衡量來源回應及候選範圍。
+- 以實際瀏覽器勾選對外查詢後找到 FridgeBuddy、NoWaste 等候選，核對頁面候選卡、矩陣及下一步。截圖 `.patent-data/product-intelligence/live-product-results.jpg`。本機模型首次未取得可核對草稿，已加入逐字擷取規則備援，結果有獨立標示。 實際自律管理構想在模型逾時後回傳 `rules`，取得目標客群、痛點與兩項功能，四段描述均可在輸入逐字核對。
+- 目前的市場覆蓋限於 GitHub 儲存庫與議題、臺灣 App Store 上架資料。官網正文、商店評論、跨來源重複產品辨識及比較品質須繼續驗證。
+
+### 產品研究最終驗收
+
+`pytest -q --ignore=tests/integration --basetemp <專用目錄>` 為 168 passed；獨立 PostgreSQL 為 15 passed。一般 Playwright 27 passed。封裝 PWA 為 3 passed。前端 lint、型別檢查、建置與 Ruff 全部通過。既有 Starlette/httpx 測試介面有 1 則棄用警告。
+
+設定 `PATENTSCOPE_E2E_PRODUCT_LIVE=1`，以 `PATENTSCOPE_E2E_URL=http://127.0.0.1:18308` 執行 `product-research.spec.ts --grep product-live`，桌面、平板與手機 3 passed。測試用合成帳號保存真實來源的研究，清除當前構想後從歷史重新開啟、下載並檢查 Markdown，核對匿名讀取被拒絕及專利歷史不混入。帳號在測試結尾清理。
+
+| 要求 | 實際證據 |
+| --- | --- |
+| 產品領域分析 | 獨立 prompt 及需求 schema，產品來源只走固定 GitHub／Apple 來源。單元測試驗證虛構描述無法通過構想原文檢查。 |
+| 真實來源、缺漏與失敗 | 四構想煙霧測試逐筆保留 URL、時間與來源狀態，fixture API 測試驗證空結果、限流、部分來源失敗。 |
+| 對外隱私控制 | 同意前禁止搜尋，完整構想與公開詞相同則拒絕。傳輸測試核對只送使用者確認的公開詞。 |
+| 產品對照與判讀 | 來源文字對應需求維度，判讀使用文字重疊及未知，議題原文連回來源。定位、取捨、驗證與量測方式隨需求產生。 |
+| 歷史、報告與權限 | PostgreSQL 的雙帳號測試與實際來源瀏覽器保存／重開／下載流程。 |
+| 專利回歸 | [ab4a938 的一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46236725850) 和 [官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46236735089) 成功。 |
+| 資料庫 | 全新資料卷套用唯一 head `0024_product_research`，產品資料獨立於專利表，降版先檢查是否有研究資料。 |
+
+這次工程驗收提供可追溯的有限產品樣本。產品競爭力、使用者痛點是否普遍及市場缺口仍須使用者研究。公開議題只採標題，未擷取商店評論或官網正文。
+
+## App 構想與使用指南驗收
+
+在隔離的 Compose 開發服務（18302）執行 Playwright 全套，共 24 項通過。新增斷言涵蓋 App 範例、進度提示在分析等待與失敗時的狀態、取消或確認清除、指南與歷史、匿名草稿帶入登入。測試延後送出真實分析請求，接收未設定模型的 503，確認畫面提供手動新增特徵的途徑。初跑發現工作台測試的頁首選擇器同時匹配站內指南，改為精確檢查 H1 後完整重跑通過。
+
+在封裝預覽（18303）重跑 `PATENTSCOPE_E2E_DEPLOY=1` 的 PWA 測試，桌面、平板和手機 Chromium 共 3 項通過。用實際本機模型和固定官方語料操作課綱提醒 App，短範例拆出 3 項特徵，搜尋回傳公開 `202640450`、`202640462`、`202640887` 等官源候選。只驗證功能與來源，未對候選做人工相關性評分。較長的範例曾回傳 `ANALYSIS_UNAVAILABLE`，已改用成功的短範例；長描述若分析失敗，保留輸入並提示手動補特徵。
+
+## 正式前端與 PWA 共用研究流程
+
+在 CI 同型態的隔離 Compose 服務執行 `npm run test:e2e --prefix apps/web`。桌面、平板、手機 Chromium 共 18 項通過，涵蓋匿名首屏與工作台入口、工作台帳號與專案、範例查詢表單、進階篩選、逾時與重試。第一次平行工作共用 Playwright 輸出目錄，部分跡證被覆寫，另一次桌面註冊遇到 5 秒等待上限。以獨立輸出目錄完整重跑，未更改既有斷言。未啟動背景工作程序時，另執行 `PATENTSCOPE_E2E_PENDING_SEARCH=1` 的 `search-resume.spec.ts`，3 項均通過。
+
+在 `docker-compose.deploy.yml` 的隔離封裝前端執行 `PATENTSCOPE_E2E_DEPLOY=1` 的 `pwa.spec.ts`，3 項通過。核對 manifest 從同一根路徑啟動、首頁入口存在、服務工作程序生效、離線提示與私人 API 無快取。實機安裝圖示未重跑。
+
+將同一封裝前端接到已有 TIPO 資料的隔離測試 API，設 `PATENTSCOPE_E2E_TIPO=versions` 執行 `patent-number.spec.ts`，3 項通過。設 `PATENTSCOPE_E2E_TIPO=1` 的 `tipo-research.spec.ts` 在桌面、平板與手機合計 6 項通過（約 6 分半），含官方搜尋、引文查證、歷史與 PDF，以及多條件特徵分析。[GitHub 一般 CI](https://github.com/Johnnnny0823/RAG/actions/runs/46232813472) 已通過。[官方完整 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46232857278) 已觸發，交付時仍在執行。
 
 ## Playwright TypeScript 冒煙測試
 
@@ -50,7 +186,7 @@ CI 已加入 Chromium 測試步驟，失敗時保存 HTML 報告、截圖、Trac
 
 Gemini 整合分支新增原文定位驗收。此套件會核對引文屬於指定文件版本，再按「定位並標記原文」，核對 `<mark>` 內的文字。若只驗收工作台、API 錯誤與安裝資訊，使用開發前端及隔離 API，於 `apps/web` 執行 `node node_modules/@playwright/test/cli.js test workspace.spec.ts search-errors.spec.ts`。將 `PATENTSCOPE_E2E_CROSS_BROWSER` 設為 `1` 可另跑 Firefox、WebKit。
 
-離線驗收使用正式 Nginx 映像。透過 Chromium 開啟首頁，等待 `navigator.serviceWorker.controller` 出現，再用同源 `fetch` 查詢語料狀態。確認 `patentscope-static-v1` 快取含 `/offline.html` 且沒有 `/api/` 項目。使該瀏覽器的測試環境離線後重新整理首頁，畫面應顯示「目前離線」。正式入口的 IP 限流冒煙與 API 登入限流案例使用不同階段，避免同一來源 IP 互相影響。
+離線驗收使用正式 Nginx 映像。測試步驟見 [Web-first 與 PWA 驗收](#web-first-與-pwa-驗收)。正式入口的 IP 限流冒煙與 API 登入限流案例使用不同階段，避免同一來源 IP 互相影響。
 
 依 [SETUP](SETUP.md#靜態前端部署) 啟動專用 Compose 專案，匯入 24 卷 19 期索引與 `202639611` 全文，再建立詞彙與向量索引。確認模型設定含 embedding 和比對模型。官方下載指令與固定 SHA-256 見 [DATA_SOURCES](DATA_SOURCES.md) 及 [M1 樣本重現](SETUP.md#m1-官方樣本重現)。用 `verify_document 202639611` 核對原始物件和資料庫後，再執行：
 

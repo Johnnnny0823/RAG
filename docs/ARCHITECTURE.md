@@ -47,6 +47,20 @@ flowchart LR
 
 使用者可另外下載自己的研究資料 JSON，內容涵蓋已保存的專案、候選、比對、收藏與 Session 訊息。[API 契約](API.md)
 
+## App 產品研究
+
+舊版 `research.tsx` 的 App 模式只改範例和提示文字，仍呼叫 `services/api/queries.py` 的專利特徵 schema 與 `services/api/patents.py` 的 TIPO Hybrid Search。保存後仍走專利歷史 `search_runs` 和專利報告 `report_jobs.py`。因此結果內容自然偏向請求項與技術位置。
+
+現在由 `product-research.tsx` 與 `services/product_intelligence/` 處理產品需求、公開來源探索、描述重疊、議題標題、缺口假設與驗證。產品模型提示只用本機 Ollama，並校驗每個擷取描述及依據在原構想內。公開來源資料只進入可重現的比對規則，不放入模型提示。以 `/api/v1/product-research` 和獨立資料表保存。已保存的產品研究與報告都以帳號查核。
+
+| 來源 | 取得方式及限制 |
+| --- | --- |
+| GitHub | 公開 REST Search 與 repository issues。匿名搜尋上限 10 次／分鐘，基本額度 60 次／小時，程式預留餘量。每查詢讀至多 4 個儲存庫，每輪最多檢查 2 個候選的公開議題。授權標記仍需回到儲存庫確認，最近推送日期只是維護線索。 |
+| Apple App Store | 固定臺灣店面的 iTunes Search `entity=software`，每查詢最多 4 筆，不收集圖像、影音或 App Store 評論。上架價只是該店面回傳的價格，不代表訂閱或整體商業模式。 |
+| 產品官網 | 顯示來源列出的首頁連結，供使用者人工核對。服務不會自動拜訪任意網址或抓取第三方官網內容。 |
+
+2026-11-29 核對公開文件與實際回應。[GitHub Search](https://docs.github.com/en/rest/search/search) · [GitHub 額度](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · [GitHub 議題](https://docs.github.com/en/rest/issues/issues#list-repository-issues) · [GitHub 使用條款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) · [Apple software 查詢範例](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/SearchExamples.html) · [Apple Search API 條款](https://performance-partners.apple.com/search-api)
+
 ## 資料邊界
 
 - 公開專利資料：API 只回傳來源為正式資料集且解析成功的文件。匯入工作進度限管理員查閱。
@@ -63,6 +77,12 @@ flowchart LR
 - 測試：加上 `docker-compose.test.yml`，使用獨立資料庫 `patentscope_test`。
 
 HTTPS、速率限制及備份還原已有隔離環境驗收。外部網域、代理拓樸、憑證續期與正式環境復原需在目標主機驗證。[環境設定](SETUP.md)
+
+## 瀏覽器與未來桌面封裝
+
+專利研究與 App 產品研究共用同一套 React／TypeScript 前端、FastAPI 及 PostgreSQL／pgvector。PWA 是瀏覽器提供的安裝方式。瀏覽器支援站內安裝事件才顯示按鈕。Service Worker 只快取固定靜態資產與有雜湊的前端檔案，離線時顯示說明。搜尋及私人紀錄透過同源 API 讀寫。
+
+Electron 屬未來選項，可在既有前端之外封裝本機 Ollama 模型管理、離線專利語料、本機文件處理、私人構想保護及背景工作。需要作業系統權限時，由桌面容器集中處理並提供有限的介面，研究元件繼續使用可替換的服務介面。
 
 ## 目前沒有的部分
 

@@ -1,5 +1,5 @@
-const CACHE = "patentscope-static-v1";
-const FIXED = ["/offline.html", "/manifest.webmanifest", "/favicon.svg", "/icons/icon.svg"];
+const CACHE = "patentscope-static-v2";
+const FIXED = ["/offline.html", "/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FIXED)));

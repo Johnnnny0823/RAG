@@ -34,6 +34,7 @@ from services.retrieval.embeddings import (
 )
 from services.retrieval.lexical import TOKENIZER_VERSION, tokenize
 from services.retrieval.query_features import (
+    MAX_FEATURES,
     MAX_INVENTION_LENGTH,
     QUERY_EXPANSION_VERSION,
     TechnicalFeature,
@@ -179,7 +180,9 @@ class RankedSearchRequest(BaseModel):
 
 class HybridSearchRequest(RankedSearchRequest):
     query: str = Field(min_length=1, max_length=MAX_INVENTION_LENGTH)
-    features: list[TechnicalFeature] = Field(default_factory=list, max_length=5)
+    features: list[TechnicalFeature] = Field(
+        default_factory=list, max_length=MAX_FEATURES
+    )
     rerank: bool = False
     sort_by: Literal["relevance", "date_desc", "date_asc"] = "relevance"
 

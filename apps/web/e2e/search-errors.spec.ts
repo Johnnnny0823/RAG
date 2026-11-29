@@ -9,6 +9,7 @@ test("search distinguishes invalid filters from a missing model", async ({ page 
   await expect(search).toBeDisabled();
   await page.getByLabel(/^構想描述（最多 /).fill("光硬化性樹脂組成物");
 
+  await page.getByText("進階篩選與排序", { exact: true }).click();
   const from = page.getByLabel("公開／公告起日");
   const to = page.getByLabel("公開／公告迄日");
   await from.fill("2026-10-02");

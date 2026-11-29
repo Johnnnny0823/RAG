@@ -218,11 +218,89 @@ def evaluate_issue_024020_semantic_fallback(api):
     }
 
 
+def evaluate_support_cases(api):
+    # The fixed TIPO publication discloses optical sensing. Claim 1 does not
+    # disclose pump-based dosing or prohibit the optical instrument.
+    cases = (
+        ("使用光學儀器偵測廢水調整槽的液體指標", "光學儀器", POSITIVE),
+        ("偵測液體指標時禁止使用光學儀器", "光學儀器", {"uncertain"}),
+        (
+            "使用光學儀器量測後，以計量泵分次自動投加",
+            "光學儀器",
+            {"partially_supported", "uncertain"},
+        ),
+        ("以相機辨識水果成熟度並依顏色分類", "光學儀器", {"uncertain"}),
+        (ABSENT, None, {"not_found_in_checked_content"}),
+    )
+    records = request(api, "/patents?number=202639448&number_type=publication")["items"]
+    rows = []
+    for scope in ("fulltext", "metadata_and_abstract"):
+        version = next(record for record in records if record["content_scope"] == scope)
+        path = "/patents/" + version["document_id"]
+        detail = request(api, path)
+        claims = request(api, path + "/claims")["claims"]
+        scoped = cases if scope == "fulltext" else ((*cases[0][:2], {"uncertain"}),)
+        features = [
+            {
+                **feature_payload(f"f{index}", text),
+                "keywords_zh": [keyword] if keyword else [],
+            }
+            for index, (text, keyword, _) in enumerate(scoped, 1)
+        ]
+        result = request(
+            api, path + "/compare", {"features": features, "semantic_evidence": False}
+        )
+        if (
+            result["document_id"] != detail["document_id"]
+            or result["document_sha256"] != detail["document_sha256"]
+        ):
+            raise ValueError(
+                "Evidence support check returned a different document version"
+            )
+        judgments = {item["feature_id"]: item for item in result["items"]}
+        if len(result["items"]) != len(features) or judgments.keys() != {
+            feature["feature_id"] for feature in features
+        }:
+            raise ValueError("Evidence support check returned different feature IDs")
+        for feature, (_, keyword, expected) in zip(features, scoped, strict=True):
+            judgment = judgments[feature["feature_id"]]
+            evidence = judgment["evidence"]
+            needs_evidence = scope == "fulltext" and keyword is not None
+            cites_expected_scope = (
+                evidence is not None and verify_citation(evidence, detail, claims)
+                if needs_evidence
+                else evidence is None
+            )
+            rows.append(
+                {
+                    "content_scope": scope,
+                    "document_sha256": detail["document_sha256"],
+                    "comparison_version": result["comparison_version"],
+                    "feature": feature["description_zh"],
+                    "verdict": judgment["verdict"],
+                    "expected": sorted(expected),
+                    "citation_valid": cites_expected_scope,
+                    "passed": cites_expected_scope and judgment["verdict"] in expected,
+                }
+            )
+    return {
+        "verified": sum(row["passed"] for row in rows),
+        "total": len(rows),
+        "results": rows,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api", default="http://127.0.0.1:18022")
-    parser.add_argument("--issue-024020", action="store_true")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--issue-024020", action="store_true")
+    suite.add_argument("--support-cases", action="store_true")
     args = parser.parse_args()
+    if args.support_cases:
+        support = evaluate_support_cases(args.api)
+        print(json.dumps(support, ensure_ascii=False, indent=2))
+        raise SystemExit(support["total"] != support["verified"])
     result = evaluate(args.api, ISSUE_024020_CASES if args.issue_024020 else CASES)
     if args.issue_024020:
         result["semantic_fallback"] = evaluate_issue_024020_semantic_fallback(args.api)

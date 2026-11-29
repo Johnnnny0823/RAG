@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("filters a real design by its official Locarno class @loc", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel(/^構想描述（最多 /).fill("載具");
+  await page.getByText("進階篩選與排序", { exact: true }).click();
   const loc = page.getByLabel("LOC 設計分類（選填）");
   const submit = page.getByRole("button", { name: "搜尋臺灣專利", exact: true });
   const candidate = page.getByRole("listitem").filter({ hasText: "公告 D246917" });
@@ -22,6 +23,7 @@ test("official gazette dates filter a publication and link its source @gazette",
   await page.goto("/");
   await expect(page.getByText("API、資料庫與向量擴充功能已就緒。")).toBeVisible();
   await page.getByLabel(/^構想描述（最多 /).fill("photocurable resin composition");
+  await page.getByText("進階篩選與排序", { exact: true }).click();
   await page.getByLabel("IPC 篩選（選填）").fill("C08F2/48");
   const start = page.getByLabel("公開／公告起日");
   const end = page.getByLabel("公開／公告迄日");

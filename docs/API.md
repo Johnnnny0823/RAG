@@ -9,6 +9,20 @@
 
 HTTP 503 回應使用 `error.code`（`DATABASE_UNAVAILABLE`）、`error.message`（繁體中文）及 `error.request_id`（UUID）。就緒回應設為 `Cache-Control: no-store`。API 日誌僅記錄失敗類型與請求識別碼。
 
+## 產品構想驗證
+
+| 端點 | 行為 |
+| --- | --- |
+| `POST /api/v1/product-research/analyze` | 接受 `idea`。使用本機模型做有原文依據的需求草稿。模型未配置或輸出不可用時，以可回查原文的規則擷取（`status: rules`），若沒有匹配則回傳 `status: manual`。 |
+| `POST /api/v1/product-research/runs` | 由確認過的 `queries[{term,lane}]`、`sources`、`consent: true` 查公開來源。限 3 組詞，`needs`、`idea` 留在本機。選 `save: true` 時須提供帳號憑證。 |
+| `GET /api/v1/product-research/runs` | 回傳自己最近 30 筆產品研究摘要。 |
+| `GET /api/v1/product-research/runs/{id}` | 讀取本人的已存來源快照與判讀。 |
+| `GET /api/v1/product-research/runs/{id}/report.md` | 下載本人的 Markdown 產品報告。 |
+
+候選、描述重疊、議題線索及其來源一同回傳。查無與來源失效分別標記 `empty`、`unavailable`；另外有 `ok`、`partial` 與 `rate_limited`。完整構想與公開關鍵詞相同時拒絕查詢。產品 API 錯誤用 FastAPI `detail.code`、`detail.message`；表單驗證不回顯私人輸入，產品回應使用 `Cache-Control: no-store`。專利 API 契約維持原樣。
+
+`POST /api/v1/product-research/runs` 預設仍回傳原 JSON。送出 `Accept: application/x-ndjson` 時，逐行回傳 `{stage, completed, total}`。每次來源查詢結束（含限流或失敗）會送一筆 `sources`，之後是 `comparison` 與 `saving`，最後一筆為 `{"result": ...}` 或 `{"error": "..."}`。表單與權限檢查仍在串流開始前執行。比對會記錄公開描述中實際找到的詞與周邊引文。
+
 ## 專利精確查詢與文件版本
 
 | 方法 | 路徑 | 結果 |
@@ -77,16 +91,16 @@ HTTP 503 回應使用 `error.code`（`DATABASE_UNAVAILABLE`）、`error.message`
 
 ## 技術特徵拆解與編輯
 
-`POST /api/v1/queries/analyze` 接受 `{"query":"發明構想"}`（1–1,200 字元）。回傳至多 5 個技術特徵，以及模型名稱、權重 SHA-256 與分析版本。特徵包含 `feature_id`、繁中描述、繁中和英文檢索詞、必要條件標記、提取把握及 IPC 候選。
+`POST /api/v1/queries/analyze` 接受 `{"query":"發明構想"}`（1–1,200 字元）。依明確的句界與動作轉折回傳 1–8 個技術片段，以及模型名稱、權重 SHA-256 與分析版本。特徵包含 `feature_id`、繁中描述、繁中和英文檢索詞、必要條件標記、提取把握及 IPC 候選。分析版次 technical-features-v2 保留構想原文作為描述。模型只補充檢索詞與候選分類。模型未覆蓋的片段仍會保留，標為 low，並可由使用者編輯。
 
 呼叫端可以編輯或刪除草稿特徵，再將已確認的 `features` 陣列連同原始 `query` 傳給混合檢索。每個特徵 ID 須唯一，回傳 `applied_feature_ids`。詞彙分支對原始查詢及已確認詞組取聯集，詞組內須全部命中。向量分支附加特徵描述與檢索詞，展開上限 1,600 字元。IPC 候選供檢視，真正的 IPC 篩選由獨立的 `ipc` 欄位控制。必要條件標記及提取把握供後續比對，目前不參與硬篩選或排序。
 
 分析模型未設定、無法連線或回應未通過結構驗證時回傳 503 `ANALYSIS_UNAVAILABLE`。兩個端點目前均不保存正文。
 ## 文件版本技術比對預覽
 
-`POST /api/v1/patents/{document_id}/compare` 接受 1–5 項已確認的 `features`。先在指定版本的請求項與說明書找出字詞命中，再對未命中的特徵查詢同版本的向量索引。每項特徵至多選一段原文供本機模型判定。預設啟用語意候選，直接呼叫可傳 `semantic_evidence: false` 進行純字詞基準測試。
+`POST /api/v1/patents/{document_id}/compare` 接受 1–8 項已確認的 `features`。先在指定版本的請求項與說明書找出字詞命中，再對未命中的特徵查詢同版本的向量索引。每項特徵至多選一段原文供本機模型判定。預設啟用語意候選，直接呼叫可傳 `semantic_evidence: false` 進行純字詞基準測試。
 
-回傳 `supported`、`partially_supported`、`uncertain` 或 `not_found_in_checked_content`，後者表示在指定範圍內未取得可提交判定的片段。只有書目的版本回傳不確定。若沒有相容索引或嵌入模型暫時無法使用，系統保留字詞比對並在判定依據中揭露語意候選狀態。
+回傳 `supported`、`partially_supported`、`uncertain` 或 `not_found_in_checked_content`，後者表示在指定範圍內未取得可提交判定的片段。只有書目的版本回傳不確定。 比對版次 literal-dense-candidates-v3 檢查片段能否佐證否定條件、各步驟及命中的相關文字。片段不足時會降低判定，basis 會說明原因。這項檢查使用單一片段，遇到跨段落或同義改寫仍需核對全篇。若沒有相容索引或嵌入模型暫時無法使用，系統保留字詞比對並在判定依據中揭露語意候選狀態。
 
 `GET /api/v1/patents/{document_id}/claims` 的 `referenced_claim_numbers` 列出正文中可核對的同版本援引項。支援明確的單項、列舉與區間表述。空陣列表示未擷取到符合規則的援引。`independent` 照錄來源 XML 標記，可能和正文中的援引並存。
 
