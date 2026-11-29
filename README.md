@@ -1,137 +1,255 @@
 # PatentScope AI
 
-PatentScope AI 是以臺灣專利為主的研究平台，使用 React、FastAPI、PostgreSQL 與 pgvector。全新環境從空語料啟動，可依[官方資料匯入步驟](docs/TESTING.md#自動建立固定官方樣本)重建驗收語料。研究頁可直接按申請號、公開號或公告號查看已匯入的文件與來源。自然語言檢索另需設定本機模型並建立向量索引。
+**以臺灣專利與公開產品證據，協助開發者在投入實作前研究技術、需求與差異化。**
 
-## 預期效益
+**Research Before You Build. 先研究，再開發；讓創新建立在證據之上。**
 
-- **降低專利檢索門檻。** 發明人、學生與研發團隊可先用繁體中文描述構想，再從 AI 草擬的技術特徵、中英文檢索詞與篩選條件開始查找。
-- **縮短初步調查時間。** 將詞彙與語意搜尋集中在同一頁，先縮小候選範圍，再閱讀摘要、請求項和說明書。後續可用「找到第一筆相關文件所需時間」衡量是否比手動檢索省時。
-- **讓技術比對有據可查。** 保留文件號、公開或公告版本、引用位置及官方來源，讓研究者回到原文重核結論，並用研究紀錄與 PDF 交接。
-- **支援研發初期的取捨。** 看見既有文件已揭露哪些特徵、哪些仍缺少證據，據此調整檢索條件或規劃下一輪調查。涵蓋範圍以已索引語料為限，結果僅供研究參考。
+[![CI](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml/badge.svg?branch=codex%2Fretrieval-quality)](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml)
+![Architecture](https://img.shields.io/badge/Architecture-Web--first-0f766e)
+![Status](https://img.shields.io/badge/Status-MVP%20validation-informational)
 
-## 短、中、長期計畫
+[系統展示](#系統展示與使用情境) · [快速啟動](#安裝與快速啟動) · [驗收成果](#研究方法與驗收成果) · [進度](#development-status-與-roadmap) · [完整操作指南](docs/LOCAL_GUIDE.md)
 
-時間以後續開發啟動日起算，是規劃估計。對外試用和正式檢索評估各有前置條件。
+## 專案發想與開發緣由
 
-| 階段 | 工作重點 | 驗收方式 |
+生成式 AI 與 Codex、Claude Code 等工具，讓學生與個人開發者更容易把構想做成可運作的程式。開發速度提高後，我開始思考另一個問題。
+
+**當每個人都能快速開發產品時，我們是否真的創造了新的價值，還是更有效率地重複造輪子？**
+
+開始寫程式之前，我想先了解既有產品解決了什麼問題、相近技術是否已出現在專利裡、使用者有哪些需求，以及哪些功能能採用成熟方案。這些問題會影響一個構想是否值得投入，也會影響有限的時間應該花在哪裡。
+
+PatentScope AI 最初從自然語言專利檢索出發，希望讓缺乏專利背景的人也能描述構想、拆解技術特徵，再回到既有文件核對。開發過程讓我發現，先前技術與市場需求需要各自研究，因此加入獨立的 App 產品研究流程。
+
+我希望 AI 也能協助開發前的研究，讓使用者有依據地選擇下一步。
+
+## 核心理念與問題意識
+
+創新可以來自改善既有技術的限制、服務特定族群、降低使用成本，或重新組合成熟技術。系統希望幫助使用者理解已有成果，找到值得進一步驗證的方向。
+
+| 問題 | 目前做法 | 預期效益與驗證方式 |
 | --- | --- | --- |
-| **短期（1–2 週）** | 完善本機 MVP 展示。用廢水加藥案例補測細部特徵、原文定位、保存與 PDF，再重測本機 HTTPS 的搜尋延遲。 | 使用 README 從構想重現至報告，逐項核對引用與文件版本。以相同查詢與語料重測並記錄延遲。34 組人工相關性複核維持待辦。 |
-| **中期（1–3 個月）** | 擴充已驗證的 TIPO 卷期，依試用回饋改善特徵拆解與排序。若取得人工複核標註，重跑詞彙、向量與混合加重排。有對外需求和主機時，再安排小規模試用。 | 核對增量匯入可重跑、文件版本與引文可追溯。以人工標註比較 Precision@10、Recall@10、nDCG@10，並記錄查詢延遲。對外開放前驗收 TLS、帳號隔離及備份還原。 |
-| **長期（3 個月以上）** | 臺灣檢索流程穩定後，按資料授權與使用需求評估海外專利、跨語言檢索、圖式或掃描文件解析，以及技術趨勢分析。 | 各擴充項目先核對官方來源的使用條件，建立可重現的資料匯入、版本保留與原文引用驗收。 |
+| 不熟悉專利術語與分類 | 自然語言構想、可編輯特徵與檢索詞 | 降低研究門檻，後續量測找到首筆相關文件所需時間 |
+| 迅速做出與現成產品重疊的功能 | 查公開產品及替代方案，逐項整理需求線索 | 支援試用、整合或做原型的取捨，仍需使用者訪談 |
+| AI 分析缺乏依據 | 同一文件版本的原文、位置與來源 | 讓研究者能核對判斷與重現引文 |
+| 未公開構想需要保護 | 自管 Ollama、帳號隔離及自主部署 | 控制模型處理位置與私人資料存取 |
+| 開發資源有限 | 採用、原型或暫緩的驗證建議 | 先驗證高風險假設，記錄整合工時與完成率 |
 
-[目前開發與驗收進度](docs/PROGRESS.md) · [檢索評估與人工複核狀態](docs/EVALUATION.md)
+節省時間與提升決策品質的實際效益仍需要使用者研究。AI 提供研究線索，使用者持續決定問題、核對證據與選擇方向。
 
-## 本機操作教學
+## 雙引擎產品架構
 
-### 1. 開啟研究頁
+### Patent Intelligence｜專利先前技術研究
 
-已有部署時，開啟 [本機 PatentScope AI](https://localhost:18443)。頁面底部的 **服務狀態** 應顯示 API、資料庫與向量擴充功能就緒。**語料涵蓋與匯入監控** 會列出已匯入的文件版本與索引覆蓋率。首次安裝請依[本機長期部署](docs/SETUP.md#本機長期部署)完成設定。若瀏覽器提示憑證不受信任，請依[本機 HTTPS 憑證設定](docs/SETUP.md#使用自備憑證啟用-https)核對部署設定，再輸入私人資料。
+研究技術特徵是否出現在**已索引的專利文件**，並提供可核對的位置。
 
-### 2. 貼上虛構構想並搜尋
+已實作自然語言特徵草稿、中英文檢索詞編輯、TIPO 匯入、號碼查詢、詞彙與向量檢索、RRF、選用重排、請求項及依附關係、四種證據判定、原文定位、專案與收藏、背景搜尋、私人歷史及 PDF 報告。來源涵蓋與文件階段會隨結果顯示。
 
-> 我想設計一套小型工廠的廢水自動加藥系統。以光學感測器定時量測調整槽的總氮濃度，依目標碳氮比計算碳源投加量，再控制計量泵分次投加。投加後重新量測，若超過單次上限或感測器讀值異常，就暫停投加並告警。
+### Product Intelligence｜App 與產品構想驗證
 
-1. 在首頁 **發明構想** 按 **帶入廢水加藥範例**，或輸入自己的構想，再按 **AI 拆解技術特徵**。
-2. 檢查草擬特徵與中英文檢索詞。若只出現「廢水自動加藥系統」這種總稱，可按 **新增特徵**，分別補上「光學量測總氮」、「依碳氮比計算投加量」、「計量泵分次投加」和「異常時暫停並告警」。重現本次結果時保留 AI 原始輸出。
-3. 直接按 **搜尋臺灣專利** 即可匿名檢索。需要按 IPC、LOC、日期、文件種類、內容或申請人縮小範圍時，展開 **進階篩選與排序**。重現教學請保留預設值。
-4. 在結果查看詞彙、語意與融合名次，點開標題看摘要、請求項和來源。若候選主題混雜，可補充技術詞，或填入首筆顯示的 IPC **C02F1/66** 再搜尋。零結果時，先清空日期和申請人，核對索引涵蓋範圍。
+研究現成產品與替代方法，整理可以採用的方案和需要驗證的差異。
 
-若要查有沒有類似 App，切到 **App 產品研究**。輸入構想後，由本機模型整理需求，或先手動新增目標客群、功能、痛點等項目。檢查公開關鍵詞並勾選同意，再搜尋 GitHub 公開專案及臺灣 App Store。結果會顯示候選來源、需求重疊、公開議題與待驗證差異。登入可以保存與匯出產品報告。需要查相關專利時，在結果按 **另做專利研究**。
+已實作客群、痛點、情境、價值、功能、商業模式與限制的需求草稿及人工編輯。使用者確認公開詞後，查 GitHub 公開儲存庫與臺灣 App Store，顯示候選、描述線索、抽樣 GitHub 議題、驗證計畫與量測項目。登入可保存私人快照並匯出 Markdown。
 
-要換題目時，按 **清除本次構想 → 確認清除**。本次草稿、篩選和畫面結果會清空，工作台中已保存的研究仍可開啟。首頁 **使用指南** 提供開發由來、操作步驟、各區功能及可展開的專案歷史。
+目前競品關係與 Build vs. Adopt 建議由可檢查的規則產生。描述命中提供試用線索，完整功能、授權、費用與客群仍需核對。官網正文、App Store 評論、完整市場調查與經使用者驗證的差異化策略尚待擴充。
 
-### 3. 查證與保存
+兩區共用帳號、資料庫與本機模型連線，各自使用需求結構、提示、來源、保存格式與報告。使用者可按「另做專利研究」帶入構想。[模組與資料邊界](docs/ARCHITECTURE.md)
 
-- 先核對公開或公告階段及文件號。點開候選詳情的 **請求項**，從文字判斷哪些特徵有證據。結果列上的 **官方資料集** 指向整個資料集，個案 XML 在詳情的 **官方原始檔**。
-- 可按 **比對本次搜尋特徵**，從比對結果的原文定位核對引用。若要保留紀錄，登入後使用 **搜尋並保存**，再依[保存證據與匯出 PDF 教學](docs/DEMO.md#從構想到報告)操作。本次 Chrome 實測做到開啟專利詳情。
-- 搜尋範圍限於已索引的官方資料。零結果無法證明構想具新穎性。排序與比對僅供先前技術研究參考。
+## 系統展示與使用情境
 
-### 2026-11-28 Chrome 實測
+以下是 2026-11-29 用 Playwright 操作本機 Nginx 預覽取得的真實畫面。畫面來自開發分支，既有部署版本可能不同。
 
-在 Windows 本機 HTTPS 部署上，AI 回傳一項「廢水自動加藥系統」及中英文檢索詞。詞彙和向量索引各涵蓋 **117 個文件版本**。額外模型重排序未勾選時，首筆是公開 **202639448〈廢水自動監控及添加系統及其方法〉**，詞彙、語意、融合皆為第 1。詳情顯示 **15 項請求項**及第 **024019 期**的個案 XML 來源連結。第 2、3 筆為醫療影像題材，候選仍需逐筆查證。排名會隨語料、模型與條件變動。
+![專利研究工作台](docs/screenshots/patent-workspace.png)
 
-本輪未重新驗證特徵比對、私人保存與 PDF。人工相關性複核仍待辦。既有部署驗收見[測試紀錄](docs/TESTING.md#本機長期部署驗收)。
+![App 產品構想工作台，使用公開示範構想](docs/screenshots/product-workspace.png)
 
-## 工作台操作教學
+**示意情境**：一位學生想做結合 AI 建議、任務管理、專注計時與遊戲化獎勵的自律 App。
 
-請開啟 [正式本機版 PatentScope AI](https://localhost:18443/)。若瀏覽器顯示憑證警告，請先依[本機 HTTPS 憑證設定](docs/SETUP.md#使用自備憑證啟用-https)確認憑證，再輸入帳密或私人構想。
+1. 在 App 產品研究整理客群與需求，確認公開詞如「focus timer」後查候選。
+2. 檢查描述提及的目標、專注紀錄或提醒，展開原文，再試用產品及訪談學生。
+3. 將個人化建議等技術問題帶到專利研究，拆開檢索，閱讀請求項和引用位置。
+4. 保存研究，列出可整合功能與待驗證差異，決定 MVP。
 
-1. **登入或建立帳號。** 在首頁按 **登入工作台**，跳到 **私人搜尋歷史** 輸入電子郵件和密碼，按 **登入**。首次使用可按 **建立帳號**，填寫帳密後按 **註冊並登入**。密碼至少 12 字元。
-2. **建立研究專案。** 展開 **建立研究專案**，輸入名稱，例如「廢水加藥初步研究」，按 **新增研究專案**。
-3. **保存檢索。** 貼上上面的廢水加藥範例，按 **AI 拆解技術特徵**，確認或補上技術特徵。按 **搜尋並保存**，即可在背景執行並保留這次搜尋。完成後可在結果的 **歸檔至研究專案** 選專案，再按 **更新歸檔**。
-4. **核對引文並收藏。** 點開候選專利，按 **比對並保存證據**，再用 **原文定位** 查核。要留作日後參考，可選專案並按 **收藏此版本**，然後在 **專案收藏** 裡按 **載入專案收藏**，填寫 **私人筆記**、按 **保存筆記**。
-5. **回到先前研究或下載 PDF。** 登入後按 **載入搜尋歷史**，打開已保存的搜尋，按 **匯出 PDF 報告**。重新整理後需重新登入，保存的研究仍可從歷史開啟。
+**已執行案例**。2026-11-29 以四條自律需求及兩組公開詞向 GitHub、臺灣 App Store 查得 16 個候選，其中 3 個 App 描述有「專注時間」線索，並展開 Forest 公開原文。此次未驗證 AI 個人化或遊戲化效果。[測試紀錄](docs/TESTING.md#研究進度與產品比對)
 
-### 從瀏覽器安裝至桌面
+已知號碼可以查下列官方樣本。只有構想時，使用上方自然語言研究表單。
 
-1. 使用桌面 Chrome 或 Edge 開啟 [本機部署](https://localhost:18443/)。若出現憑證警告，先依[本機 HTTPS 憑證設定](docs/SETUP.md#使用自備憑證啟用-https)確認憑證。開發驗收也可使用 `http://localhost` 或 `http://127.0.0.1` 的本機預覽。
-2. 按網頁上的 **安裝 PatentScope AI**，也可用瀏覽器網址列的安裝圖示或選單中的安裝功能。沒有安裝選項時，直接在瀏覽器使用兩個研究工作台。
-3. 從系統應用程式清單開啟 **PatentScope AI**。安裝版使用同一網站與帳號，可能需要重新登入。專利檢索、App 產品研究、私人歷史與報告都需要連上服務，離線時會顯示提示。
+| 號碼類型 | 輸入值 | 已驗證文件 |
+| --- | --- | --- |
+| 公開號 | 202639611 | 光硬化性樹脂組成物相關文件 |
+| 申請號 | 113133932 | 上述申請案 |
+| 公告號 | I941082 | 動態導通電阻量測電路 |
 
-瀏覽器各自決定何時顯示安裝功能，見[瀏覽器安裝條件](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)。切換部署版本後，可關閉原站的瀏覽器分頁與安裝視窗，再重開，讓新版 Service Worker 接手。
+公報 PDF 檢索需要另行匯入 PDF 文字層。只有 XML 語料時，該區查詢會是空的。[完整操作、廢水加藥示例及工作台教學](docs/LOCAL_GUIDE.md)
 
-## 啟動
+## 核心特色與競品比較
 
-需要 Docker Engine 或 Docker Desktop（Linux 容器模式）及 Docker Compose v2。在專案根目錄執行以下 PowerShell 指令。
+**Trustworthy Research｜可信研究**。保留官方原件雜湊、解析版次及文件階段。引用對應請求項或段落、XPath 與字元範圍，並從原件重新核對。[資料來源](docs/DATA_SOURCES.md)
 
-```powershell
+**Private Research｜私人研發**。Ollama 可放在受控本機環境，私人紀錄以帳號限制存取，並提供匯出與刪除。產品探索在同意後送出公開查詢詞，服務仍會連接外部來源。[安全與資料邊界](docs/ARCHITECTURE.md#資料邊界)
+
+**Innovation Decision｜創新決策**。已有獨立需求矩陣、採用與原型建議及驗證計畫。更完整市場缺口與技術、產品整合決策仍在發展。
+
+下表於 **2026-11-29** 核對官方公開資訊。「未確認」表示本次資料不足。未進行各產品帳號內的同條件實測。
+
+| 面向 | 專利小智 [A] | Perplexity Patents [B] | Patlytics [C] | PatentScope AI |
+| --- | --- | --- | --- | --- |
+| 定位與使用者 | TIPO 專利諮詢客服 | 官方專利研究入口，細節未核實 | 專利團隊、律師的研究與分析 | 學生、發明者及開發者的初期研究 |
+| 自然語言 | 官方說明生成式 AI／RAG 問答 | 未確認 | 自然語言語意檢索 | 特徵草稿與檢索 |
+| 臺灣專利研究 | 諮詢服務，文件檢索範圍未確認 | 未確認 | 官方列有 TW 涵蓋 | 已驗證部分 TIPO 批次 |
+| 技術特徵比對 | 未確認 | 未確認 | 元件級 claim chart | 四種證據判定與矩陣 |
+| 專利原文證據 | 客服引用細節未確認 | 未確認 | 請求項、引用與來源 | 原文位置、雜湊及版本核對 |
+| 本機 AI 部署 | 未確認 | 未確認 | 本機方案未確認 | Ollama 自主配置 |
+| 評估與可重現性 | 公開評估細節未確認 | 未確認 | 可重跑評估集未確認 | 公開腳本與固定官源回找資料 |
+| App 產品構想驗證 | 未確認 | 未確認 | 獨立市場驗證流程未確認 | 限量公開來源探索 |
+| 競品與使用者需求 | 未確認 | 未確認 | 產品與專利 claim chart；需求研究未確認 | 描述矩陣、抽樣議題及需求假設 |
+| 開發前差異化決策 | 未確認 | 未確認 | 研發前產品決策流程未確認 | 規則建議及驗證計畫，待使用者研究 |
+| Build vs. Adopt | 未確認 | 未確認 | 未確認 | 初步採用／原型／暫緩建議 |
+
+[A] TIPO 公告說明專利小智採生成式 AI 及 RAG，定位為諮詢客服。直接讀取此次回傳 403，定位依搜尋可讀的官方摘要核對。[官方公告](https://www.tipo.gov.tw/tw/patents/515-99697.html)
+
+[B] 可定位官方 Patents 入口，此次擷取無可讀正文，功能細節保留待確認。[官方入口](https://www.perplexity.ai/patents)
+
+[C] 官方列出自然語言、TW 涵蓋、請求項取得及具來源的 claim chart，屬廠商公開描述。[官方 MCP 介紹](https://www.patlytics.ai/blog/patlytics-mcp-patent-intelligence-now-available-in-claude-and-chatgpt)、[Claim Charts](https://www.patlytics.ai/claim-charts)
+
+## 系統架構與技術實作
+
+圖中實線模組已有程式碼，未來桌面封裝列於 Roadmap。
+
+~~~mermaid
+flowchart TD
+    UI["React + TypeScript 工作台 / PWA"] --> API["FastAPI / 同源 API / 帳號權限"]
+    API --> PAT["Patent Intelligence"]
+    API --> PROD["Product Intelligence"]
+    TIPO["TIPO 官方 XML / 選用 PDF"] --> ING["下載 / 雜湊 / 解析 / 批次驗證"]
+    ING --> RAW["官方原始物件"]
+    ING --> DB[("PostgreSQL + pgvector")]
+    PAT --> RET["詞彙 + 向量 / RRF / 選用重排"]
+    RET --> DB
+    RET --> AI["Ollama / Embedding / 本機分析模型"]
+    PROD --> AI
+    PROD --> EXT["公開詞確認後查 GitHub / 臺灣 App Store"]
+    PROD --> DB
+    PAT --> EVID["同版本原文驗證"]
+    EVID --> RAW
+    EVID --> DB
+    API --> JOB["資料庫背景工作 / 搜尋 / PDF"]
+    JOB --> DB
+    JOB --> AI
+    API --> OUT["私人歷史 / 專利 PDF / 產品 Markdown"]
+    CI["GitHub Actions / pytest / Playwright"] -.-> API
+    CI -.-> UI
+    DEP["Docker Compose / Nginx / 選用 TLS"] -.-> UI
+~~~
+
+| 技術 | 解決的問題 |
+| --- | --- |
+| React、TypeScript、Tailwind | 同一響應式介面編輯構想、閱讀結果與定位證據 |
+| FastAPI、Pydantic | 以型別化結構與 OpenAPI 串接研究流程 |
+| PostgreSQL、Alembic | 用關聯、約束及遷移保存文件版本與私人研究 |
+| pgvector、Embedding | 比較查詢與文件的語意描述 |
+| Hybrid Search、RRF、Reranking | 融合字詞與向量名次，按需求投入重排成本 |
+| 專利 RAG、引文校驗 | 按請求項及段落檢索，從同版本原文擷取並驗證證據 |
+| Ollama | 在指定環境執行拆解、嵌入及比對模型 |
+| Docker Compose、Nginx | 重現服務、資料庫與同源部署入口 |
+| pytest、Playwright、GitHub Actions | 驗證 API、資料庫、私人研究及瀏覽器流程 |
+
+詞彙基準是 han-bigram-v1 繁中雙字切分及英文詞處理，使用 PostgreSQL 詞彙索引。RRF 的 k=60，保留分支名次與版本。產品探索採公開來源快照與字詞規則。實際介面與檢索實作見[架構](docs/ARCHITECTURE.md)、[API](docs/API.md)及[資料庫](docs/DATABASE.md)。
+
+## 研究方法與驗收成果
+
+| 日期與環境 | 驗收結果 | 證據 |
+| --- | --- | --- |
+| 2026-11-29，Windows、Docker、本機 Ollama，117 官源版本、1,624 向量 | 混合查詢回傳 202639611，從原件核對 19 請求項、122 段 | [實測](docs/TESTING.md#研究進度與產品比對) |
+| 2026-11-29，同分支本機測試環境 | 169 項 Python 單元／API、27 項一般 Playwright，另 3 項真實產品保存及報告通過 | [測試](docs/TESTING.md#研究進度與產品比對) |
+| 2026-11-29，隔離 Nginx | PWA 10 項通過，涵蓋三種 Chromium 尺寸與 Firefox、WebKit，Chrome／Edge 安裝資格通過 | [PWA 驗收](docs/TESTING.md#web-first-與-pwa-驗收) |
+| 2026-11-29，GitHub Ubuntu，d7bf32e | PostgreSQL 整合、前端、E2E、背景搜尋與 HTTPS 檢查通過 | [CI](https://github.com/Johnnnny0823/RAG/actions/runs/46263493293) |
+| 2026-11-29，ab4a938，固定官源與 CPU Ollama | 官源流程、向量、原文及私人報告驗收通過 | [完整官源 E2E](https://github.com/Johnnnny0823/RAG/actions/runs/46236735089) |
+
+本機驗收使用 qwen3-embedding:0.6b（摘要開頭 ac6da0dfba84）與 qwen2.5:1.5b（65ec06548149）。完整摘要及模型設定見[驗收指令](docs/TESTING.md)，程式會檢查設定的權重摘要。測試列為既有執行紀錄，README 重構本輪另檢查文件與擷取畫面。
+
+評估器支援 Keyword、Vector 與 Hybrid＋Reranking，記錄 Precision@10 保守下限、候選池 Recall@10、nDCG@10、MRR、P50／P95。引用另核對文件、XPath、字元區間與雜湊。模型用量記錄呼叫、token 與耗時，金額及耗電尚未量測。
+
+34 組候選仍待人工相關性複核，AI 初評保留暫定標記，專利專業驗證亦待安排。已知文件回找集含 50 份官源、200 筆由 AI 依請求項改寫的工程查詢，開發與保留集按申請案分離。完整逐筆報告呈現重排成本與詞彙限制。這些小規模實驗的適用範圍限於固定語料及題庫。[評估方法、分數與模型用量](docs/EVALUATION.md)
+
+## AI Coding 與工程實踐
+
+本專案也是我學習 AI 應用、資訊檢索、關聯式資料庫與軟體工程的過程。Codex 與 Claude Code 參與需求整理、架構與資料庫設計、實作、Review、診斷、測試、安全檢查、文件及 Git 交接。
+
+AGENTS.md 定義共同契約，CLAUDE.md 指向同一份規範。PROGRESS.md 記錄里程碑，HANDOFF.md 保留分支、修改、實跑結果與待辦。資料庫透過遷移演進，來源與引用各有驗證腳本，外部服務測試替身與官源 E2E 分開執行。
+
+AI 產出的程式與測試結果需要持續檢查。功能驗收是工程證據的一部分，開發者對底層技術的理解仍透過閱讀、診斷、量測與修改逐步累積。
+
+## 安裝與快速啟動
+
+需要 Docker Engine／Docker Desktop Linux 容器及 Compose v2，開發檢查使用 Python 3.12、Node.js 22.12+。從 Repository 根目錄執行。已有 .env 時請沿用既有設定。
+
+~~~powershell
 Copy-Item .env.example .env
 docker compose up -d --build --wait --wait-timeout 180
 python scripts/smoke.py
-```
+~~~
 
-- [繁體中文研究頁](http://127.0.0.1:5173)
-- [OpenAPI 文件](http://127.0.0.1:8000/docs)
+開啟[研究頁](http://127.0.0.1:5173)及 [OpenAPI](http://127.0.0.1:8000/docs)。啟動順序為 PostgreSQL、Alembic、API、Web。範例密碼供本機開發，部署前設定自己的密碼。
 
-啟動順序為 PostgreSQL、Alembic、API、Web。Web 透過 Vite 代理存取同源 API。設定檔內的範例密碼僅供本機開發，請將實際值放在未追蹤的 `.env`。Compose 僅將 Web、API 綁定至本機，資料庫使用內部網路與命名卷。若修改連接埠，請將對應網址傳給 `scripts/smoke.py --api ... --web ...`。
+**新環境從空語料啟動。** 自然語言搜尋需要匯入 TIPO、建立詞彙及向量索引並配置 Ollama。依 SETUP 設定 EMBEDDING_URL、EMBEDDING_MODEL、EMBEDDING_DIGEST 與對應 ANALYSIS_*。模型 URL 須能從容器連線，主機 Ollama 可依環境使用 host.docker.internal。模型的下載、記憶體、運算與電力由部署環境負擔。
 
-```powershell
-docker compose ps -a
-docker compose run --rm migrate python -m alembic current
-docker compose stop
-```
+[官方語料展示](docs/DEMO.md) · [固定樣本重建](docs/TESTING.md#自動建立固定官方樣本) · [模型與部署設定](docs/SETUP.md)
 
-要執行遷移，使用 `docker compose run --rm migrate`。第一個修訂只啟用 pgvector，降版保留擴充功能以保護可能已存在的物件。
-
-## 官方語料展示
-
-可用固定的臺灣官方專利資料重現「文字構想 → AI 拆解 → 混合搜尋 → 原文證據 → 私人 PDF」。也可只驗證官方專利號及請求項，無須啟動模型。[完整展示步驟](docs/DEMO.md)
-
-## 本機檢查
-
-建議使用 Python 3.12 與 Node.js 22.12+。
-
-```powershell
+~~~powershell
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-dev.txt
 .venv/Scripts/python -m ruff format --check .
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m pytest -q
 npm ci --prefix apps/web
+npm run lint --prefix apps/web
 npm run build --prefix apps/web
-```
+~~~
 
-`npm run typecheck --prefix apps/web` 可單獨執行型別檢查。`pytest` 使用測試替身驗證 API 契約，`scripts/smoke.py` 驗證 Compose 網路上的 API、pgvector 和 Web 代理。GitHub Actions 設定包含這兩種檢查。
+整合測試及 Playwright 需要專用測試環境，指令見 TESTING。原本的遷移、停止服務、評估、工作台操作及歷史實測數據保留於[本機指南](docs/LOCAL_GUIDE.md)。
 
-- [API 契約](docs/API.md)
-- [環境安裝與排查](docs/SETUP.md)
-- [架構決策](docs/DECISIONS.md)
-- [里程碑進度](docs/PROGRESS.md)
-- [交接紀錄](docs/HANDOFF.md)
-- [測試與驗收](docs/TESTING.md)
+PWA 使用同一網站。在支援的瀏覽器及安全來源下，可按「安裝 PatentScope AI」或用瀏覽器安裝選單。離線顯示提示，研究 API 需要服務可用。桌面安裝啟動與實體手機需另外驗收。HTTPS 部署應使用受信任憑證。[PWA 教學](docs/LOCAL_GUIDE.md#從瀏覽器安裝至桌面)
 
-## 檢索評估
+## Development Status 與 Roadmap
 
-在已匯入官方樣本、完成詞彙與向量索引並啟用本機重排序的 API 上執行。依 [環境安裝與排查](docs/SETUP.md) 啟動隔離語料服務，並將 `--api` 指向該服務。
+| 狀態 | 範圍 |
+| --- | --- |
+| 已完成工程驗收 | M0–M4 基礎、官源、檢索、證據與研究 UI；私人報告、帳號隔離；獨立產品研究流程 |
+| 開發中 | M5 評估收尾、特徵與排序品質、產品來源覆蓋及需求線索 |
+| 待驗證 | 34 組人工相關性複核、專利專業審查、使用者價值、對外主機與完整桌面安裝啟動 |
+| 未來規劃 | 國際語料、跨語言研究、構想版本比較、完整 Build vs. Adopt 與 Coding 整合 |
 
-```powershell
-python scripts/evaluate_search.py --api http://127.0.0.1:18017 --repeats 2
-python scripts/smoke_comparison.py --api http://127.0.0.1:18017
-python scripts/evaluate_citations.py --api http://127.0.0.1:18017
-```
+| 階段 | 下一步 | 驗收方向 |
+| --- | --- | --- |
+| 短期 | 深化兩區分流、拆解品質、擴充官源與產品來源、加強引用測試 | 從構想到來源和報告可重現 |
+| 中期 | 擴大人工評估集，邀請學生、開發者、工程師及專業人士試用，改善痛點、差異化及採用建議 | 比較固定標註指標，觀察任務完成率、整合成本與回饋 |
+| 長期 | 國際與跨語言、跨領域工作台、構想版本、私人研發及 AI Coding 整合 | 各項先核對資料條件再建立驗收 |
 
-種子集與分數解讀見 [檢索評估紀錄](docs/EVALUATION.md)。
+維持 Web-first。Electron 是未來選項，可評估本機 Ollama 管理、離線語料、本機文件與背景任務。希望逐步成為開發者開始建立產品之前，可持續累積證據的研究工具。[完整進度](docs/PROGRESS.md)
 
-## 靜態前端部署
+## 相關文件
 
-用 Compose 部署設定啟動 Nginx 與已建置的前端，API 和資料庫留在內部網路。連接埠、資料匯入、模型設定及驗收指令見 [部署步驟](docs/SETUP.md#靜態前端部署)。
+| 文件 | 內容 |
+| --- | --- |
+| [操作指南](docs/LOCAL_GUIDE.md) / [展示](docs/DEMO.md) | 原 README 操作、廢水示例、工作台及評估指令 |
+| [SETUP](docs/SETUP.md) | 模型、匯入、TLS、部署與備份 |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) / [DATABASE](docs/DATABASE.md) | 模組、資料邊界與關聯設計 |
+| [DATA_SOURCES](docs/DATA_SOURCES.md) / [API](docs/API.md) | 來源與契約 |
+| [EVALUATION](docs/EVALUATION.md) / [TESTING](docs/TESTING.md) | 方法、數據、環境及重現 |
+| [PROGRESS](docs/PROGRESS.md) / [HANDOFF](docs/HANDOFF.md) | 進度與接續工作 |
+| [DECISIONS](docs/DECISIONS.md) | 架構決策 |
+| [AGENTS](AGENTS.md) / [CLAUDE](CLAUDE.md) | AI 協作契約 |
+
+## 系統限制與研究責任
+
+範圍限於已匯入且可解析的資料，部分 PDF 是掃描影像，法律事件的來源日期與涵蓋也需個別核對。查無結果無法證明新穎性。排序、描述線索或 AI 比對不能直接作成可專利性、侵權或法律狀態判定，正式法律問題應由相關專業人員審查。
+
+產品來源為限量樣本，可能失效或限流。議題只是觀察線索，市場缺口、付費意願與規模需要訪談及實測。私人構想的保護取決於模型端點、主機權限、TLS 及部署設定，應確認實際資料路徑。
+
+## 開發者的話
+
+投入大量時間之前，我希望先理解既有技術、產品與使用者需求，再思考自己的構想能提供什麼價值。
+
+AI 讓個人有能力完成更大的開發工作，也讓我更重視問題的選擇、證據的品質與差異化的理由。我希望透過這個專案，持續探索 AI 如何協助我們思考應該開發什麼，以及如何驗證它值得被做出來。
+
+**Research Before You Build.**

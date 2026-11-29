@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 2026-11-29 README 產品敘事重構
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: codex/retrieval-quality，基準 d7bf32e。
+- Current milestone and status: README 重構完成；M5 人工評估仍待辦。
+- Goal of this session: 依使用者完整寫作要求，呈現發想、雙引擎、差異化、工程證據與未來方向。
+- Files changed (with purpose): README.md 重新編排；docs/LOCAL_GUIDE.md 保存原 README 全文與有效操作；docs/screenshots/ 保存兩張真實介面；PROGRESS 與本交接更新。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: Python 核對文件與圖片相對路徑及圍欄；Playwright 開啟專利／產品工作台並擷取畫面；Mermaid 11 parser 通過；git diff --check 通過。另查 d7bf32e 的 CI 為 success。
+- Tests NOT run and reason: 本輪僅文件與截圖，未重跑完整產品單元、資料庫或官源 E2E。嘗試擷取新檢索結果時未出現預期文件，該張未保存或用於 README；既有案例均標示原紀錄日期。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 核對 https://www.patlytics.ai/claim-charts 及其 MCP 官方文章。TIPO https://www.tipo.gov.tw/tw/patents/515-99697.html 直接讀取 403，使用官方搜尋摘要。https://www.perplexity.ai/patents 無可讀正文，功能保留未確認。
+- Known bugs / risks / blockers: 人工相關性與專家驗證仍待；競品表屬公開文件核對，未做帳號內實測。
+- Decisions made (ADR links): 以原操作指南保留舊 README 細節；產品現況依程式與既有測試標示。
+- Uncommitted changes / file ownership warnings: 本輪僅文件及公開示範截圖。
+- Next 1–3 concrete actions: 取得競品可讀官方資訊時補表；人工標註後更新品質評估；持續驗證使用者價值。
+- Exact reproduction steps: GitHub 開啟 README，核對兩張圖片與 Mermaid，操作指南連到 LOCAL_GUIDE。
+
+
 ## 2026-11-29 研究進度與產品比對線索
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。
