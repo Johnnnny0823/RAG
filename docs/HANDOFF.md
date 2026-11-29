@@ -10,7 +10,7 @@
 - Files changed (with purpose): Manifest 與 PNG 安裝圖示、Service Worker 靜態快取 v2、`pwa.spec.ts`、官源工作流程步驟標籤及操作、架構與驗收文件。
 - Database migrations added/applied: 無。
 - API/Schema changes: 無。
-- Commands actually run and results: 前端 lint、正式建置、PWA Playwright 10 項、一般 E2E 27 項、真實產品 E2E 3 項通過。Chrome 和 Edge 暫用設定檔的安裝資格檢查無錯誤。
+- Commands actually run and results: 前端 lint、正式建置、PWA Playwright 10 項、一般 E2E 27 項、真實產品 E2E 3 項、官方文件號 E2E 3 項通過。Chrome 和 Edge 暫用設定檔的安裝資格檢查無錯誤。[GitHub 官源工作流程](https://github.com/Johnnnny0823/RAG/actions/runs/46254296123)的封裝 PWA 步驟通過。
 - Tests NOT run and reason: 未在作業系統確認安裝或由桌面啟動，未更新正式本機 HTTPS 部署。
 - Data sources checked (exact URL/date) and license/access notes: 2026-11-29 真實產品測試依既有來源設定查 GitHub 與 Apple，見[來源與架構](ARCHITECTURE.md#app-產品研究)。本輪未擴充或重新標註專利語料。
 - Known bugs / risks / blockers: 已開啟的分頁或舊安裝視窗可能延後新版 Service Worker 啟用。人工相關性複核依決定維持待辦。

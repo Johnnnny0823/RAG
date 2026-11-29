@@ -13,7 +13,7 @@ npm run test:e2e --prefix apps/web -- pwa.spec.ts
 
 10 項通過，涵蓋桌面、平板與手機模擬的 Chromium，以及桌面 Firefox、WebKit。確認 Manifest 回應類型、安裝識別、兩款 PNG 尺寸、專利和 App 產品入口、Service Worker 接管、公開 API 與私人產品歷史 API 皆走網路、離線備援和重新連線。另以 Windows 上的 Chrome 和 Edge 各開一個暫用設定檔檢查，兩者均回報零個安裝資格錯誤。未操作作業系統的安裝確認及桌面啟動，也未測實體手機。
 
-`npm run lint --prefix apps/web` 與 `npm run build --prefix apps/web` 通過。一般 Playwright 在 API 與資料庫相連的隔離預覽 18306 執行，27 項通過，3 項真實外部來源案例按配置略過。這 3 項另在 18308 以 `PATENTSCOPE_E2E_PRODUCT_LIVE=1` 對 `product-research.spec.ts --grep product-live` 單獨執行且全數通過，使用 GitHub／Apple 實際來源，驗證保存、重開、下載與匿名隔離。本輪未重算檢索品質，人工複核仍列待辦。
+`npm run lint --prefix apps/web` 與 `npm run build --prefix apps/web` 通過。一般 Playwright 在 API 與資料庫相連的隔離預覽 18306 執行，27 項通過，3 項真實外部來源案例按配置略過。這 3 項另在 18308 以 `PATENTSCOPE_E2E_PRODUCT_LIVE=1` 對 `product-research.spec.ts --grep product-live` 單獨執行且全數通過，使用 GitHub／Apple 實際來源，驗證保存、重開、下載與匿名隔離。已載入真實 TIPO 樣本的隔離環境 18298 以 `PATENTSCOPE_E2E_TIPO=versions` 重跑 `patent-number.spec.ts`，公開及公告版本查詢 3 項通過。本輪未重算檢索品質，人工複核仍列待辦。
 
 每次功能變更先跑相關單元及 API 測試，再用隔離 Compose 專案與測試帳號驗證瀏覽器流程。不得將測試資料匯入正式索引。官方樣本的來源和重建方式見 [資料來源](DATA_SOURCES.md) 與 [環境設定](SETUP.md)。
 
@@ -180,7 +180,7 @@ CI 已加入 Chromium 測試步驟，失敗時保存 HTML 報告、截圖、Trac
 
 Gemini 整合分支新增原文定位驗收。此套件會核對引文屬於指定文件版本，再按「定位並標記原文」，核對 `<mark>` 內的文字。若只驗收工作台、API 錯誤與安裝資訊，使用開發前端及隔離 API，於 `apps/web` 執行 `node node_modules/@playwright/test/cli.js test workspace.spec.ts search-errors.spec.ts`。將 `PATENTSCOPE_E2E_CROSS_BROWSER` 設為 `1` 可另跑 Firefox、WebKit。
 
-離線驗收使用正式 Nginx 映像。透過 Chromium 開啟首頁，等待 `navigator.serviceWorker.controller` 出現，再用同源 `fetch` 查詢語料狀態。確認 `patentscope-static-v1` 快取含 `/offline.html` 且沒有 `/api/` 項目。使該瀏覽器的測試環境離線後重新整理首頁，畫面應顯示「目前離線」。正式入口的 IP 限流冒煙與 API 登入限流案例使用不同階段，避免同一來源 IP 互相影響。
+離線驗收使用正式 Nginx 映像。測試步驟見 [Web-first 與 PWA 驗收](#web-first-與-pwa-驗收)。正式入口的 IP 限流冒煙與 API 登入限流案例使用不同階段，避免同一來源 IP 互相影響。
 
 依 [SETUP](SETUP.md#靜態前端部署) 啟動專用 Compose 專案，匯入 24 卷 19 期索引與 `202639611` 全文，再建立詞彙與向量索引。確認模型設定含 embedding 和比對模型。官方下載指令與固定 SHA-256 見 [DATA_SOURCES](DATA_SOURCES.md) 及 [M1 樣本重現](SETUP.md#m1-官方樣本重現)。用 `verify_document 202639611` 核對原始物件和資料庫後，再執行：
 
