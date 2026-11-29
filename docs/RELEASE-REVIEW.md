@@ -81,3 +81,13 @@ Playwright 產物位於本機 .patent-data/release-audit。原資料庫備份及
 ## 結案判定
 
 CONDITIONAL GO。隔離功能、資料升級、原件與工程測試通過。必要待辦為使用者確認正式更新後，在真正的 HTTPS 18443 驗證兩區與版本，並由使用者確認 v1.0.0-mvp 發布。CA 信任選擇及程式碼授權待使用者回覆，尚未替使用者簽發開源授權或發布 Tag。
+
+## 發布候選證據補充
+
+2026-11-30 驗收文件提交 93528b0 的 [CI](https://github.com/Johnnnny0823/RAG/actions/runs/46289494277) 已全數通過，包含 PostgreSQL、一般瀏覽器、背景工作與 HTTPS。
+
+重新讀取 db.dump、objects.tar 並計算 SHA-256，均符合備份建立時的 checksums.json。隔離 API 容器的 84 份後端及 Migration 程式與 main 1507686 核對一致；雜湊比較僅統一 Windows CRLF 與 LF，紀錄保存在本機 release-runtime-source-hashes.json。正式舊 API 與候選的 main.py 雜湊不同，確認需要更新。
+
+現有憑證 SAN 包含 localhost 與 127.0.0.1，有效至 2029-03-02。瀏覽器信任仍需使用者選擇，不能以 TLS 客戶端指定 CA 的成功取代瀏覽器信任驗收。
+
+正式部署確認、CA 信任選擇、授權決定與發布確認尚未收到。目標維持 active，尚未宣告結案。

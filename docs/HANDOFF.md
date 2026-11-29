@@ -16,7 +16,7 @@
 - Known bugs / risks / blockers: 瀏覽器未信任本機 CA。Ollama 共用服務公開綁定 11434，遠端可達性未驗。產品模型此次走 rules 回退。程式碼授權待決定。
 - Decisions made (ADR links): 僅驗收與文件，人工相關性與擴充列後續 Roadmap。
 - Uncommitted changes / file ownership warnings: 使用者資料及備份僅在本機，未追蹤。
-- Next 1–3 concrete actions: 取得正式更新確認，依備份與既有設定換版並在 18443 重跑 Playwright；確認發布及授權。
+- Next 1–3 concrete actions: 取得正式更新確認，依備份與既有設定換版並在 18443 重跑 Playwright；確認發布及授權。93528b0 的 CI 46289494277 已通過，備份重驗及 84 份 runtime source 核對完成。
 - Exact reproduction steps: 見 RELEASE-REVIEW 的版本、環境、指令與備份指標。
 
 ## 2026-11-29 README 產品敘事重構
