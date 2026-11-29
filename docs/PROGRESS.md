@@ -282,3 +282,7 @@ Claude Code 接手順序、既有證據與待人工及外部部署驗收項目�
 ## 2026-11-29 README 重構
 
 重寫專案緣由、理念、雙引擎、競品查核、架構、工程證據與 Roadmap。原操作及歷史實測保留於 [LOCAL_GUIDE](LOCAL_GUIDE.md)。兩張畫面取自 Playwright 實際預覽；文件路徑及 Mermaid 語法核對通過。品質數據仍依原實驗範圍解讀，人工複核與專家驗證維持待辦。
+
+## 2026-11-30 V1.0 Release Audit
+
+隔離驗收通過，判定 CONDITIONAL GO。32 張正式來源表還原升級內容相符，所有必要自動化套件及官源、產品、PWA 已執行。正式部署更新與發布待確認，完整證據見 [RELEASE-REVIEW](RELEASE-REVIEW.md)。34 組人工複核及擴充功能依此次結案目標列入後續 Roadmap，不作為本機 MVP 結案前提。
