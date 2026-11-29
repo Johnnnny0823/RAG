@@ -338,6 +338,8 @@ const searchJobErrors: Record<string, string> = {
   SEARCH_JOB_EXPIRED: "搜尋工作已逾時，請重新送出。",
 };
 
+const exampleInvention = "我想設計一套小型工廠的廢水自動加藥系統。以光學感測器定時量測調整槽的總氮濃度，依目標碳氮比計算碳源投加量，再控制計量泵分次投加。投加後重新量測，若超過單次上限或感測器讀值異常，就暫停投加並告警。";
+
 export function Research() {
   const [query, setQuery] = useState("");
   const [ipc, setIpc] = useState("");
@@ -348,6 +350,7 @@ export function Research() {
   const [relatedVersions, setRelatedVersions] = useState<PatentVersion[] | null>(null);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [busy, setBusy] = useState("");
+  const [feedbackArea, setFeedbackArea] = useState<"page" | "search" | "workspace">("page");
   const [searchJob, setSearchJob] = useState<SearchJob | null>(null);
   const [searchJobMessage, setSearchJobMessage] = useState("");
   const [error, setError] = useState("");
@@ -359,9 +362,16 @@ export function Research() {
   const [session, setSession] = useState<{ token: string; email: string; canMonitorIngestion: boolean } | null>(null);
   const workspaceHeading = useRef<HTMLHeadingElement>(null);
   const editorHeading = useRef<HTMLHeadingElement>(null);
+  const featureHeading = useRef<HTMLHeadingElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  const advancedFilters = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (session) workspaceHeading.current?.focus();
   }, [session]);
+  useEffect(() => {
+    if (selected) detailHeading.current?.focus();
+  }, [selected]);
   const [ingestionJobs, setIngestionJobs] = useState<IngestionJob[] | null>(null);
   const [accountDeleted, setAccountDeleted] = useState(false);
   const [registering, setRegistering] = useState(false);
@@ -554,7 +564,8 @@ export function Research() {
     await loadBookmarks(projectFilter, token);
   }
 
-  async function run(label: string, operation: () => Promise<void>) {
+  async function run(label: string, operation: () => Promise<void>, area: typeof feedbackArea = "page") {
+    setFeedbackArea(area);
     setBusy(label);
     setError("");
     try {
@@ -586,6 +597,7 @@ export function Research() {
   async function analyze() {
     const data = await request<{ features: Feature[] }>("/queries/analyze", { query: query.trim() });
     loadFeatureDrafts(data.features);
+    featureHeading.current?.focus();
   }
 
   function loadFeatureDrafts(features: Feature[]) {
@@ -608,6 +620,11 @@ export function Research() {
     });
     setRerank(strategy.rerank);
     setSortBy(strategy.sort_by ?? "relevance");
+    if (advancedFilters.current && (strategy.ipc || strategy.loc || strategy.published_from ||
+      strategy.published_to || strategy.document_stage || strategy.content_scope || strategy.applicant ||
+      strategy.rerank || (strategy.sort_by && strategy.sort_by !== "relevance"))) {
+      advancedFilters.current.open = true;
+    }
     editorHeading.current?.focus();
   }
 
@@ -619,7 +636,10 @@ export function Research() {
     setSearchRemoved(false);
     setResults(data);
     setSelected(null);
-    if (newSearch) setPreviewComparisons([]);
+    if (newSearch) {
+      setPreviewComparisons([]);
+      resultsHeading.current?.focus();
+    }
   }
 
   async function submitSearch(save: boolean) {
@@ -683,6 +703,7 @@ export function Research() {
       }
       setHistory(null);
       await openRun(job.run_id, token);
+      resultsHeading.current?.focus();
     } finally {
       setSearchJob(null);
     }
@@ -740,12 +761,391 @@ export function Research() {
 
   return (
     <>
-      <p className="mb-6 max-w-3xl text-slate-700">描述你的構想，從已索引的 TIPO 公開資料找出相關技術。涵蓋範圍以本機已匯入的批次為限。比對僅供研究參考。</p>
-      <p className="mb-4 font-medium text-teal-900" role="status">{busy}</p>
-      {searchJob && <button type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
-      {error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
-      <section className="research-panel mb-6">
+      <nav className="research-nav" aria-label="專利研究">
+        <button type="button" onClick={() => editorHeading.current?.focus()}>開始搜尋</button>
+        <button type="button" onClick={() => workspaceHeading.current?.focus()}>
+          {session ? "研究工作台" : "登入工作台"}
+        </button>
+      </nav>
+      <p className="mb-4 max-w-3xl text-slate-700">可匿名搜尋已索引的 TIPO 公開資料。比對僅供研究參考。</p>
+      {feedbackArea === "page" && busy && <p className="mb-4 font-medium text-teal-900" role="status">{busy}</p>}
+      {feedbackArea === "page" && searchJob && <button type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
+      {feedbackArea === "page" && error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <section className="research-panel">
+          <h2 ref={editorHeading} tabIndex={-1}>發明構想</h2>
+          <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false), "search"); }}>
+            <fieldset disabled={!!busy}>
+              <label className="research-field">構想描述（最多 {MAX_INVENTION_LENGTH} 字）
+                <textarea rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button className="research-primary" type="button" disabled={!query.trim()} onClick={() => void run("正在拆解技術特徵…", analyze, "search")}>AI 拆解技術特徵</button>
+                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(exampleInvention)}>帶入廢水加藥範例</button>
+              </div>
+              <h3 className="mt-5" ref={featureHeading} tabIndex={-1}>技術特徵</h3>
+              {drafts.length === 0 && <p className="my-2 text-sm text-slate-700">可先讓 AI 草擬，也可自行新增。</p>}
+              {drafts.map((draft, index) => (
+                <fieldset key={draft.feature_id} className="my-3 min-w-0 rounded-lg border border-slate-300 p-3">
+                  <legend className="px-1 font-medium">特徵 {index + 1}</legend>
+                  <label className="research-field">特徵描述
+                    <input value={draft.description_zh} maxLength={160} onChange={(event) => changeDraft(draft.feature_id, { description_zh: event.target.value })} />
+                  </label>
+                  <label className="research-field">繁中檢索詞（逗號分隔）
+                    <input value={draft.keywords_zh} onChange={(event) => changeDraft(draft.feature_id, { keywords_zh: event.target.value })} />
+                  </label>
+                  <label className="research-field">英文檢索詞（逗號分隔）
+                    <input value={draft.keywords_en} onChange={(event) => changeDraft(draft.feature_id, { keywords_en: event.target.value })} />
+                  </label>
+                  {!!draft.ipc_candidates.length && <p className="mb-2 text-sm">IPC 候選 · {draft.ipc_candidates.join("、")}</p>}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label><input type="checkbox" checked={draft.must_have} onChange={(event) => changeDraft(draft.feature_id, { must_have: event.target.checked })} /> 必要特徵</label>
+                    <button type="button" aria-label={`刪除特徵 ${index + 1}`} onClick={() => setDrafts(drafts.filter((item) => item.feature_id !== draft.feature_id))}>刪除</button>
+                  </div>
+                </fieldset>
+              ))}
+              <button type="button" disabled={drafts.length >= MAX_FEATURES} onClick={addDraft}>新增特徵</button>
+              <details className="my-4 border-y border-slate-200 py-3" ref={advancedFilters}>
+                <summary>進階篩選與排序</summary>
+                <div className="mt-3">
+                  <label className="research-field">IPC 篩選（選填）
+                    <input value={ipc} maxLength={24} onChange={(event) => setIpc(event.target.value)} />
+                  </label>
+                  <label className="research-field">LOC 設計分類（選填）
+                    <input value={filters.loc} maxLength={12} onChange={(event) => setFilters({ ...filters, loc: event.target.value })} />
+                  </label>
+                  <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
+                    <label className="research-field">公開／公告起日
+                      <input type="date" value={filters.published_from} onChange={(event) => setFilters({ ...filters, published_from: event.target.value })} />
+                    </label>
+                    <label className="research-field">公開／公告迄日
+                      <input type="date" value={filters.published_to} onChange={(event) => setFilters({ ...filters, published_to: event.target.value })} />
+                    </label>
+                  </div>
+                  <label className="research-field">文件種類
+                    <select value={filters.document_stage} onChange={(event) => setFilters({ ...filters, document_stage: event.target.value })}>
+                      <option value="">所有文件</option>
+                      <option value="publication">公開</option>
+                      <option value="grant">公告</option>
+                    </select>
+                  </label>
+                  <label className="research-field">文件內容
+                    <select value={filters.content_scope} onChange={(event) => setFilters({ ...filters, content_scope: event.target.value })}>
+                      <option value="">不限</option>
+                      <option value="fulltext">全文</option>
+                      <option value="claims_only">書目與請求項</option>
+                      <option value="metadata_and_abstract">書目與摘要</option>
+                    </select>
+                  </label>
+                  <label className="research-field">申請人（中英文名稱）
+                    <input value={filters.applicant} maxLength={120} onChange={(event) => setFilters({ ...filters, applicant: event.target.value })} />
+                  </label>
+                  <label className="my-3 block"><input type="checkbox" checked={rerank} onChange={(event) => setRerank(event.target.checked)} /> 使用本機模型重排序</label>
+                  <label className="research-field">候選排序
+                    <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SearchSort)}>
+                      {Object.entries(searchSortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                    </select>
+                  </label>
+                </div>
+              </details>
+              <div className="flex flex-wrap gap-2">
+                <button className="research-primary" disabled={!query.trim()} type="submit">搜尋臺灣專利</button>
+                {session && <button type="button" disabled={!query.trim()} onClick={() => void run("正在檢索並保存…", () => submitSearch(true), "search")}>搜尋並保存</button>}
+              </div>
+            </fieldset>
+            {feedbackArea === "search" && busy && <p className="mt-3 font-medium text-teal-900" role="status">{busy}</p>}
+            {feedbackArea === "search" && searchJob && <button className="mt-2" type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
+            {feedbackArea === "search" && error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
+          </form>
+        </section>
+        <section className="research-panel" aria-busy={busy === "正在檢索專利…"}>
+          <h2 ref={resultsHeading} tabIndex={-1}>檢索結果</h2>
+          {searchRemoved && <p role="status" className="my-2 text-sm text-teal-900">已刪除保存的搜尋紀錄與比對。</p>}
+          {!results && <p className="mt-3 text-slate-700">完成搜尋後，這裡會顯示候選文件與排序資訊。</p>}
+          {search && results && <>
+            <p className="my-3 break-words text-slate-700">{saved ? "已保存的查詢" : "本次查詢"} · {search.query}{search.ipc && ` · IPC ${search.ipc}`}{search.loc && ` · LOC ${search.loc}`}</p>
+            {results.corpus_coverage ? <p className="mb-3 text-sm text-slate-700">
+              搜尋涵蓋範圍（依篩選） · 詞彙索引 {results.corpus_coverage.lexical_versions} 個文件版本 · 向量索引 {results.corpus_coverage.semantic_versions} 個文件版本 · 最新文件日期 {results.corpus_coverage.latest_document_date ?? "未提供"} · <time dateTime={results.corpus_coverage.observed_at}>{new Date(results.corpus_coverage.observed_at).toLocaleString("zh-TW")}</time>
+            </p> : saved && <p className="mb-3 text-sm text-slate-700">這筆搜尋未記錄當時的索引涵蓋範圍。</p>}
+            {(search.published_from || search.published_to || search.document_stage || search.applicant || search.content_scope) && <p className="mb-3 break-words text-sm text-slate-700">
+              {[
+                search.published_from && `起日 ${search.published_from}`,
+                search.published_to && `迄日 ${search.published_to}`,
+                search.document_stage && `文件 ${stage[search.document_stage]}`,
+                search.content_scope && `內容 ${scope[search.content_scope]}`,
+                search.applicant && `申請人 ${search.applicant}`,
+              ].filter(Boolean).join(" · ")}
+            </p>}
+            {saved && session && <div className="mb-3">
+              <p className="mb-2 break-words text-sm">目前歸檔 · {projects.find((project) => project.id === saved.project_id)?.name ?? saved.project_id ?? "未歸檔"}</p>
+              <label className="research-field">歸檔至研究專案
+                <select disabled={!!busy} value={assignment} onChange={(event) => setAssignment(event.target.value)}>
+                  <option value="">未歸檔</option>
+                  {saved.project_id && !projects.some((project) => project.id === saved.project_id) &&
+                    <option value={saved.project_id}>{saved.project_id}</option>}
+                  {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+                </select>
+              </label>
+              <button disabled={!!busy || assignment === (saved.project_id ?? "")} onClick={() => void run("正在更新歸檔…", () => assignProject(saved, session.token))}>更新歸檔</button>
+              <button className="ml-2" disabled={!!busy} onClick={() => void run("正在匯出私人 PDF…", () => downloadReport(saved.id, session.token))}>匯出 PDF 報告</button>
+              {confirmSearchRemoval ? <div className="mt-3">
+                <p className="mb-2 text-sm">這會永久刪除保存的查詢、候選與比對。收藏、AI Session 及已下載的 PDF 由各自位置管理。</p>
+                <div className="flex flex-wrap gap-2">
+                  <button disabled={!!busy} onClick={() => void run("正在刪除搜尋紀錄…", () => deleteSearch(saved.id, session.token))}>確認刪除搜尋紀錄</button>
+                  <button disabled={!!busy} onClick={() => setConfirmSearchRemoval(false)}>取消刪除搜尋紀錄</button>
+                </div>
+              </div> : <button className="ml-2" disabled={!!busy} onClick={() => setConfirmSearchRemoval(true)}>刪除搜尋紀錄</button>}
+            </div>}
+            {saved && <details className="mb-3">
+              <summary>已保存的檢索策略</summary>
+              <p className="my-2 text-sm">本機重排序 · {search.rerank ? "啟用" : "停用"} · 候選排序 {searchSortLabels[search.sort_by ?? "relevance"]}</p>
+              <button className="mb-2" type="button" disabled={!!busy} onClick={() => reuseSearch(saved.request)}>帶入搜尋表單</button>
+              {search.features.length ? <ul className="space-y-2 text-sm">
+                {search.features.map((feature) => <li key={feature.feature_id} className="break-words">
+                  <strong>{feature.description_zh}</strong> · {feature.must_have ? "必要" : "選用"}
+                  <p>{[...feature.keywords_zh, ...feature.keywords_en].join("、") || "未提供檢索詞"}</p>
+                </li>)}
+              </ul> : <p className="text-sm">此查詢未包含技術特徵。</p>}
+            </details>}
+            {results.items.length === 0 && <p>已索引的資料中沒有符合這次條件的結果。</p>}
+            <ol className="divide-y divide-slate-200" start={results.offset + 1}>
+              {results.items.map((hit, index) => (
+                <li key={hit.document_id} className="py-3">
+                  <p className="text-sm font-medium text-teal-800">第 {results.offset + index + 1} 筆 · {stage[hit.document_stage] ?? hit.document_stage} {hit.publication_no} {hit.kind_code} · {scope[hit.content_scope]}</p>
+                  <button className="mt-1 text-left" type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(hit))}>{title(hit)}</button>
+                  <p className="mt-1 break-words text-sm text-slate-700">申請人 {names(hit.applicants ?? [])} · 文件日期 {hit.publication_date ?? "未提供"}{hit.ipc_codes?.length ? ` · IPC ${hit.ipc_codes.join("、")}` : ""}{hit.loc_codes?.length ? ` · LOC ${hit.loc_codes.join("、")}` : ""}</p>
+                  {hit.abstract_excerpt && <p className="mt-1 line-clamp-3 break-words text-sm text-slate-700">{hit.abstract_excerpt}</p>}
+                  <p className="mt-1 text-sm text-slate-700">相關原因 · {retrievalReason(hit)}</p>
+                  <p className="mt-1 text-sm text-slate-700">詞彙 {hit.lexical_rank ?? "—"} · 語意 {hit.semantic_rank ?? "—"} · 融合 {hit.fusion_rank}{hit.rerank_rank && ` · 重排 ${hit.rerank_rank}`}</p>
+                  {hit.official_source_url && <a className="mt-1 inline-block text-sm" href={hit.official_source_url} target="_blank" rel="noreferrer">官方資料集</a>}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-4 flex gap-2">
+              <button disabled={!!busy || results.offset === 0} onClick={() => navigateResults(Math.max(0, results.offset - results.limit))}>上一頁</button>
+              <button disabled={!!busy || !results.has_more} onClick={() => navigateResults(results.offset + results.limit)}>下一頁</button>
+            </div>
+          </>}
+        </section>
+      </div>
+      <GazettePdfSearch busy={!!busy} open={(hit) => void run("正在載入專利詳情…", () => openPatent(hit, false))} />
+      <section className="research-panel mt-6" aria-labelledby="patent-number-heading">
+        <h2 id="patent-number-heading">專利號碼查詢</h2>
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          if (busy) return;
+          const data = new FormData(event.currentTarget);
+          const number = String(data.get("number") ?? "").trim();
+          if (!number) return;
+          setNumberLookup(null);
+          setSelected(null);
+          void run("正在查詢專利號碼…", () => lookupPatentNumber(number, String(data.get("number_type")), 0));
+        }}>
+          <fieldset className="grid gap-x-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end" disabled={!!busy}>
+            <label className="research-field">號碼類型
+              <select name="number_type" defaultValue="application">
+                <option value="application">申請號</option>
+                <option value="publication">公開號</option>
+                <option value="grant">公告號</option>
+              </select>
+            </label>
+            <label className="research-field">專利號碼
+              <input name="number" required maxLength={32} />
+            </label>
+            <button className="mb-2" type="submit">查詢專利號碼</button>
+          </fieldset>
+        </form>
+        {numberLookup && <>
+          {numberLookup.page.items.length === 0 && <p role="status">已索引的資料中沒有符合這個號碼的文件。</p>}
+          <ul className="divide-y divide-slate-200">
+            {numberLookup.page.items.map((hit) => <li key={hit.document_id} className="py-3">
+              <p className="text-sm font-medium text-teal-800">{stage[hit.document_stage]} {hit.publication_no} {hit.kind_code} · {scope[hit.content_scope]}</p>
+              <button className="mt-1 text-left" type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(hit, false))}>{title(hit)}</button>
+            </li>)}
+          </ul>
+          {(numberLookup.page.offset > 0 || numberLookup.page.has_more) && <div className="mt-4 flex gap-2">
+            <button disabled={!!busy || numberLookup.page.offset === 0} onClick={() => void run("正在查詢專利號碼…", () => lookupPatentNumber(numberLookup.number, numberLookup.numberType, numberLookup.page.offset - numberLookup.page.limit))}>上一頁</button>
+            <button disabled={!!busy || !numberLookup.page.has_more} onClick={() => void run("正在查詢專利號碼…", () => lookupPatentNumber(numberLookup.number, numberLookup.numberType, numberLookup.page.offset + numberLookup.page.limit))}>下一頁</button>
+          </div>}
+        </>}
+      </section>
+      {search && !!compared.length && <ComparisonMatrix features={search.features} columns={compared.map(({ document, comparison }) => ({
+        label: `${stage[document.document_stage]} ${document.publication_no} ${document.kind_code ?? ""} · ${scope[document.content_scope]}`,
+        title: title(document),
+        comparison,
+      }))} />}
+      {selected && (
+        <section className="research-panel mt-6">
+          <h2 ref={detailHeading} tabIndex={-1}>專利詳情</h2>
+          <div className={`grid gap-6 ${comparison ? "lg:grid-cols-2" : ""}`}>
+          <div className="min-w-0">
+          <h3 className="mt-2 text-xl">{title(selected.hit)}</h3>
+          <p>{stage[selected.hit.document_stage]} {selected.hit.publication_no} {selected.hit.kind_code} · {scope[selected.hit.content_scope]}</p>
+          <button type="button" disabled={!!busy} onClick={() => void run("正在查詢同案版本…", async () => {
+            const query = new URLSearchParams({ number: selected.hit.application_no, number_type: "application", limit: "100" });
+            const page = await request<PatentPage<PatentVersion>>("/patents?" + query);
+            setRelatedVersions(page.items.filter((item) => item.document_id !== selected.hit.document_id));
+          })}>查詢同案其他版本</button>
+          {relatedVersions && (relatedVersions.length ? <ul>
+            {relatedVersions.map((version) => <li key={version.document_id}>
+              <button type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(version, !!(saved?.items ?? results?.items)?.some((item) => item.document_id === version.document_id)))}>
+                {stage[version.document_stage]} {version.publication_no} · {scope[version.content_scope]}
+              </button>
+            </li>)}
+          </ul> : <p role="status">目前索引沒有同案的其他文件版本。</p>)}
+          <dl className="my-4 grid gap-2 text-sm sm:grid-cols-2">
+            <div><dt>申請號</dt><dd>{selected.hit.application_no}</dd></div>
+            <div><dt>申請日期</dt><dd>{selected.hit.filing_date || "未提供"}</dd></div>
+            <div><dt>文件日期</dt><dd>{selected.hit.publication_date || "未提供"}</dd></div>
+            <div><dt>申請人</dt><dd>{names(selected.detail.applicants)}</dd></div>
+            <div><dt>發明人</dt><dd>{names(selected.detail.inventors)}</dd></div>
+            <div><dt>分類</dt><dd>{selected.detail.classifications.map((item) => `${item.scheme} ${item.code}`).join("、") || "未提供"}</dd></div>
+          </dl>
+          {selected.detail.priorities.length > 0 && (
+            <details className="my-3">
+              <summary>優先權（{selected.detail.priorities.length}）</summary>
+              <ul className="my-2 space-y-2 text-sm">
+                {selected.detail.priorities.map((item) => (
+                  <li key={item.source.xpath} className="break-words">
+                    <p>{item.country} · {item.priority_no} · <time dateTime={item.priority_date}>{item.priority_date}</time></p>
+                    {(item.dataset_url || item.source_url) && <a className="underline" href={item.dataset_url || item.source_url || undefined} target="_blank" rel="noreferrer">優先權官方來源</a>}
+                    <p>{item.source.xpath} · SHA-256 {item.source.artifact_sha256}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <h3>摘要</h3>
+          {abstractSections.length ? abstractSections.map((section) => (
+            <div className="mb-4" key={section.section_type}>
+              <h4>{section.section_type === "abstract-zh" ? "中文摘要" : "英文摘要"}</h4>
+              <p id={`section-${section.section_type}-${section.ordinal}`} tabIndex={-1} className="scroll-mt-4 whitespace-pre-wrap">
+                {highlighted(section.original_text, section.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}
+              </p>
+            </div>
+          )) : <p className="mb-4 whitespace-pre-wrap">{selected.detail.abstract_zh || selected.detail.abstract_en || "此版本未提供摘要。"}</p>}
+          <details className="my-3"><summary>請求項（{selected.claims.length}）</summary>
+            {selected.claims.map((claim) => (
+              <div key={claim.claim_number} id={`claim-${claim.claim_number}`} tabIndex={-1} className="my-2 scroll-mt-4">
+                <p className="whitespace-pre-wrap">第 {claim.claim_number} 項 · {highlighted(claim.text, claim.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}</p>
+                {claim.referenced_claim_numbers.length > 0 && (
+                  <p className="text-sm">原文援引：
+                    {claim.referenced_claim_numbers.map((number) => (
+                      <a key={number} href={`#claim-${number}`} className="ml-2 underline">第 {number} 項</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            ))}
+          </details>
+          <details className="my-3"><summary>說明書段落（{descriptionSections.length}）</summary>
+            {descriptionSections.map((section) => <p id={`section-${section.section_type}-${section.ordinal}`} tabIndex={-1} key={`${section.section_type}-${section.ordinal}`} className="my-2 whitespace-pre-wrap">第 {section.ordinal} 段 · {highlighted(section.original_text, section.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}</p>)}
+          </details>
+          {drawings.length > 0 && <details className="my-3">
+            <summary>官方圖式（{drawings.length}）</summary>
+            {drawings.map((drawing) => {
+              const position = drawing.record_locator.match(/figure\[(\d+)\]/)?.[1];
+              return <figure key={drawing.artifact_sha256 + drawing.record_locator} className="my-4">
+                <img className="max-w-full" loading="lazy" src={`/api/v1/patents/${selected.hit.document_id}/drawings/${drawing.artifact_sha256}`} alt={`官方圖式 ${position ?? ""}`} />
+                <figcaption className="break-all text-sm">{drawing.record_locator} · SHA-256 {drawing.artifact_sha256}</figcaption>
+              </figure>;
+            })}
+          </details>}
+          <h3>權利異動公報</h3>
+          <p className="mb-2 text-sm text-slate-700">涵蓋已匯入的公報卷期。查詢目前權利狀態時，請以智慧財產局最新資料為準。</p>
+          {selected.detail.legal_events.length ? <ul className="mb-4">
+            {selected.detail.legal_events.map((event) => <li key={event.artifact_sha256 + event.record_locator} className="my-2">
+              <span>{event.kind === "extinguishment" ? "專利權消滅公告" : "公報更正"} · 證書號 {event.certificate_no} · 卷期 {event.batch_key}</span>
+              {event.effective_on && <span> · 公報記載消滅日 {event.effective_on}</span>}
+              {event.detail && <span> · {event.detail}</span>}
+              {event.dataset_url && <a className="ml-2" href={event.dataset_url} target="_blank" rel="noreferrer">異動公報資料集</a>}
+              {event.source_url && <a className="ml-2" href={event.source_url} target="_blank" rel="noreferrer">異動公報原始檔</a>}
+              <details className="text-sm"><summary>異動公報來源定位</summary>
+                <p className="break-all">{event.record_locator}</p>
+                <p className="break-all">原始檔 SHA-256 · {event.artifact_sha256}</p>
+                <p>匯入 {event.ingested_at.slice(0, 10)}（UTC）</p>
+              </details>
+            </li>)}
+          </ul> : <p className="mb-4 text-sm text-slate-700">目前索引沒有這筆申請案的異動公報紀錄。</p>}
+          <h3>來源批次</h3>
+          <p className="my-2 text-sm">
+            <a href={tipoLookupUrl} target="_blank" rel="noreferrer">在智慧財產局查詢{stage[selected.hit.document_stage]}號 {selected.hit.publication_no}</a>
+            <span> · 到官方頁面輸入此號碼。</span>
+          </p>
+          <ul className="mb-4" key={selected.hit.document_id}>
+            {selected.detail.sources.map((source, index) => <li key={index} className="my-2">
+              {source.publisher} · {source.dataset_name} · {source.batch_key} · 匯入 {source.ingested_at.slice(0, 10)}（UTC）
+              {source.source_url && <a className="ml-2" href={source.source_url} target="_blank" rel="noreferrer">{source.source_url.endsWith(".pdf") ? "官方公報 PDF" : "官方原始檔"}</a>}
+              {source.dataset_url && source.dataset_url !== source.source_url && <a className="ml-2" href={source.dataset_url} target="_blank" rel="noreferrer">官方資料集</a>}
+              <details className="mt-1 text-sm">
+                <summary>原檔雜湊與定位</summary>
+                <dl className="my-2 grid gap-2">
+                  <div><dt>SHA-256</dt><dd className="break-all">{source.artifact_sha256}</dd></div>
+                  <div><dt>原文位置</dt><dd className="break-all">{source.record_locator}</dd></div>
+                </dl>
+                {source.source_url?.startsWith("ftps://") && <label className="research-field">
+                  FTPS 位址（可複製到 FTPS 用戶端）
+                  <input type="text" readOnly value={source.source_url} onFocus={(event) => event.currentTarget.select()} />
+                </label>}
+                {source.source_url?.endsWith(".pdf") && (
+                  <GazettePdfReader documentId={selected.hit.document_id} checksum={source.artifact_sha256} />
+                )}
+              </details>
+            </li>)}
+          </ul>
+          {session && projects.length > 0 && <div className="mb-4">
+            <label className="research-field">收藏至研究專案
+              <select disabled={!!busy} value={bookmarkProject} onChange={(event) => { setBookmarkProject(event.target.value); setBookmarkMessage(""); }}>
+                <option value="">選擇研究專案</option>
+                {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+              </select>
+            </label>
+            <button disabled={!!busy || !bookmarkProject} onClick={() => void run("正在收藏文件…", () => addBookmark(selected.hit.document_id, session.token))}>收藏此版本</button>
+            {bookmarkMessage && <p role="status" className="mt-2 text-sm text-teal-900">{bookmarkMessage}</p>}
+          </div>}
+          </div>
+          {search && selected.fromResults && <>
+          <div className="min-w-0">
+          <button disabled={!!busy || !search.features.length || (!!saved && !!comparison)} onClick={() => void run("正在核對技術特徵…", () => comparePatent(selected.hit, search.features))}>
+            {saved ? comparison ? "已保存技術比對" : "比對並保存證據" : "比對本次搜尋特徵"}
+          </button>
+          {!search.features.length && <p className="mt-2 text-sm">新增技術特徵並重新搜尋後，即可比對。</p>}
+          {comparison && <div className="mt-5">
+            <h3>技術特徵比對</h3>
+            <p className="text-sm">檢查 {comparison.passages_checked} 個原文片段。判定限於此次檢查範圍。</p>
+            {comparison.items.map((item) => {
+              const evidence = item.evidence;
+              const claim = selected.claims.find((entry) => evidenceBounds(entry.text, entry.source, evidence));
+              const section = selected.detail.sections.find((entry) => evidenceBounds(entry.original_text, entry.source, evidence));
+              const target = claim ? `claim-${claim.claim_number}` : section ? `section-${section.section_type}-${section.ordinal}` : null;
+              return <article className="my-3 rounded-lg border border-slate-300 p-3" key={item.feature_id}>
+              <h4 className="font-semibold">{search.features.find((feature) => feature.feature_id === item.feature_id)?.description_zh} · {verdicts[item.verdict]}</h4>
+              <p>{item.basis}</p>
+              {item.evidence ? <>
+                <blockquote className="my-2 border-l-2 border-teal-700 pl-3 whitespace-pre-wrap">{item.evidence.quote}</blockquote>
+                {target && evidence && <button onClick={() => {
+                  setHighlight({ documentId: selected.hit.document_id, evidence });
+                  const passage = document.getElementById(target);
+                  const reader = passage?.closest("details");
+                  if (reader) reader.open = true;
+                  passage?.focus();
+                  passage?.scrollIntoView({ block: "nearest" });
+                }}>定位並標記原文</button>}
+                <details><summary>原文定位</summary>
+                  <EvidenceLocator evidence={item.evidence} />
+                </details>
+              </> : <p>此項判定沒有可引用的原文證據。</p>}
+            </article>})}
+          </div>}
+          </div>
+          </>}
+          </div>
+        </section>
+      )}
+      <section className="research-panel mt-6">
         <h2 ref={workspaceHeading} tabIndex={-1}>私人搜尋歷史</h2>
+        {feedbackArea === "workspace" && busy && <p className="my-2 font-medium text-teal-900" role="status">{busy}</p>}
+        {feedbackArea === "workspace" && error && <p className="my-2 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
         {accountDeleted && <p role="status" className="my-2 text-sm text-teal-900">帳號與伺服器上的私人研究資料已刪除。</p>}
         {session ? <>
           <p className="my-2 break-all text-sm">目前帳號 · {session.email}</p>
@@ -914,7 +1314,7 @@ export function Research() {
             const data = new FormData(form);
             const credentials = { email: String(data.get("email")), password: String(data.get("password")) };
             form.reset();
-            void run(registering ? "正在註冊…" : "正在登入…", () => signIn(credentials));
+            void run(registering ? "正在註冊…" : "正在登入…", () => signIn(credentials), "workspace");
           }}>
             <fieldset disabled={!!busy}>
               <div className="grid gap-x-4 sm:grid-cols-2">
@@ -933,364 +1333,6 @@ export function Research() {
           </form>
         </>}
       </section>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <section className="research-panel">
-          <h2 ref={editorHeading} tabIndex={-1}>發明構想</h2>
-          <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false)); }}>
-            <fieldset disabled={!!busy}>
-              <label className="research-field">構想描述（最多 {MAX_INVENTION_LENGTH} 字）
-                <textarea rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
-              </label>
-              <button type="button" disabled={!query.trim()} onClick={() => void run("正在拆解技術特徵…", analyze)}>AI 拆解技術特徵</button>
-              <h3 className="mt-5">技術特徵</h3>
-              {drafts.length === 0 && <p className="my-2 text-sm text-slate-700">可先讓 AI 草擬，也可自行新增。</p>}
-              {drafts.map((draft, index) => (
-                <fieldset key={draft.feature_id} className="my-3 min-w-0 rounded-lg border border-slate-300 p-3">
-                  <legend className="px-1 font-medium">特徵 {index + 1}</legend>
-                  <label className="research-field">特徵描述
-                    <input value={draft.description_zh} maxLength={160} onChange={(event) => changeDraft(draft.feature_id, { description_zh: event.target.value })} />
-                  </label>
-                  <label className="research-field">繁中檢索詞（逗號分隔）
-                    <input value={draft.keywords_zh} onChange={(event) => changeDraft(draft.feature_id, { keywords_zh: event.target.value })} />
-                  </label>
-                  <label className="research-field">英文檢索詞（逗號分隔）
-                    <input value={draft.keywords_en} onChange={(event) => changeDraft(draft.feature_id, { keywords_en: event.target.value })} />
-                  </label>
-                  {!!draft.ipc_candidates.length && <p className="mb-2 text-sm">IPC 候選 · {draft.ipc_candidates.join("、")}</p>}
-                  <div className="flex flex-wrap items-center gap-3">
-                    <label><input type="checkbox" checked={draft.must_have} onChange={(event) => changeDraft(draft.feature_id, { must_have: event.target.checked })} /> 必要特徵</label>
-                    <button type="button" aria-label={`刪除特徵 ${index + 1}`} onClick={() => setDrafts(drafts.filter((item) => item.feature_id !== draft.feature_id))}>刪除</button>
-                  </div>
-                </fieldset>
-              ))}
-              <button type="button" disabled={drafts.length >= MAX_FEATURES} onClick={addDraft}>新增特徵</button>
-              <label className="research-field mt-5">IPC 篩選（選填）
-                <input value={ipc} maxLength={24} onChange={(event) => setIpc(event.target.value)} />
-              </label>
-              <label className="research-field">LOC 設計分類（選填）
-                <input value={filters.loc} maxLength={12} onChange={(event) => setFilters({ ...filters, loc: event.target.value })} />
-              </label>
-              <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
-                <label className="research-field">公開／公告起日
-                  <input type="date" value={filters.published_from} onChange={(event) => setFilters({ ...filters, published_from: event.target.value })} />
-                </label>
-                <label className="research-field">公開／公告迄日
-                  <input type="date" value={filters.published_to} onChange={(event) => setFilters({ ...filters, published_to: event.target.value })} />
-                </label>
-              </div>
-              <label className="research-field">文件種類
-                <select value={filters.document_stage} onChange={(event) => setFilters({ ...filters, document_stage: event.target.value })}>
-                  <option value="">所有文件</option>
-                  <option value="publication">公開</option>
-                  <option value="grant">公告</option>
-                </select>
-              </label>
-              <label className="research-field">文件內容
-                <select value={filters.content_scope} onChange={(event) => setFilters({ ...filters, content_scope: event.target.value })}>
-                  <option value="">不限</option>
-                  <option value="fulltext">全文</option>
-                  <option value="claims_only">書目與請求項</option>
-                  <option value="metadata_and_abstract">書目與摘要</option>
-                </select>
-              </label>
-              <label className="research-field">申請人（中英文名稱）
-                <input value={filters.applicant} maxLength={120} onChange={(event) => setFilters({ ...filters, applicant: event.target.value })} />
-              </label>
-              <label className="my-3 block"><input type="checkbox" checked={rerank} onChange={(event) => setRerank(event.target.checked)} /> 使用本機模型重排序</label>
-              <label className="research-field">候選排序
-                <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SearchSort)}>
-                  {Object.entries(searchSortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              </label>
-              <button className="research-primary" disabled={!query.trim()} type="submit">搜尋臺灣專利</button>
-              {session && <button className="ml-2" type="button" disabled={!query.trim()} onClick={() => void run("正在檢索並保存…", () => submitSearch(true))}>搜尋並保存</button>}
-            </fieldset>
-          </form>
-        </section>
-        <section className="research-panel" aria-busy={busy === "正在檢索專利…"}>
-          <h2>檢索結果</h2>
-          {searchRemoved && <p role="status" className="my-2 text-sm text-teal-900">已刪除保存的搜尋紀錄與比對。</p>}
-          {!results && <p className="mt-3 text-slate-700">完成搜尋後，這裡會顯示候選文件與排序資訊。</p>}
-          {search && results && <>
-            <p className="my-3 break-words text-slate-700">{saved ? "已保存的查詢" : "本次查詢"} · {search.query}{search.ipc && ` · IPC ${search.ipc}`}{search.loc && ` · LOC ${search.loc}`}</p>
-            {results.corpus_coverage ? <p className="mb-3 text-sm text-slate-700">
-              搜尋涵蓋範圍（依篩選） · 詞彙索引 {results.corpus_coverage.lexical_versions} 個文件版本 · 向量索引 {results.corpus_coverage.semantic_versions} 個文件版本 · 最新文件日期 {results.corpus_coverage.latest_document_date ?? "未提供"} · <time dateTime={results.corpus_coverage.observed_at}>{new Date(results.corpus_coverage.observed_at).toLocaleString("zh-TW")}</time>
-            </p> : saved && <p className="mb-3 text-sm text-slate-700">這筆搜尋未記錄當時的索引涵蓋範圍。</p>}
-            {(search.published_from || search.published_to || search.document_stage || search.applicant || search.content_scope) && <p className="mb-3 break-words text-sm text-slate-700">
-              {[
-                search.published_from && `起日 ${search.published_from}`,
-                search.published_to && `迄日 ${search.published_to}`,
-                search.document_stage && `文件 ${stage[search.document_stage]}`,
-                search.content_scope && `內容 ${scope[search.content_scope]}`,
-                search.applicant && `申請人 ${search.applicant}`,
-              ].filter(Boolean).join(" · ")}
-            </p>}
-            {saved && session && <div className="mb-3">
-              <p className="mb-2 break-words text-sm">目前歸檔 · {projects.find((project) => project.id === saved.project_id)?.name ?? saved.project_id ?? "未歸檔"}</p>
-              <label className="research-field">歸檔至研究專案
-                <select disabled={!!busy} value={assignment} onChange={(event) => setAssignment(event.target.value)}>
-                  <option value="">未歸檔</option>
-                  {saved.project_id && !projects.some((project) => project.id === saved.project_id) &&
-                    <option value={saved.project_id}>{saved.project_id}</option>}
-                  {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-                </select>
-              </label>
-              <button disabled={!!busy || assignment === (saved.project_id ?? "")} onClick={() => void run("正在更新歸檔…", () => assignProject(saved, session.token))}>更新歸檔</button>
-              <button className="ml-2" disabled={!!busy} onClick={() => void run("正在匯出私人 PDF…", () => downloadReport(saved.id, session.token))}>匯出 PDF 報告</button>
-              {confirmSearchRemoval ? <div className="mt-3">
-                <p className="mb-2 text-sm">這會永久刪除保存的查詢、候選與比對。收藏、AI Session 及已下載的 PDF 由各自位置管理。</p>
-                <div className="flex flex-wrap gap-2">
-                  <button disabled={!!busy} onClick={() => void run("正在刪除搜尋紀錄…", () => deleteSearch(saved.id, session.token))}>確認刪除搜尋紀錄</button>
-                  <button disabled={!!busy} onClick={() => setConfirmSearchRemoval(false)}>取消刪除搜尋紀錄</button>
-                </div>
-              </div> : <button className="ml-2" disabled={!!busy} onClick={() => setConfirmSearchRemoval(true)}>刪除搜尋紀錄</button>}
-            </div>}
-            {saved && <details className="mb-3">
-              <summary>已保存的檢索策略</summary>
-              <p className="my-2 text-sm">本機重排序 · {search.rerank ? "啟用" : "停用"} · 候選排序 {searchSortLabels[search.sort_by ?? "relevance"]}</p>
-              <button className="mb-2" type="button" disabled={!!busy} onClick={() => reuseSearch(saved.request)}>帶入搜尋表單</button>
-              {search.features.length ? <ul className="space-y-2 text-sm">
-                {search.features.map((feature) => <li key={feature.feature_id} className="break-words">
-                  <strong>{feature.description_zh}</strong> · {feature.must_have ? "必要" : "選用"}
-                  <p>{[...feature.keywords_zh, ...feature.keywords_en].join("、") || "未提供檢索詞"}</p>
-                </li>)}
-              </ul> : <p className="text-sm">此查詢未包含技術特徵。</p>}
-            </details>}
-            {results.items.length === 0 && <p>已索引的資料中沒有符合這次條件的結果。</p>}
-            <ol className="divide-y divide-slate-200" start={results.offset + 1}>
-              {results.items.map((hit, index) => (
-                <li key={hit.document_id} className="py-3">
-                  <p className="text-sm font-medium text-teal-800">第 {results.offset + index + 1} 筆 · {stage[hit.document_stage] ?? hit.document_stage} {hit.publication_no} {hit.kind_code} · {scope[hit.content_scope]}</p>
-                  <button className="mt-1 text-left" type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(hit))}>{title(hit)}</button>
-                  <p className="mt-1 break-words text-sm text-slate-700">申請人 {names(hit.applicants ?? [])} · 文件日期 {hit.publication_date ?? "未提供"}{hit.ipc_codes?.length ? ` · IPC ${hit.ipc_codes.join("、")}` : ""}{hit.loc_codes?.length ? ` · LOC ${hit.loc_codes.join("、")}` : ""}</p>
-                  {hit.abstract_excerpt && <p className="mt-1 line-clamp-3 break-words text-sm text-slate-700">{hit.abstract_excerpt}</p>}
-                  <p className="mt-1 text-sm text-slate-700">相關原因 · {retrievalReason(hit)}</p>
-                  <p className="mt-1 text-sm text-slate-700">詞彙 {hit.lexical_rank ?? "—"} · 語意 {hit.semantic_rank ?? "—"} · 融合 {hit.fusion_rank}{hit.rerank_rank && ` · 重排 ${hit.rerank_rank}`}</p>
-                  {hit.official_source_url && <a className="mt-1 inline-block text-sm" href={hit.official_source_url} target="_blank" rel="noreferrer">官方資料集</a>}
-                </li>
-              ))}
-            </ol>
-            <div className="mt-4 flex gap-2">
-              <button disabled={!!busy || results.offset === 0} onClick={() => navigateResults(Math.max(0, results.offset - results.limit))}>上一頁</button>
-              <button disabled={!!busy || !results.has_more} onClick={() => navigateResults(results.offset + results.limit)}>下一頁</button>
-            </div>
-          </>}
-        </section>
-      </div>
-      <GazettePdfSearch busy={!!busy} open={(hit) => void run("正在載入專利詳情…", () => openPatent(hit, false))} />
-      <section className="research-panel mt-6" aria-labelledby="patent-number-heading">
-        <h2 id="patent-number-heading">專利號碼查詢</h2>
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          if (busy) return;
-          const data = new FormData(event.currentTarget);
-          const number = String(data.get("number") ?? "").trim();
-          if (!number) return;
-          setNumberLookup(null);
-          setSelected(null);
-          void run("正在查詢專利號碼…", () => lookupPatentNumber(number, String(data.get("number_type")), 0));
-        }}>
-          <fieldset className="grid gap-x-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end" disabled={!!busy}>
-            <label className="research-field">號碼類型
-              <select name="number_type" defaultValue="application">
-                <option value="application">申請號</option>
-                <option value="publication">公開號</option>
-                <option value="grant">公告號</option>
-              </select>
-            </label>
-            <label className="research-field">專利號碼
-              <input name="number" required maxLength={32} />
-            </label>
-            <button className="mb-2" type="submit">查詢專利號碼</button>
-          </fieldset>
-        </form>
-        {numberLookup && <>
-          {numberLookup.page.items.length === 0 && <p role="status">已索引的資料中沒有符合這個號碼的文件。</p>}
-          <ul className="divide-y divide-slate-200">
-            {numberLookup.page.items.map((hit) => <li key={hit.document_id} className="py-3">
-              <p className="text-sm font-medium text-teal-800">{stage[hit.document_stage]} {hit.publication_no} {hit.kind_code} · {scope[hit.content_scope]}</p>
-              <button className="mt-1 text-left" type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(hit, false))}>{title(hit)}</button>
-            </li>)}
-          </ul>
-          {(numberLookup.page.offset > 0 || numberLookup.page.has_more) && <div className="mt-4 flex gap-2">
-            <button disabled={!!busy || numberLookup.page.offset === 0} onClick={() => void run("正在查詢專利號碼…", () => lookupPatentNumber(numberLookup.number, numberLookup.numberType, numberLookup.page.offset - numberLookup.page.limit))}>上一頁</button>
-            <button disabled={!!busy || !numberLookup.page.has_more} onClick={() => void run("正在查詢專利號碼…", () => lookupPatentNumber(numberLookup.number, numberLookup.numberType, numberLookup.page.offset + numberLookup.page.limit))}>下一頁</button>
-          </div>}
-        </>}
-      </section>
-      {search && !!compared.length && <ComparisonMatrix features={search.features} columns={compared.map(({ document, comparison }) => ({
-        label: `${stage[document.document_stage]} ${document.publication_no} ${document.kind_code ?? ""} · ${scope[document.content_scope]}`,
-        title: title(document),
-        comparison,
-      }))} />}
-      {selected && (
-        <section className="research-panel mt-6">
-          <h2>專利詳情</h2>
-          <div className={`grid gap-6 ${comparison ? "lg:grid-cols-2" : ""}`}>
-          <div className="min-w-0">
-          <h3 className="mt-2 text-xl">{title(selected.hit)}</h3>
-          <p>{stage[selected.hit.document_stage]} {selected.hit.publication_no} {selected.hit.kind_code} · {scope[selected.hit.content_scope]}</p>
-          <button type="button" disabled={!!busy} onClick={() => void run("正在查詢同案版本…", async () => {
-            const query = new URLSearchParams({ number: selected.hit.application_no, number_type: "application", limit: "100" });
-            const page = await request<PatentPage<PatentVersion>>("/patents?" + query);
-            setRelatedVersions(page.items.filter((item) => item.document_id !== selected.hit.document_id));
-          })}>查詢同案其他版本</button>
-          {relatedVersions && (relatedVersions.length ? <ul>
-            {relatedVersions.map((version) => <li key={version.document_id}>
-              <button type="button" disabled={!!busy} onClick={() => void run("正在載入專利詳情…", () => openPatent(version, !!(saved?.items ?? results?.items)?.some((item) => item.document_id === version.document_id)))}>
-                {stage[version.document_stage]} {version.publication_no} · {scope[version.content_scope]}
-              </button>
-            </li>)}
-          </ul> : <p role="status">目前索引沒有同案的其他文件版本。</p>)}
-          <dl className="my-4 grid gap-2 text-sm sm:grid-cols-2">
-            <div><dt>申請號</dt><dd>{selected.hit.application_no}</dd></div>
-            <div><dt>申請日期</dt><dd>{selected.hit.filing_date || "未提供"}</dd></div>
-            <div><dt>文件日期</dt><dd>{selected.hit.publication_date || "未提供"}</dd></div>
-            <div><dt>申請人</dt><dd>{names(selected.detail.applicants)}</dd></div>
-            <div><dt>發明人</dt><dd>{names(selected.detail.inventors)}</dd></div>
-            <div><dt>分類</dt><dd>{selected.detail.classifications.map((item) => `${item.scheme} ${item.code}`).join("、") || "未提供"}</dd></div>
-          </dl>
-          {selected.detail.priorities.length > 0 && (
-            <details className="my-3">
-              <summary>優先權（{selected.detail.priorities.length}）</summary>
-              <ul className="my-2 space-y-2 text-sm">
-                {selected.detail.priorities.map((item) => (
-                  <li key={item.source.xpath} className="break-words">
-                    <p>{item.country} · {item.priority_no} · <time dateTime={item.priority_date}>{item.priority_date}</time></p>
-                    {(item.dataset_url || item.source_url) && <a className="underline" href={item.dataset_url || item.source_url || undefined} target="_blank" rel="noreferrer">優先權官方來源</a>}
-                    <p>{item.source.xpath} · SHA-256 {item.source.artifact_sha256}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-          <h3>摘要</h3>
-          {abstractSections.length ? abstractSections.map((section) => (
-            <div className="mb-4" key={section.section_type}>
-              <h4>{section.section_type === "abstract-zh" ? "中文摘要" : "英文摘要"}</h4>
-              <p id={`section-${section.section_type}-${section.ordinal}`} tabIndex={-1} className="scroll-mt-4 whitespace-pre-wrap">
-                {highlighted(section.original_text, section.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}
-              </p>
-            </div>
-          )) : <p className="mb-4 whitespace-pre-wrap">{selected.detail.abstract_zh || selected.detail.abstract_en || "此版本未提供摘要。"}</p>}
-          <details className="my-3"><summary>請求項（{selected.claims.length}）</summary>
-            {selected.claims.map((claim) => (
-              <div key={claim.claim_number} id={`claim-${claim.claim_number}`} tabIndex={-1} className="my-2 scroll-mt-4">
-                <p className="whitespace-pre-wrap">第 {claim.claim_number} 項 · {highlighted(claim.text, claim.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}</p>
-                {claim.referenced_claim_numbers.length > 0 && (
-                  <p className="text-sm">原文援引：
-                    {claim.referenced_claim_numbers.map((number) => (
-                      <a key={number} href={`#claim-${number}`} className="ml-2 underline">第 {number} 項</a>
-                    ))}
-                  </p>
-                )}
-              </div>
-            ))}
-          </details>
-          <details className="my-3"><summary>說明書段落（{descriptionSections.length}）</summary>
-            {descriptionSections.map((section) => <p id={`section-${section.section_type}-${section.ordinal}`} tabIndex={-1} key={`${section.section_type}-${section.ordinal}`} className="my-2 whitespace-pre-wrap">第 {section.ordinal} 段 · {highlighted(section.original_text, section.source, highlight?.documentId === selected.hit.document_id ? highlight.evidence : null)}</p>)}
-          </details>
-          {drawings.length > 0 && <details className="my-3">
-            <summary>官方圖式（{drawings.length}）</summary>
-            {drawings.map((drawing) => {
-              const position = drawing.record_locator.match(/figure\[(\d+)\]/)?.[1];
-              return <figure key={drawing.artifact_sha256 + drawing.record_locator} className="my-4">
-                <img className="max-w-full" loading="lazy" src={`/api/v1/patents/${selected.hit.document_id}/drawings/${drawing.artifact_sha256}`} alt={`官方圖式 ${position ?? ""}`} />
-                <figcaption className="break-all text-sm">{drawing.record_locator} · SHA-256 {drawing.artifact_sha256}</figcaption>
-              </figure>;
-            })}
-          </details>}
-          <h3>權利異動公報</h3>
-          <p className="mb-2 text-sm text-slate-700">涵蓋已匯入的公報卷期。查詢目前權利狀態時，請以智慧財產局最新資料為準。</p>
-          {selected.detail.legal_events.length ? <ul className="mb-4">
-            {selected.detail.legal_events.map((event) => <li key={event.artifact_sha256 + event.record_locator} className="my-2">
-              <span>{event.kind === "extinguishment" ? "專利權消滅公告" : "公報更正"} · 證書號 {event.certificate_no} · 卷期 {event.batch_key}</span>
-              {event.effective_on && <span> · 公報記載消滅日 {event.effective_on}</span>}
-              {event.detail && <span> · {event.detail}</span>}
-              {event.dataset_url && <a className="ml-2" href={event.dataset_url} target="_blank" rel="noreferrer">異動公報資料集</a>}
-              {event.source_url && <a className="ml-2" href={event.source_url} target="_blank" rel="noreferrer">異動公報原始檔</a>}
-              <details className="text-sm"><summary>異動公報來源定位</summary>
-                <p className="break-all">{event.record_locator}</p>
-                <p className="break-all">原始檔 SHA-256 · {event.artifact_sha256}</p>
-                <p>匯入 {event.ingested_at.slice(0, 10)}（UTC）</p>
-              </details>
-            </li>)}
-          </ul> : <p className="mb-4 text-sm text-slate-700">目前索引沒有這筆申請案的異動公報紀錄。</p>}
-          <h3>來源批次</h3>
-          <p className="my-2 text-sm">
-            <a href={tipoLookupUrl} target="_blank" rel="noreferrer">在智慧財產局查詢{stage[selected.hit.document_stage]}號 {selected.hit.publication_no}</a>
-            <span> · 到官方頁面輸入此號碼。</span>
-          </p>
-          <ul className="mb-4" key={selected.hit.document_id}>
-            {selected.detail.sources.map((source, index) => <li key={index} className="my-2">
-              {source.publisher} · {source.dataset_name} · {source.batch_key} · 匯入 {source.ingested_at.slice(0, 10)}（UTC）
-              {source.source_url && <a className="ml-2" href={source.source_url} target="_blank" rel="noreferrer">{source.source_url.endsWith(".pdf") ? "官方公報 PDF" : "官方原始檔"}</a>}
-              {source.dataset_url && source.dataset_url !== source.source_url && <a className="ml-2" href={source.dataset_url} target="_blank" rel="noreferrer">官方資料集</a>}
-              <details className="mt-1 text-sm">
-                <summary>原檔雜湊與定位</summary>
-                <dl className="my-2 grid gap-2">
-                  <div><dt>SHA-256</dt><dd className="break-all">{source.artifact_sha256}</dd></div>
-                  <div><dt>原文位置</dt><dd className="break-all">{source.record_locator}</dd></div>
-                </dl>
-                {source.source_url?.startsWith("ftps://") && <label className="research-field">
-                  FTPS 位址（可複製到 FTPS 用戶端）
-                  <input type="text" readOnly value={source.source_url} onFocus={(event) => event.currentTarget.select()} />
-                </label>}
-                {source.source_url?.endsWith(".pdf") && (
-                  <GazettePdfReader documentId={selected.hit.document_id} checksum={source.artifact_sha256} />
-                )}
-              </details>
-            </li>)}
-          </ul>
-          {session && projects.length > 0 && <div className="mb-4">
-            <label className="research-field">收藏至研究專案
-              <select disabled={!!busy} value={bookmarkProject} onChange={(event) => { setBookmarkProject(event.target.value); setBookmarkMessage(""); }}>
-                <option value="">選擇研究專案</option>
-                {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-              </select>
-            </label>
-            <button disabled={!!busy || !bookmarkProject} onClick={() => void run("正在收藏文件…", () => addBookmark(selected.hit.document_id, session.token))}>收藏此版本</button>
-            {bookmarkMessage && <p role="status" className="mt-2 text-sm text-teal-900">{bookmarkMessage}</p>}
-          </div>}
-          </div>
-          {search && selected.fromResults && <>
-          <div className="min-w-0">
-          <button disabled={!!busy || !search.features.length || (!!saved && !!comparison)} onClick={() => void run("正在核對技術特徵…", () => comparePatent(selected.hit, search.features))}>
-            {saved ? comparison ? "已保存技術比對" : "比對並保存證據" : "比對本次搜尋特徵"}
-          </button>
-          {!search.features.length && <p className="mt-2 text-sm">新增技術特徵並重新搜尋後，即可比對。</p>}
-          {comparison && <div className="mt-5">
-            <h3>技術特徵比對</h3>
-            <p className="text-sm">檢查 {comparison.passages_checked} 個原文片段。判定限於此次檢查範圍。</p>
-            {comparison.items.map((item) => {
-              const evidence = item.evidence;
-              const claim = selected.claims.find((entry) => evidenceBounds(entry.text, entry.source, evidence));
-              const section = selected.detail.sections.find((entry) => evidenceBounds(entry.original_text, entry.source, evidence));
-              const target = claim ? `claim-${claim.claim_number}` : section ? `section-${section.section_type}-${section.ordinal}` : null;
-              return <article className="my-3 rounded-lg border border-slate-300 p-3" key={item.feature_id}>
-              <h4 className="font-semibold">{search.features.find((feature) => feature.feature_id === item.feature_id)?.description_zh} · {verdicts[item.verdict]}</h4>
-              <p>{item.basis}</p>
-              {item.evidence ? <>
-                <blockquote className="my-2 border-l-2 border-teal-700 pl-3 whitespace-pre-wrap">{item.evidence.quote}</blockquote>
-                {target && evidence && <button onClick={() => {
-                  setHighlight({ documentId: selected.hit.document_id, evidence });
-                  const passage = document.getElementById(target);
-                  const reader = passage?.closest("details");
-                  if (reader) reader.open = true;
-                  passage?.focus();
-                  passage?.scrollIntoView({ block: "nearest" });
-                }}>定位並標記原文</button>}
-                <details><summary>原文定位</summary>
-                  <EvidenceLocator evidence={item.evidence} />
-                </details>
-              </> : <p>此項判定沒有可引用的原文證據。</p>}
-            </article>})}
-          </div>}
-          </div>
-          </>}
-          </div>
-        </section>
-      )}
     </>
   );
 }

@@ -54,6 +54,7 @@ test("official publication supports saved evidence and PDF export @tipo", async 
     await button("新增特徵").click();
     await page.getByLabel("特徵描述", { exact: true }).fill("光硬化性樹脂組成物");
     await page.getByLabel("繁中檢索詞（逗號分隔）").fill("光硬化性樹脂組成物");
+    await page.getByText("進階篩選與排序", { exact: true }).click();
     const ipc = page.getByLabel("IPC 篩選（選填）");
     await ipc.fill("A01B");
     const emptyResponse = page.waitForResponse((response) =>

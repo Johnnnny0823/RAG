@@ -2,6 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test("packaged app shows an offline notice without serving cached API data @packaged", async ({ context, page }) => {
   await page.goto("/");
+  const manifest = await (await context.request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ start_url: "/", display: "standalone" });
+  await expect(page.getByRole("heading", { name: "發明構想" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "登入工作台" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
 
   const apiPath = "/api/v1/corpus/status";

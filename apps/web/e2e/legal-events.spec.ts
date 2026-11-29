@@ -63,6 +63,7 @@ test("an official grant links its dated extinguishment to the matching certifica
   await page.goto("/");
   await expect(page.getByText("API、資料庫與向量擴充功能已就緒。")).toBeVisible();
   await page.getByLabel(/^構想描述（最多 /).fill("具深度學習演算法之咖啡豆檢測系統");
+  await page.getByText("進階篩選與排序", { exact: true }).click();
   await page.getByLabel("文件種類").selectOption("grant");
   await page.getByRole("button", { name: "搜尋臺灣專利", exact: true }).click();
   const grant = page.getByRole("listitem").filter({ hasText: "公告 I874215" });

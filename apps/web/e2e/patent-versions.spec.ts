@@ -24,6 +24,7 @@ test("publication and grant keep separate claim citations @versions", async ({ p
   await button("新增特徵").click();
   await page.getByLabel("特徵描述", { exact: true }).fill("動態導通電阻量測電路");
   await page.getByLabel("繁中檢索詞（逗號分隔）").fill("動態導通電阻");
+  await page.getByText("進階篩選與排序", { exact: true }).click();
   await page.getByLabel("IPC 篩選（選填）").fill("G01R");
   await page.getByLabel("申請人（中英文名稱）").fill("陽明交通");
   await button("搜尋臺灣專利").click();
