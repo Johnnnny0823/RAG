@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 2026-11-29 研究進度與產品比對線索
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `24ad3ee`。
+- Current milestone and status: 預覽修正完成。M5 人工複核維持 IN_PROGRESS。
+- Goal of this session: 修正預覽嵌入模型錯誤，讓產品證據與研究進度可閱讀。
+- Files changed (with purpose): `product_research.py`、`pipeline.py`、`sources.py`、`product-research.tsx`、`research.tsx`、`research-progress.tsx` 及回歸測試與文件。
+- Database migrations added/applied: 無新增遷移。專用預覽以既有官方批次樣本建詞彙與語意索引，117 個版本、1,624 筆向量。
+- API/Schema changes: 產品研究可選 NDJSON 進度串流，原 JSON 合約可繼續使用。
+- Commands actually run and results: Ruff、前端 lint、建置和 169 項 Python 測試通過。一般 Playwright 27 項與另行執行的真實產品保存、重開和匯出 3 項通過。另重現 AI 自律案例進度與 App Store 引文，及公開號 `202639611` 的專利混合檢索。
+- Tests NOT run and reason: 未更新正式本機 HTTPS 18443 或重跑人工相關性評估。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-29 以原驗收來源重新查詢 [TIPO 發明公開](https://data.gov.tw/dataset/15996)、[App Store Forest](https://apps.apple.com/tw/app/id866450515)及既有 GitHub 公開搜尋。匯入使用已驗證的官方樣本和雜湊。
+- Known bugs / risks / blockers: 尚無模型內部完成百分比。產品公開描述抽樣仍無法覆蓋所有需求。
+- Decisions made (ADR links): 產品進度顯示已處理來源的實際數量。現有同步模型請求顯示等待估計；以實際取得結果為完成條件。
+- Uncommitted changes / file ownership warnings: 本機驗收產物及官源原件留於隔離位置。
+- Next 1–3 concrete actions: 擴充可驗證的公開比對詞與官源覆蓋，後續另做人工品質評估。
+- Exact reproduction steps: 18308 的 App 產品研究選 AI 自律管理，查 `focus timer` 與 `專注計時`。專利研究查「光硬化性樹脂組成物」。
+
 ## 2026-11-29 Web-first 與 PWA
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。

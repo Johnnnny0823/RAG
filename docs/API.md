@@ -21,6 +21,8 @@ HTTP 503 回應使用 `error.code`（`DATABASE_UNAVAILABLE`）、`error.message`
 
 候選、描述重疊、議題線索及其來源一同回傳。查無與來源失效分別標記 `empty`、`unavailable`；另外有 `ok`、`partial` 與 `rate_limited`。完整構想與公開關鍵詞相同時拒絕查詢。產品 API 錯誤用 FastAPI `detail.code`、`detail.message`；表單驗證不回顯私人輸入，產品回應使用 `Cache-Control: no-store`。專利 API 契約維持原樣。
 
+`POST /api/v1/product-research/runs` 預設仍回傳原 JSON。送出 `Accept: application/x-ndjson` 時，逐行回傳 `{stage, completed, total}`。每次來源查詢結束（含限流或失敗）會送一筆 `sources`，之後是 `comparison` 與 `saving`，最後一筆為 `{"result": ...}` 或 `{"error": "..."}`。表單與權限檢查仍在串流開始前執行。比對會記錄公開描述中實際找到的詞與周邊引文。
+
 ## 專利精確查詢與文件版本
 
 | 方法 | 路徑 | 結果 |

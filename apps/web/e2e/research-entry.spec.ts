@@ -57,7 +57,7 @@ test("Patent draft can be cleared and the guide is available from the homepage",
   await expect(page.getByText(/第二階段擴大官方測試語料/)).toBeVisible();
 });
 
-test("pending analysis shows an indeterminate progress bar and keeps the patent draft on failure", async ({ page }) => {
+test("pending analysis shows an advancing waiting estimate and keeps the patent draft on failure", async ({ page }) => {
   const endpoint = "**/api/v1/queries/analyze";
   let resume: () => void = () => {};
   const pending = new Promise<void>((resolve) => { resume = resolve; });
@@ -73,7 +73,10 @@ test("pending analysis shows an indeterminate progress bar and keeps the patent 
   try {
     const progress = page.getByRole("progressbar", { name: "AI 拆解進行中" });
     await expect(progress).toBeVisible();
-    await expect(progress).not.toHaveAttribute("value");
+    await expect(progress).toHaveAttribute("max", "100");
+    const initial = Number(await progress.getAttribute("value"));
+    await expect.poll(async () => Number(await progress.getAttribute("value"))).toBeGreaterThan(initial);
+    await expect(page.getByText(/等待估計 .*已等候/)).toBeVisible();
     await expect(page.getByRole("button", { name: "清除本次構想" })).toBeDisabled();
   } finally {
     resume();

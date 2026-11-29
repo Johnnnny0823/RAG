@@ -4,6 +4,7 @@ import { ResearchSessions } from "./research-sessions";
 import { ResearchGuide } from "./research-guide";
 import { ProductResearch } from "./product-research";
 import { MAX_INVENTION_LENGTH } from "./invention";
+import { ResearchProgress } from "./research-progress";
 
 export type Feature = {
   feature_id: string;
@@ -820,11 +821,7 @@ export function Research({ workspace, onWorkspace }: { workspace: Workspace; onW
                   <button type="button" onClick={() => setConfirmClear(false)}>保留本次構想</button>
                 </div>
               </div>}
-              {feedbackArea === "analysis" && busy && <div className="mt-3 rounded-lg border border-teal-300 bg-teal-50 p-3" role="status">
-                <p className="font-semibold text-teal-900">{busy}</p>
-                <progress className="mt-2 block h-2 w-full accent-teal-800" aria-label="AI 拆解進行中" />
-                <p className="mt-2 text-sm text-slate-700">本機模型正在讀取構想並整理特徵。完成後可檢查與修改。</p>
-              </div>}
+              {feedbackArea === "analysis" && busy && <ResearchProgress label={busy} name="AI 拆解進行中" seconds={40} />}
               {feedbackArea === "analysis" && error && <div className="mt-3 rounded-lg bg-red-50 p-3 text-red-900">
                 <p role="alert">{error}</p>
                 <p className="mt-1 text-sm">可縮短描述後重試，也可按「新增特徵」手動整理後搜尋。</p>
@@ -899,7 +896,9 @@ export function Research({ workspace, onWorkspace }: { workspace: Workspace; onW
                 {session && <button type="button" disabled={!query.trim()} onClick={() => void run("正在檢索並保存…", () => submitSearch(true), "search")}>搜尋並保存</button>}
               </div>
             </fieldset>
-            {feedbackArea === "search" && busy && <p className="mt-3 font-medium text-teal-900" role="status">{busy}</p>}
+            {feedbackArea === "search" && busy && <ResearchProgress label={busy}
+              progress={searchJob ? { value: searchJob.status === "queued" ? 0 : 1, max: 2,
+                detail: searchJob.status === "queued" ? "等待背景執行" : "背景搜尋已開始" } : undefined} />}
             {feedbackArea === "search" && searchJob && <button className="mt-2" type="button" onClick={() => void cancelSearchJob()}>取消背景搜尋</button>}
             {feedbackArea === "search" && error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-900" role="alert">{error}</p>}
           </form>

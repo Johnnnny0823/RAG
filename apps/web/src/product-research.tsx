@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ResearchProgress } from "./research-progress";
 
 const dimensions = {
   audience: "目標客群", pain: "需求或痛點", use_case: "使用情境",
@@ -58,12 +59,17 @@ const examples = [
   ["AI 資安管理平台", "想讓小型 IT 團隊彙整公司資產、追蹤修補狀況和合規證據，並提醒負責人處理逾期項目。", "it asset management", "資產管理"],
 ] as const;
 
-async function productResponse(path: string, body?: object, token?: string) {
+const progressMedia = "application/x-ndjson";
+type ProductProgress = { stage: "sources" | "comparison" | "saving"; completed: number; total: number };
+type ProgressEvent = ProductProgress | { result: Result } | { error: string };
+
+async function productResponse(path: string, body?: object, token?: string, accept?: string) {
   const response = await fetch("/api/v1/product-research" + path, {
     method: body ? "POST" : "GET", cache: "no-store", signal: AbortSignal.timeout(120_000),
     headers: {
       ...(body ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...(accept ? { Accept: accept } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -74,6 +80,34 @@ async function productResponse(path: string, body?: object, token?: string) {
       : "目前無法完成產品研究。"));
   }
   return response;
+}
+
+async function readProductRun(response: Response, onProgress: (event: ProductProgress) => void): Promise<Result> {
+  if (!response.headers.get("content-type")?.startsWith(progressMedia)) return response.json();
+  if (!response.body) throw new Error("無法讀取產品研究進度。");
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending = "";
+  let result: Result | undefined;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        if (result) return result;
+        throw new Error("產品研究連線中斷，請稍後重試。");
+      }
+      const lines = (pending + value).split("\n");
+      pending = lines.pop() ?? "";
+      for (const line of lines) {
+        if (!line) continue;
+        const event: ProgressEvent = JSON.parse(line);
+        if ("error" in event) throw new Error(event.error);
+        if ("result" in event) result = event.result;
+        else onProgress(event);
+      }
+    }
+  } finally {
+    void reader.cancel().catch(() => undefined);
+  }
 }
 
 function ResearchResults({ result, onPatent }: { result: Result; onPatent: (idea: string) => void }) {
@@ -94,7 +128,7 @@ function ResearchResults({ result, onPatent }: { result: Result; onPatent: (idea
       {result.candidates.map((item) => <li key={item.id} className="min-w-0 rounded-lg border border-slate-300 p-3">
         <p className="break-words font-semibold"><a href={item.listing.url} target="_blank" rel="noreferrer">{item.name}</a></p>
         <p className="my-1 text-sm text-slate-700">{sources[item.source]} · {relations[item.relationship]} · 探索方向 {item.lanes.map((lane) => lanes[lane]).join("、")}</p>
-        <p className="my-2 break-words text-sm">{item.listing.quote || "來源未提供產品描述。"}</p>
+        <p className="my-2 break-words text-sm">{item.listing.quote.length > 420 ? item.listing.quote.slice(0, 420) + "…" : item.listing.quote || "來源未提供產品描述。"}</p>
         {item.official_site && <a href={item.official_site} target="_blank" rel="noreferrer">來源列出的官網</a>}
         <p className="mt-2 text-sm">上架價 {item.listed_price ?? "未知"} · 授權 {item.license ?? "未知"}</p>
         {item.source === "github" && <p className="text-sm">
@@ -104,7 +138,7 @@ function ResearchResults({ result, onPatent }: { result: Result; onPatent: (idea
       </li>)}
     </ul>
     <h3 className="mt-4">需求重疊矩陣</h3>
-    <p className="text-sm text-slate-700">「文字重疊」只表示公開描述包含該詞，尚需實測。定價欄也不足以判定收益模式。</p>
+    <p className="text-sm text-slate-700">展開「找到線索」可查看來源原文。公開描述只提供查核線索，功能與定價仍需實測。</p>
     {result.candidates.length > 0 && <div className="my-2 overflow-x-auto" tabIndex={0} role="region" aria-label="需求重疊矩陣">
       <table className="w-full border-collapse text-left text-sm">
         <thead><tr><th className="border p-2" scope="col">需求</th>
@@ -113,7 +147,11 @@ function ResearchResults({ result, onPatent }: { result: Result; onPatent: (idea
         <tbody>{result.needs.map((need, index) => <tr key={index}>
           <th className="min-w-44 border p-2" scope="row">{dimensions[need.dimension]} · {need.description}</th>
           {result.matrix.filter((cell) => cell.need_index === index).map((cell) => <td className="border p-2" key={cell.candidate_id}>
-            {cell.evidence ? <a href={cell.evidence.url} target="_blank" rel="noreferrer">文字重疊 · {cell.term}</a> : "未知"}
+            {cell.evidence ? <details>
+              <summary>找到線索 · {cell.term}</summary>
+              <blockquote className="my-2">{cell.evidence.quote}</blockquote>
+              <a href={cell.evidence.url} target="_blank" rel="noreferrer">開啟公開來源</a>
+            </details> : (result.candidates.find((item) => item.id === cell.candidate_id)?.listing.quote ? "摘錄未找到線索" : "來源未提供描述")}
           </td>)}
         </tr>)}</tbody>
       </table>
@@ -166,6 +204,7 @@ export function ProductResearch({ token, onPatent }: { token?: string; onPatent:
   const [result, setResult] = useState<Result | null>(null);
   const [history, setHistory] = useState<Summary[] | null>(null);
   const [busy, setBusy] = useState("");
+  const [progress, setProgress] = useState<ProductProgress | null>(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -180,6 +219,7 @@ export function ProductResearch({ token, onPatent }: { token?: string; onPatent:
       setError(failure instanceof Error && failure.name !== "TimeoutError" ? failure.message : "連線逾時，請稍後重試。");
     } finally {
       setBusy("");
+      setProgress(null);
     }
   }
 
@@ -217,7 +257,10 @@ export function ProductResearch({ token, onPatent }: { token?: string; onPatent:
         dimension, description, essential, terms: terms.map((term) => term.trim()).filter(Boolean),
       })), queries, sources: selectedSources, consent, save: Boolean(token && save),
     };
-    setResult(await (await productResponse("/runs", request, token)).json());
+    setProgress({ stage: "sources", completed: 0, total: queries.length * selectedSources.length });
+    const completed = await readProductRun(await productResponse("/runs", request, token, progressMedia), setProgress);
+    setResult(completed);
+    setMessage(`產品研究已完成 · 已查 ${completed.source_checks.length} 次 · ${completed.candidates.length} 個候選`);
     setHistory(null);
   }
 
@@ -266,6 +309,7 @@ export function ProductResearch({ token, onPatent }: { token?: string; onPatent:
           </div>
         </div>}
         {!!needs.length && <p className="my-2 text-sm">尚待確認 · {(Object.keys(dimensions) as Dimension[]).filter((key) => !needs.some((need) => need.dimension === key)).map((key) => dimensions[key]).join("、") || "已列出所有維度"}</p>}
+        {!!needs.length && <p className="my-2 text-sm">如果公開描述用詞不同，可填簡短比對詞，例如「專注紀錄, focus history」。</p>}
         {needs.map((need, index) => <div key={need.id} className="my-3 rounded-lg border border-slate-300 p-3">
           <label className="research-field">需求 {index + 1} 類別<select value={need.dimension} onChange={(event) => updateNeed(need.id, { dimension: event.target.value as Dimension })}>
             {Object.entries(dimensions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -309,10 +353,13 @@ export function ProductResearch({ token, onPatent }: { token?: string; onPatent:
         {token && <label className="my-2 block"><input type="checkbox" checked={save} onChange={(event) => setSave(event.target.checked)} /> 將本次分析保存到我的產品研究</label>}
         <button type="submit" className="research-primary mt-2" disabled={!idea.trim() || !needs.length || !consent || !selectedSources.length}>搜尋產品與替代方案</button>
       </fieldset>
-      {busy && <div className="mt-3 font-medium text-teal-950" role="status">
-        <p>{busy}</p>
-        <progress className="mt-2 block h-2 w-full accent-teal-800" aria-label="產品研究進行中" />
-      </div>}
+      {busy && <ResearchProgress label={progress?.stage === "comparison" ? "來源已查完，正在整理議題與驗證建議…" :
+        progress?.stage === "saving" ? "即將完成，正在產出結果…" : busy} seconds={40}
+        progress={progress ? {
+          value: progress.completed + (progress.stage === "sources" ? 0 : progress.stage === "comparison" ? 1 : 2),
+          max: progress.total + 3,
+          detail: `已完成 ${progress.completed} / ${progress.total} 次來源查詢`,
+        } : undefined} />}
       {error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-950" role="alert">{error}</p>}
       {message && <p className="mt-3" role="status">{message}</p>}
     </form>

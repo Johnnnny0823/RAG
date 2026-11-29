@@ -1,5 +1,7 @@
 """Use labeled transport fixtures to enforce product provenance and privacy."""
 
+import json
+
 from fastapi.testclient import TestClient
 
 from services.api.main import app
@@ -96,6 +98,58 @@ def test_no_consent_or_full_idea_is_rejected_before_source_request(monkeypatch):
             assert response.headers["cache-control"] == "no-store"
             assert PRIVATE not in response.text
         assert client.post(API + "/runs", json={**RUN, "save": True}).status_code == 401
+
+
+def test_stream_tracks_checked_sources_and_links_an_exact_synonym_excerpt(monkeypatch):
+    listing = "這是測試說明。 " * 80 + "可用 Weekly Focus Statistics 管理學習時間。"
+
+    def transport(origin, _path, _params):
+        assert origin == sources.APPLE
+        return {
+            "results": [
+                {
+                    "trackId": 21,
+                    "trackName": "Fixture",
+                    "trackViewUrl": "https://apps.apple.com/tw/app/id21",
+                    "description": listing,
+                }
+            ]
+        }
+
+    monkeypatch.setattr(sources, "fetch_json", transport)
+    with TestClient(app) as client:
+        response = client.post(
+            API + "/runs",
+            headers={"Accept": "application/x-ndjson"},
+            json={
+                **RUN,
+                "sources": ["app_store"],
+                "needs": [
+                    {
+                        "dimension": "feature",
+                        "description": "設定每日目標、記錄專注時間",
+                    },
+                    {
+                        "dimension": "feature",
+                        "description": "根據回顧提醒使用者調整作息",
+                    },
+                ],
+            },
+        )
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/x-ndjson"
+    assert response.headers["cache-control"] == "no-store"
+    checked, compared, saving, completed = map(json.loads, response.text.splitlines())
+    assert checked == {"stage": "sources", "completed": 1, "total": 1}
+    assert compared["stage"] == "comparison"
+    assert saving["stage"] == "saving"
+    found, unverified = completed["result"]["matrix"]
+    assert found["status"] == "text_match"
+    assert found["term"] == "Focus Statistics"
+    assert found["term"] in found["evidence"]["quote"]
+    assert found["evidence"]["quote"] in " ".join(listing.split())
+    assert found["evidence"]["url"] == "https://apps.apple.com/tw/app/id21"
+    assert unverified["status"] == "unknown" and unverified["evidence"] is None
 
 
 def test_empty_and_failed_sources_do_not_return_invented_products(monkeypatch):

@@ -85,7 +85,12 @@ test("saved product research reopens its private snapshot and report @product-li
     await page.getByRole("button", { name: "搜尋產品與替代方案", exact: true }).click();
     const response = await saved;
     expect(response.status()).toBe(200);
-    const snapshot = await response.json();
+    expect(response.headers()["content-type"]).toContain("application/x-ndjson");
+    await expect(page.getByText(/產品研究已完成/)).toBeVisible();
+    const events = (await response.text()).trim().split("\n").map((line) => JSON.parse(line));
+    expect(events.slice(0, -1).map((event) => event.stage)).toEqual(["sources", "comparison", "saving"]);
+    expect(events[0]).toMatchObject({ completed: 1, total: 1 });
+    const snapshot = events.at(-1).result;
     expect(snapshot.id).toBeTruthy();
     await expect(page.getByRole("heading", { name: "產品研究結果", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "載入產品研究紀錄", exact: true }).click();

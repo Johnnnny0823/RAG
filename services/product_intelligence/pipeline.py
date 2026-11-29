@@ -134,18 +134,65 @@ BUSINESS_TERMS = frozenset(
     }
 )
 
+# These are search cues. A matching source phrase does not verify the full need.
+RELATED_TERMS = {
+    "audience": (
+        (
+            "大學生|university students?|college students?",
+            ("大學生", "大學學生", "university students", "college students"),
+        ),
+    ),
+    "feature": (
+        (
+            "每日目標|daily goals?",
+            ("每日目標", "今日目標", "daily goal", "daily goals"),
+        ),
+        (
+            "專注時間|專注時數|專注時段|focus (?:time|duration)",
+            (
+                "專注時間",
+                "專注時數",
+                "專注紀錄",
+                "專注記錄",
+                "專注歷史",
+                "專注數據",
+                "focus time",
+                "focus history",
+                "focus statistics",
+            ),
+        ),
+        (
+            "提醒.*作息|作息提醒|routine reminders?",
+            ("作息提醒", "睡眠提醒", "routine reminders", "bedtime reminders"),
+        ),
+    ),
+}
+
 
 def find_term(need, text):
-    text = text.casefold()
-    for term in dict.fromkeys([*need.terms, need.description]):
+    inputs = [need.description, *need.terms]
+    related = [
+        term
+        for pattern, phrases in RELATED_TERMS.get(need.dimension, ())
+        if any(re.search(pattern, item, re.IGNORECASE) for item in inputs)
+        for term in phrases
+    ]
+    for term in dict.fromkeys([*inputs, *related]):
         if need.dimension == "business_model" and term.casefold() not in BUSINESS_TERMS:
             continue
-        pattern = re.escape(term.casefold())
+        pattern = re.escape(term)
         if term.isascii():
             pattern = r"(?<![a-z0-9])" + pattern + r"(?![a-z0-9])"
-        if re.search(pattern, text):
-            return term
+        if match := re.search(pattern, text, re.IGNORECASE):
+            return match[0]
     return None
+
+
+def listing_excerpt(listing, term):
+    start = listing.quote.index(term)
+    return listing.model_copy(
+        update={"quote": listing.quote[max(0, start - 80) : start + len(term) + 80]}
+    )
 
 
 def discussion_signals(needs, issues):
@@ -276,10 +323,11 @@ def recommendations(needs, matches, candidates, now):
             )
 
 
-def research(request: ResearchInput):
+def research_steps(request: ResearchInput):
     now = datetime.now(UTC)
     checks = []
     candidates = {}
+    total = len(request.queries) * len(request.sources)
     for query in request.queries:
         for source in sorted(request.sources):
             check, found = discover(source, query)
@@ -290,6 +338,7 @@ def research(request: ResearchInput):
                     prior.lanes = list(dict.fromkeys([*prior.lanes, query.lane]))
                 else:
                     candidates[candidate.id] = candidate
+            yield {"stage": "sources", "completed": len(checks), "total": total}
     # Compare the same bounded public snapshot that will appear in the report.
     products = list(candidates.values())
     matches = []
@@ -303,10 +352,11 @@ def research(request: ResearchInput):
                     metric=EXPERIMENT_METRICS[need.dimension],
                     status="text_match" if term else "unknown",
                     term=term,
-                    evidence=candidate.listing if term else None,
+                    evidence=listing_excerpt(candidate.listing, term) if term else None,
                 )
             )
     classify_candidates(products, request.needs, matches)
+    yield {"stage": "comparison", "completed": total, "total": total}
     repos = sorted(
         (candidate for candidate in products if candidate.has_issues),
         key=lambda candidate: (
@@ -316,7 +366,7 @@ def research(request: ResearchInput):
     )
     issues = [issue_signals(candidate) for candidate in repos[:2]]
     plans = list(recommendations(request.needs, matches, products, now))
-    return ResearchResult(
+    yield ResearchResult(
         created_at=now,
         idea=request.idea,
         needs=request.needs,
@@ -329,3 +379,10 @@ def research(request: ResearchInput):
         discussion_signals=list(discussion_signals(request.needs, issues)),
         positioning=positioning(request.needs, plans, products),
     )
+
+
+def research(request: ResearchInput) -> ResearchResult:
+    for item in research_steps(request):
+        if isinstance(item, ResearchResult):
+            return item
+    raise RuntimeError("Product research ended without a result")

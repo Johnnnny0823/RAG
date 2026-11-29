@@ -140,7 +140,7 @@ def github_candidate(row, query, now):
         lanes=[query.lane],
         listing=Evidence(
             url=f"https://github.com/{key}",
-            quote=clean_text(row.get("description"), 420),
+            quote=clean_text(row.get("description"), 1600),
             retrieved_at=now,
             kind="listing",
         ),
@@ -165,7 +165,7 @@ def apple_candidate(row, query, now):
         lanes=[query.lane],
         listing=Evidence(
             url=link,
-            quote=clean_text(row.get("description"), 420),
+            quote=clean_text(row.get("description"), 1600),
             retrieved_at=now,
             kind="listing",
         ),

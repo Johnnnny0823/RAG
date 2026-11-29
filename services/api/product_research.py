@@ -1,11 +1,13 @@
 """Product intelligence routes and owner-scoped research history."""
 
+import json
 from datetime import datetime
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
+from fastapi.responses import StreamingResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
@@ -18,7 +20,12 @@ from services.api.identity import (
     require_account,
 )
 from services.api.model_limits import ModelBusy, model_slot
-from services.product_intelligence.pipeline import draft_needs, research, rule_draft
+from services.product_intelligence.pipeline import (
+    draft_needs,
+    research,
+    research_steps,
+    rule_draft,
+)
 from services.product_intelligence.report import render_report
 from services.product_intelligence.schemas import (
     Draft,
@@ -29,6 +36,7 @@ from services.product_intelligence.schemas import (
 from services.retrieval.ollama import LocalModelError, LocalOllamaModel
 
 PRIVATE = {"Cache-Control": "no-store"}
+PROGRESS_MEDIA = "application/x-ndjson"
 
 
 def error(status, code, message):
@@ -96,11 +104,46 @@ def analyze(request: IdeaInput, response: Response):
         return rule_draft(request.idea)
 
 
-@router.post("/runs", response_model=ResearchResult)
-def run(request: ResearchInput, credentials: Credentials, response: Response):
+@router.post(
+    "/runs",
+    response_model=ResearchResult,
+    responses={200: {"content": {PROGRESS_MEDIA: {"schema": {"type": "string"}}}}},
+)
+def run(
+    request: ResearchInput,
+    credentials: Credentials,
+    response: Response,
+    http_request: Request,
+):
     response.headers.update(PRIVATE)
     account = owner(credentials) if request.save else None
-    result = research(request)
+    if http_request.headers.get("accept") == PROGRESS_MEDIA:
+        return StreamingResponse(
+            stream_run(request, account),
+            media_type=PROGRESS_MEDIA,
+            headers={**PRIVATE, "X-Accel-Buffering": "no"},
+        )
+    return save_result(research(request), account)
+
+
+def stream_run(request, account):
+    try:
+        for item in research_steps(request):
+            if isinstance(item, ResearchResult):
+                total = len(item.source_checks)
+                yield (
+                    json.dumps({"stage": "saving", "completed": total, "total": total})
+                    + "\n"
+                )
+                result = save_result(item, account)
+                yield json.dumps({"result": result.model_dump(mode="json")}) + "\n"
+            else:
+                yield json.dumps(item) + "\n"
+    except HTTPException as exc:
+        yield json.dumps({"error": exc.detail["message"]}) + "\n"
+
+
+def save_result(result, account):
     if account is None:
         return result
     try:
