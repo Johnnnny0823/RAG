@@ -593,3 +593,7 @@ $env:PATENTSCOPE_E2E_TIPO = '1'
 $env:PLAYWRIGHT_HTML_OUTPUT_DIR = '<可寫入的本機 HTML 報告目錄>'
 .\node_modules\.bin\playwright.cmd test tipo-research.spec.ts --project=desktop-chromium --project=mobile-chromium --output '<可寫入的本機測試產物目錄>'
 ```
+
+## V1.0 MVP 凍結驗收
+
+2026-11-30，正式 HTTPS 18443 的 6 專利／3 產品／6 PWA 共 15 項通過，並核對原 32 表內容及 23 份原件。最終文件修訂未修改前後端或 Migration，因此沿用上述功能驗收，另檢查文件連結、main CI 與部署來源一致性。本機 CA 自簽及伺服器鏈／用途／名稱通過 OpenSSL 檢查，Windows CurrentUser 與 LocalMachine 均未信任此 CA；瀏覽器信任驗收明確維持未通過，詳見 [LOCAL-HTTPS](LOCAL-HTTPS.md)。發布及結案已獲使用者同意。

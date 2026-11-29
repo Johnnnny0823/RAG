@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 2026-11-30 V1.0 MVP 發布與結案
+
+- Date/time (timezone): 2026-11-30，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: codex/release-audit，最終 SHA 由 v1.0.0-mvp Tag 固定。
+- Current milestone and status: 本機 MVP DONE / GO，發布已獲使用者同意。
+- Goal of this session: 核對 CA、版本與最終文件，發布並結束 V1.0。
+- Files changed (with purpose): README、PROGRESS、HANDOFF、TESTING、RELEASE-REVIEW、Release Notes 與 LOCAL-HTTPS。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: CA 自簽及伺服器鏈／用途／雙名稱 OpenSSL 通過；CA 信任庫查詢未信任；沿用正式 15 項與原 32 表驗收，另核對最終 CI 與版本一致。
+- Tests NOT run and reason: 未重跑未變更功能；Windows 信任設定未獲獨立確認，未修改；專家及市場驗證後續處理。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-30 憑證以本機原件核對，Windows 操作依 Microsoft Import-Certificate 官方文件。資料授權沿原來源紀錄。
+- Known bugs / risks / blockers: 本機憑證警告仍可能出現，CA 私鑰需保護，程式碼未指定開源 LICENSE。
+- Decisions made (ADR links): 使用者核准本機 MVP 發布，後續 Roadmap 不阻擋結案。
+- Uncommitted changes / file ownership warnings: 原件、私鑰及私人測試資料未納入 Git。
+- Next 1–3 concrete actions: 以新版本工作項目追蹤人工複核、完整市場研究、國際語料與延伸功能；CA 信任另取得確認。
+- Exact reproduction steps: 開啟正式 https://localhost:18443 與 GitHub v1.0.0-mvp Release，依 LOCAL-HTTPS 核對憑證。
+
 ## 2026-11-30 正式本機更新驗收
 
 - Date/time (timezone): 2026-11-30，Asia/Taipei。

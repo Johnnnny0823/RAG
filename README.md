@@ -6,9 +6,15 @@
 
 [![CI](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Johnnnny0823/RAG/actions/workflows/ci.yml)
 ![Architecture](https://img.shields.io/badge/Architecture-Web--first-0f766e)
-![Status](https://img.shields.io/badge/Status-MVP%20validation-informational)
+![Status](https://img.shields.io/badge/Status-v1.0.0--mvp-0f766e)
 
 [系統展示](#系統展示與使用情境) · [快速啟動](#安裝與快速啟動) · [驗收成果](#研究方法與驗收成果) · [進度](#development-status-與-roadmap) · [完整操作指南](docs/LOCAL_GUIDE.md)
+
+## V1.0 MVP 發布
+
+2026-11-30，本機 MVP 正式結案。正式 HTTPS 的專利 6、產品研究 3、PWA 6 項共 15 項通過，原 32 張表內容完整。Windows 本機 CA 尚未加入信任，瀏覽器仍可能出現警告，信任驗收未通過。
+
+[GitHub Release](https://github.com/Johnnnny0823/RAG/releases/tag/v1.0.0-mvp) · [發布說明](docs/RELEASE-NOTES-v1.0.0-mvp.md) · [驗收報告](docs/RELEASE-REVIEW.md) · [憑證核對及 Windows 教學](docs/LOCAL-HTTPS.md)
 
 ## 專案發想與開發緣由
 
@@ -215,7 +221,7 @@ PWA 使用同一網站。在支援的瀏覽器及安全來源下，可按「安�
 | 狀態 | 範圍 |
 | --- | --- |
 | 已完成工程驗收 | M0–M4 基礎、官源、檢索、證據與研究 UI；私人報告、帳號隔離；獨立產品研究流程 |
-| 開發中 | M5 評估收尾、特徵與排序品質、產品來源覆蓋及需求線索 |
+| 下一版本 | 人工評估收尾、特徵與排序品質、產品來源覆蓋及需求線索 |
 | 待驗證 | 34 組人工相關性複核、專利專業審查、使用者價值、對外主機與完整桌面安裝啟動 |
 | 未來規劃 | 國際語料、跨語言研究、構想版本比較、完整 Build vs. Adopt 與 Coding 整合 |
 

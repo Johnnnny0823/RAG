@@ -290,3 +290,7 @@ Claude Code 接手順序、既有證據與待人工及外部部署驗收項目�
 ## 2026-11-30 正式本機最新版驗收
 
 使用者同意後，正式 HTTPS 18443 已由 9a9b77a 更新至 main 4721d89 的程式。既有資料卷與設定沿用；0024 升級前後及驗收完畢後，原 32 張表內容相符。正式 Playwright 專利 6 項、產品 3 項、PWA 6 項通過，23 份原件完整，模型與 Worker 可用。本機功能及資料門檻 GO，版本發布與 CA 信任仍待決定，整體 CONDITIONAL GO。詳見 [Release Review](RELEASE-REVIEW.md)。
+
+## 2026-11-30 V1.0 MVP 正式結案
+
+使用者已同意 v1.0.0-mvp 發布與結案。正式本機 15 項 Playwright、32 表完整性及 23 原件核對通過。版本最終文件、CI、Tag 與正式 checkout 的關係見 [RELEASE-REVIEW](RELEASE-REVIEW.md)。本機 MVP 結案 GO；Windows CA 尚未信任，未宣稱瀏覽器信任驗收通過。人工複核、完整市場研究、國際語料與延伸功能依本次範圍移列後續 Roadmap。
