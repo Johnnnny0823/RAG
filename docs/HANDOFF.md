@@ -1,5 +1,24 @@
 # Agent Handoff
 
+## 2026-11-29 App 構想入口與研究操作提示
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `753af46`。
+- Current milestone and status: 前端研究操作改善已完成本機驗收。
+- Goal of this session: 增加 App 構想，提供分析進度、清除與站內教學。
+- Files changed (with purpose): `research.tsx`、`research-guide.tsx`、`style.css`、Playwright 規格及 README 和驗收文件。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。App 模式沿用技術特徵分析與混合檢索。
+- Commands actually run and results: `npm run lint --prefix apps/web`、`npm run build --prefix apps/web` 及 `git diff --check` 通過。隔離 Playwright 完整重跑 24 項、封裝 PWA 3 項通過。實際瀏覽器使用短 App 範例取得 3 項特徵，搜尋回傳真實 TIPO 候選，指南與歷史可開啟。
+- Tests NOT run and reason: 未更新 18443 正式本機部署或重新安裝實機 PWA。市場查重不在此階段。
+- Data sources checked (exact URL/date) and license/access notes: 使用既有 [TIPO 發明公開說明書](https://data.gov.tw/dataset/15996)測試索引。本輪未擴充資料來源。
+- Known bugs / risks / blockers: 本機模型對較長的 App 描述曾回傳無效分析。已改用測試成功的短範例，失敗畫面可引導手動新增特徵。候選相關性未人工驗證。
+- Decisions made (ADR links): 專案歷史放在可收合的使用指南。清除只重設當前研究介面，登入保留匿名草稿。
+- Uncommitted changes / file ownership warnings: 截圖及測試跡證留在 `.patent-data/app-idea-ux-evidence/`。
+- Next 1–3 concrete actions: 需更新正式本機版時，採用核准的部署流程換版。市場查重等有可核對資料來源後另行驗收。
+- Exact reproduction steps: 隔離預覽 18303。按 App 構想、帶入範例、AI 拆解技術特徵、搜尋臺灣專利。見 [測試紀錄](TESTING.md#app-構想與使用指南驗收)。
+
 ## 2026-11-29 正式前端研究流程整合
 
 - Date/time (timezone): 2026-11-29，Asia/Taipei。

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ComparisonMatrix, EvidenceLocator, verdicts } from "./comparison-matrix";
 import { ResearchSessions } from "./research-sessions";
+import { ResearchGuide } from "./research-guide";
 import { MAX_INVENTION_LENGTH } from "./invention";
 
 export type Feature = {
@@ -340,8 +341,12 @@ const searchJobErrors: Record<string, string> = {
 
 const exampleInvention = "我想設計一套小型工廠的廢水自動加藥系統。以光學感測器定時量測調整槽的總氮濃度，依目標碳氮比計算碳源投加量，再控制計量泵分次投加。投加後重新量測，若超過單次上限或感測器讀值異常，就暫停投加並告警。";
 
+const exampleApp = "我想做課綱提醒 App。從 PDF 擷取作業期限，再將確認過的期限匯出到行事曆。";
+
 export function Research() {
+  const [ideaKind, setIdeaKind] = useState<"invention" | "app">("invention");
   const [query, setQuery] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
   const [ipc, setIpc] = useState("");
   const [filters, setFilters] = useState(emptyFilters);
   const [rerank, setRerank] = useState(false);
@@ -350,7 +355,7 @@ export function Research() {
   const [relatedVersions, setRelatedVersions] = useState<PatentVersion[] | null>(null);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [busy, setBusy] = useState("");
-  const [feedbackArea, setFeedbackArea] = useState<"page" | "search" | "workspace">("page");
+  const [feedbackArea, setFeedbackArea] = useState<"page" | "analysis" | "search" | "workspace">("page");
   const [searchJob, setSearchJob] = useState<SearchJob | null>(null);
   const [searchJobMessage, setSearchJobMessage] = useState("");
   const [error, setError] = useState("");
@@ -362,6 +367,7 @@ export function Research() {
   const [session, setSession] = useState<{ token: string; email: string; canMonitorIngestion: boolean } | null>(null);
   const workspaceHeading = useRef<HTMLHeadingElement>(null);
   const editorHeading = useRef<HTMLHeadingElement>(null);
+  const ideaInput = useRef<HTMLTextAreaElement>(null);
   const featureHeading = useRef<HTMLHeadingElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
@@ -399,29 +405,16 @@ export function Research() {
     ? compared.find((item) => item.document.document_id === selected.hit.document_id)?.comparison
     : undefined;
 
-  function leaveAccount() {
-    setSession(null);
-    setIngestionJobs(null);
-    setSearchJobMessage("");
-    setAccountDeleted(false);
-    setHistory(null);
-    setHistoryOffset(0);
+  function clearCurrentInvention() {
     setSaved(null);
+    setAssignment("");
     setConfirmSearchRemoval(false);
     setSearchRemoved(false);
-    setProjects([]);
-    setProjectFilter("");
-    setConfirmProjectRemoval(false);
-    setProjectMessage("");
-    setAssignment("");
-    setBookmarks(null);
-    setBookmarkOffset(0);
-    setBookmarkProject("");
-    setBookmarkMessage("");
-    setPendingRemoval(null);
     setSearch(null);
     setResults(null);
     setSelected(null);
+    setRelatedVersions(null);
+    setHighlight(null);
     setPreviewComparisons([]);
     setQuery("");
     setIpc("");
@@ -430,6 +423,28 @@ export function Research() {
     setSortBy("relevance");
     setDrafts([]);
     setError("");
+    setConfirmClear(false);
+    if (advancedFilters.current) advancedFilters.current.open = false;
+  }
+
+  function leaveAccount() {
+    clearCurrentInvention();
+    setIdeaKind("invention");
+    setSession(null);
+    setIngestionJobs(null);
+    setSearchJobMessage("");
+    setAccountDeleted(false);
+    setHistory(null);
+    setHistoryOffset(0);
+    setProjects([]);
+    setProjectFilter("");
+    setConfirmProjectRemoval(false);
+    setProjectMessage("");
+    setBookmarks(null);
+    setBookmarkOffset(0);
+    setBookmarkProject("");
+    setBookmarkMessage("");
+    setPendingRemoval(null);
   }
 
   async function signIn(credentials: { email: string; password: string }) {
@@ -440,7 +455,7 @@ export function Research() {
     const { access_token } = await request<{ access_token: string }>("/auth/login", credentials);
     const account = await request<{ email: string; can_monitor_ingestion: boolean }>("/me", undefined, access_token);
     const accountProjects = await request<Project[]>("/projects?limit=100", undefined, access_token);
-    leaveAccount();
+    setAccountDeleted(false);
     setSession({ token: access_token, email: account.email, canMonitorIngestion: account.can_monitor_ingestion });
     setProjects(accountProjects);
   }
@@ -568,6 +583,7 @@ export function Research() {
     setFeedbackArea(area);
     setBusy(label);
     setError("");
+    setConfirmClear(false);
     try {
       await operation();
     } catch (failure) {
@@ -759,10 +775,13 @@ export function Research() {
   const descriptionSections = selected?.detail.sections.filter((section) => !section.section_type.startsWith("abstract-")) ?? [];
   const drawings = selected?.detail.sources.filter((source) => source.record_locator.startsWith("/specification/drawings/figure[")) ?? [];
 
+  const hasCurrentInvention = Boolean(query || drafts.length || search || ipc || rerank ||
+    sortBy !== "relevance" || Object.values(filters).some(Boolean));
+
   return (
     <>
       <nav className="research-nav" aria-label="專利研究">
-        <button type="button" onClick={() => editorHeading.current?.focus()}>開始搜尋</button>
+        <a href="#research-guide">使用指南</a>
         <button type="button" onClick={() => workspaceHeading.current?.focus()}>
           {session ? "研究工作台" : "登入工作台"}
         </button>
@@ -776,13 +795,39 @@ export function Research() {
           <h2 ref={editorHeading} tabIndex={-1}>發明構想</h2>
           <form onSubmit={(event) => { event.preventDefault(); if (!busy && query.trim()) void run("正在檢索專利…", () => submitSearch(false), "search"); }}>
             <fieldset disabled={!!busy}>
+              <div className="my-3 flex flex-wrap gap-2" role="group" aria-label="構想類型">
+                <button type="button" aria-pressed={ideaKind === "invention"} onClick={() => setIdeaKind("invention")}>一般發明</button>
+                <button type="button" aria-pressed={ideaKind === "app"} onClick={() => setIdeaKind("app")}>App 構想</button>
+              </div>
+              {ideaKind === "app" && <p className="mb-3 text-sm text-slate-700">
+                寫下誰會用、想解決什麼問題、App 怎麼運作。這裡可拆解軟體技術並查臺灣專利。現成 App 的市場搜尋尚未開放。
+              </p>}
               <label className="research-field">構想描述（最多 {MAX_INVENTION_LENGTH} 字）
-                <textarea rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
+                <textarea ref={ideaInput} rows={5} value={query} maxLength={MAX_INVENTION_LENGTH} required onChange={(event) => setQuery(event.target.value)} />
               </label>
               <div className="flex flex-wrap gap-2">
-                <button className="research-primary" type="button" disabled={!query.trim()} onClick={() => void run("正在拆解技術特徵…", analyze, "search")}>AI 拆解技術特徵</button>
-                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(exampleInvention)}>帶入廢水加藥範例</button>
+                <button className="research-primary" type="button" disabled={!query.trim()} onClick={() => void run("AI 正在拆解技術特徵", analyze, "analysis")}>AI 拆解技術特徵</button>
+                <button type="button" disabled={!!query.trim()} onClick={() => setQuery(ideaKind === "app" ? exampleApp : exampleInvention)}>
+                  {ideaKind === "app" ? "帶入課綱提醒 App 範例" : "帶入廢水加藥範例"}
+                </button>
+                {hasCurrentInvention && <button type="button" onClick={() => setConfirmClear(true)}>清除本次構想</button>}
               </div>
+              {confirmClear && <div className="mt-3 rounded-lg border border-slate-300 p-3">
+                <p className="mb-2 text-sm">將清除這次的構想、技術特徵、篩選和畫面上的結果。工作台裡已保存的研究仍可開啟。</p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => { clearCurrentInvention(); ideaInput.current?.focus(); }}>確認清除</button>
+                  <button type="button" onClick={() => setConfirmClear(false)}>保留本次構想</button>
+                </div>
+              </div>}
+              {feedbackArea === "analysis" && busy && <div className="mt-3 rounded-lg border border-teal-300 bg-teal-50 p-3" role="status">
+                <p className="font-semibold text-teal-900">{busy}</p>
+                <progress className="mt-2 block h-2 w-full accent-teal-800" aria-label="AI 拆解進行中" />
+                <p className="mt-2 text-sm text-slate-700">本機模型正在讀取構想並整理特徵。完成後可檢查與修改。</p>
+              </div>}
+              {feedbackArea === "analysis" && error && <div className="mt-3 rounded-lg bg-red-50 p-3 text-red-900">
+                <p role="alert">{error}</p>
+                <p className="mt-1 text-sm">可縮短描述後重試，也可按「新增特徵」手動整理後搜尋。</p>
+              </div>}
               <h3 className="mt-5" ref={featureHeading} tabIndex={-1}>技術特徵</h3>
               {drafts.length === 0 && <p className="my-2 text-sm text-slate-700">可先讓 AI 草擬，也可自行新增。</p>}
               {drafts.map((draft, index) => (
@@ -1333,6 +1378,7 @@ export function Research() {
           </form>
         </>}
       </section>
+      <ResearchGuide />
     </>
   );
 }

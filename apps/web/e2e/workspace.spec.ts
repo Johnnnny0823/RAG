@@ -41,7 +41,7 @@ test("workspace uses the live API and persists project changes", async ({ page, 
   try {
     expect((await request.get("/api/v1/projects")).status()).toBe(401);
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "PatentScope AI" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "PatentScope AI", level: 1, exact: true })).toBeVisible();
     await expect(page.getByText("API、資料庫與向量擴充功能已就緒。")).toBeVisible();
     const coverage = await request.get("/api/v1/corpus/status");
     expect(coverage.ok()).toBe(true);
@@ -49,12 +49,15 @@ test("workspace uses the live API and persists project changes", async ({ page, 
     expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
     await expect(page.getByRole("heading", { name: "語料涵蓋與匯入監控" })).toBeVisible();
 
+    const draft = page.getByLabel(/^構想描述（最多 /);
+    await draft.fill("登入前先整理 App 的本機草稿。");
     await button("建立帳號").click();
     await page.getByLabel("電子郵件").fill(email);
     await page.getByLabel("密碼（至少 12 字元）").fill(password);
     await button("註冊並登入").click();
     await expect(page.getByText(`目前帳號 · ${email}`)).toBeVisible();
 
+    await expect(draft).toHaveValue("登入前先整理 App 的本機草稿。");
     const workspaceHeading = page.getByRole("heading", { name: "私人搜尋歷史" });
     await expect(workspaceHeading).toBeFocused();
     await page.keyboard.press("Tab");
