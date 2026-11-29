@@ -2,7 +2,7 @@
 
 ## 2026-11-30 V1.0 隔離結案驗收
 
-main 1507686 通過 Ruff、169 項 Python、前端 lint／typecheck／build、15 項隔離 PostgreSQL、27 項一般 Playwright、6 項真實專利、3 項真實產品與 10 項 PWA。正式資料庫 0023 的備份還原後升級 0024，32 張原表內容指紋相符，23 份官源原件核對通過。隔離 HTTPS 及官源索引冒煙通過。正式 18443 更新與同址驗收尚待使用者確認。詳見 [Release Review](RELEASE-REVIEW.md)。
+main 1507686 通過 Ruff、169 項 Python、前端 lint／typecheck／build、15 項隔離 PostgreSQL、27 項一般 Playwright、6 項真實專利、3 項真實產品與 10 項 PWA。正式資料庫 0023 的備份還原後升級 0024，32 張原表內容指紋相符，23 份官源原件核對通過。隔離 HTTPS 及官源索引冒煙通過。其後使用者同意正式更新，18443 的專利 6 項、產品 3 項與 PWA 6 項亦通過，原 32 表內容指紋在測試清理後仍相符。瀏覽器以精確憑證 pin 驗收，未修改 Windows CA 信任。詳見 [Release Review](RELEASE-REVIEW.md)。
 
 ## 研究進度與產品比對
 

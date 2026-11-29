@@ -1,8 +1,8 @@
 # V1.0 MVP Release Review
 
-## 2026-11-30 驗收中
+## 2026-11-30 正式本機驗收
 
-目標版本為 main 1507686bc739db29e69f3b7ed2e1d2b9cb15fefb，工作分支 codex/release-audit。正式本機檔案為 9a9b77affe5fc1f7ae56c46f9f6256870a98a0fb，與最新版有差異。開始時正式容器已停止，18443 網站尚待恢復與更新確認。
+初始隔離驗收版本為 main 1507686，驗收文件合併後的 main 4721d8987b91623bf8c1b975c20d20b84322b517 已部署至正式本機。使用者於 2026-11-30 明確同意更新。原正式版本為 9a9b77a，原容器開始時已停止。
 
 | 項目 | 已取得證據 | 狀態 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | 正式備份 | 獨立備份目錄含 db.dump、objects.tar、secrets 與 checksums.json | 已完成 |
 | 備份還原 | 隔離資料庫與來源 32 張既有表的筆數及內容指紋相符 | 通過 |
 | 遷移 | 正式來源 0023_patent_priorities，隔離升級完成，原 32 表指紋完全相符 | 通過 |
-| 正式網站更新 | 須取得使用者確認 | 待確認 |
+| 正式網站更新 | 使用者同意後部署 4721d89，HTTPS 18443 smoke 通過 | 已更新 |
 | 發版標籤 | v1.0.0-mvp 候選，須驗收及使用者確認後發布 | 待確認 |
 
 正式來源有 1 個帳號、117 個文件版本、256 項請求項、1,624 筆向量。私人搜尋紀錄與收藏目前各 0 筆。內容指紋以資料列雜湊排序彙整，沒有將私人內容輸出到 Git。
@@ -29,7 +29,7 @@
 
 ## 本輪紀錄與未完成項目
 
-隔離驗收完成。正式 18443 更新、同址操作及發布確認尚待，判定為 CONDITIONAL GO。
+隔離與正式本機部署驗收均完成。功能與資料門檻通過；整體判定 CONDITIONAL GO，尚待版本發布確認及本機 CA 信任選擇。
 
 ## 隔離驗收補充
 
@@ -80,7 +80,7 @@ Playwright 產物位於本機 .patent-data/release-audit。原資料庫備份及
 
 ## 結案判定
 
-CONDITIONAL GO。隔離功能、資料升級、原件與工程測試通過。必要待辦為使用者確認正式更新後，在真正的 HTTPS 18443 驗證兩區與版本，並由使用者確認 v1.0.0-mvp 發布。CA 信任選擇及程式碼授權待使用者回覆，尚未替使用者簽發開源授權或發布 Tag。
+本機功能與資料驗收 GO。正式 18443 已換版並通過兩區操作、模型、證據、報告及 PWA。整體發布判定 CONDITIONAL GO，待維護者確認 v1.0.0-mvp 發布。瀏覽器 CA 信任與程式碼授權選擇尚待回覆，尚未發布 Tag。
 
 ## 發布候選證據補充
 
@@ -90,4 +90,39 @@ CONDITIONAL GO。隔離功能、資料升級、原件與工程測試通過。必
 
 現有憑證 SAN 包含 localhost 與 127.0.0.1，有效至 2029-03-02。瀏覽器信任仍需使用者選擇，不能以 TLS 客戶端指定 CA 的成功取代瀏覽器信任驗收。
 
-正式部署確認、CA 信任選擇、授權決定與發布確認尚未收到。目標維持 active，尚未宣告結案。
+正式部署已獲使用者確認並執行。CA 信任選擇、程式碼授權及發布確認尚待回覆。
+
+## 2026-11-30 正式本機換版
+
+正式原 Git 工作區乾淨，更新前確認原 32 表指紋仍與備份一致。以原 deploy.env 載入既有設定，沿用 patentscope-local_postgres-data 與 patentscope-local_patent-objects。執行 Compose 的 api、web、search-worker 建置啟動，Migration 升級至 0024_product_research。未刪除資料卷，沒有執行降版或重設帳號。
+
+升級完成且正式驗收帳號操作前，再次核對 32 張原表的筆數及內容指紋完全一致。備份內的所有憑證和密碼檔與現行 secrets 雜湊相符。原帳號資料、密碼雜湊與專利索引保留，原有私人搜尋與收藏各為 0 筆。驗收使用獨立合成帳號並在結尾清理。
+
+正式 API 的 84 份程式與 Migration 經 CRLF/LF 正規化後與 4721d89 完全相符。正式 HTTPS 回應的兩份雜湊 JS/CSS 與執行中 Web 映像逐位元相符。原件核對回報 Verified 23 database-referenced raw objects。
+
+HTTPS smoke 指定 ca.pem 驗證鏈與 localhost 主機名稱。正式 Playwright 指向 https://localhost:18443，瀏覽器只信任該伺服器公開金鑰 pin，API request 以 NODE_EXTRA_CA_CERTS 指定本機 CA。未修改 Windows 信任根憑證，這些測試不能解讀為使用者瀏覽器已消除憑證警告。
+
+產品保存與 Markdown 三種 Chromium 尺寸 3 passed；PWA 的安裝資源、離線與 API 快取隔離 6 passed。正式 GitHub 與 App Store 查詢各回傳 ok、4 筆。產品需求分析回傳 rules 與 4 項可核對需求；本機模型草稿未通過結構或原文檢查時規則回退仍可使用。
+
+實際背景 Worker 日誌含 search_job_finished 與 report_job_finished succeeded。正式站畫面與測試產物留在 .patent-data/release-production，未提交含驗收憑證的 trace。
+
+## 正式本機最終結果
+
+| 測試 | 正式 HTTPS 18443 結果 |
+| --- | --- |
+| tipo-research.spec.ts，桌面／平板／手機 Chromium | 6 passed，6.3 分鐘 |
+| product-research.spec.ts --grep product-live | 3 passed |
+| pwa.spec.ts，三種 Chromium 尺寸 | 6 passed |
+| HTTPS smoke、官方索引與安全標頭 | 通過 |
+| GitHub 與臺灣 App Store 即時來源 | 各 ok、4 筆候選 |
+| 後端與 Migration 原始碼 | 84 檔與已驗收 main 程式一致 |
+| 前端 JS/CSS | HTTPS 回應與現行容器檔案完全一致 |
+| 原件 | 23 份通過 |
+| 驗收完畢後資料 | 原 32 表內容指紋完全相符，合成測試帳號已清理 |
+| 密碼與憑證設定 | 與備份逐檔雜湊相符 |
+
+執行時的程式版本是 main 4721d89。其後結案文件修訂只改 Markdown，前後端與 Migration 的原始碼不變；部署目錄會同步文件修訂，無須為 Markdown 再重建相同功能映像。最終修訂的 main CI 另核對成功後再進行發布。
+
+保留舊映像 patentscope-local-api:pre-v1-mvp-9a9b77a 與 patentscope-local-web:pre-v1-mvp-9a9b77a，回復設定紀錄在本機 release-rollback-manifest.json。正式服務持續運行。
+
+2026-11-30 使用者同意的範圍為正式本機部署。發布已另行提出確認，尚未收到回覆。維持現有未指定程式碼授權狀態，不自行新增開源授權。34 組人工複核及其他擴充維持下一版本待辦。

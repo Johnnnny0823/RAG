@@ -286,3 +286,7 @@ Claude Code 接手順序、既有證據與待人工及外部部署驗收項目�
 ## 2026-11-30 V1.0 Release Audit
 
 隔離驗收通過，判定 CONDITIONAL GO。32 張正式來源表還原升級內容相符，所有必要自動化套件及官源、產品、PWA 已執行。正式部署更新與發布待確認，完整證據見 [RELEASE-REVIEW](RELEASE-REVIEW.md)。34 組人工複核及擴充功能依此次結案目標列入後續 Roadmap，不作為本機 MVP 結案前提。
+
+## 2026-11-30 正式本機最新版驗收
+
+使用者同意後，正式 HTTPS 18443 已由 9a9b77a 更新至 main 4721d89 的程式。既有資料卷與設定沿用；0024 升級前後及驗收完畢後，原 32 張表內容相符。正式 Playwright 專利 6 項、產品 3 項、PWA 6 項通過，23 份原件完整，模型與 Worker 可用。本機功能及資料門檻 GO，版本發布與 CA 信任仍待決定，整體 CONDITIONAL GO。詳見 [Release Review](RELEASE-REVIEW.md)。

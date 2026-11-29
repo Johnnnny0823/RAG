@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 2026-11-30 正式本機更新驗收
+
+- Date/time (timezone): 2026-11-30，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: codex/release-audit，實測程式 main 4721d89。
+- Current milestone and status: 本機功能與資料 GO；發布 CONDITIONAL GO。
+- Goal of this session: 依使用者明確同意更新正式本機版。
+- Files changed (with purpose): 正式 checkout 快轉、容器建置與既有 0024 migration；PROGRESS、HANDOFF、TESTING、RELEASE-REVIEW 與發版草稿更新結果。
+- Database migrations added/applied: 正式由 0023 升級 0024，無新增遷移。保留原資料卷。
+- API/Schema changes: 無額外變動，部署已驗收版本。
+- Commands actually run and results: 正式 TLS smoke；Playwright 專利 6、產品 3、PWA 6 passed；84 檔程式與 main 核對；23 原件核對；原 32 表在驗收前後均相符；密碼憑證檔未變。
+- Tests NOT run and reason: 版本 Tag／Release 尚未獲確認；Windows CA 信任未獲同意，未修改。實體手機及桌面安裝留後續。
+- Data sources checked (exact URL/date) and license/access notes: 2026-11-30 正式站 GitHub 與 Apple 各 4 筆；原官方 XML 原件回溯通過，資料條件沿 DATA_SOURCES。
+- Known bugs / risks / blockers: 本機 CA 尚未在乾淨瀏覽器受信任；產品分析可能走原文規則回退；更多來源及人工相關性列下一版。
+- Decisions made (ADR links): 正式合成帳號驗收後清理，32 原表仍與備份一致。不自行發布或授權。
+- Uncommitted changes / file ownership warnings: 驗收 trace 含合成憑證，僅存 .patent-data/release-production。
+- Next 1–3 concrete actions: 同步最終文件及 main CI，確認是否發布 v1.0.0-mvp；等待 CA 與授權選擇。
+- Exact reproduction steps: https://localhost:18443。專用 HTTPS Playwright 設定在使用者本機 acceptance/release-playwright.config.ts，伺服器 pin 與 CA 均為此機專用。
+
+
 ## 2026-11-30 Release Audit
 
 - Date/time (timezone): 2026-11-30，Asia/Taipei。
