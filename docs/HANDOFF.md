@@ -1,5 +1,25 @@
 # Agent Handoff
 
+## 2026-11-29 工作台教學與入口規劃
+
+- Date/time (timezone): 2026-11-29，Asia/Taipei。
+- Agent: Codex。
+- Branch / commit SHA: `codex/retrieval-quality`，基準 `5ae062e`。
+- Current milestone and status: 文件修正 DONE。線框圖 IN_PROGRESS，待正式介面整合。
+- Goal of this session: 補齊操作步驟，說明正式本機版、PWA 與線框圖的關係。
+- Files changed (with purpose): README 新增工作台操作章，PROGRESS 和 HANDOFF 更新交付範圍。
+- Database migrations added/applied: 無。
+- API/Schema changes: 無。
+- Commands actually run and results: 核對前端按鈕與 manifest 啟動路徑、確認 README 標題與相對連結、`git diff --check`。正式本機版就緒端點使用部署 CA 驗證並回傳 200。
+- Tests NOT run and reason: 本次為文件更新，未重新跑登入、歷史及 PDF 瀏覽器測試。既有操作驗收見 TESTING。
+- Data sources checked (exact URL/date) and license/access notes: 本次未新增或重新取得專利來源。
+- Known bugs / risks / blockers: 18296 線框圖沒有帳號、外部產品查詢及資料保存。正式站自簽 CA 需經個別瀏覽器或系統信任。
+- Decisions made (ADR links): 建議同一正式網站提供瀏覽器及 PWA 安裝入口，沿用同一帳號、API 與研究資料。這次僅補教學和規劃。
+- Uncommitted changes / file ownership warnings: 本機線框圖放在未追蹤的 .patent-data 目錄。
+- Next 1–3 concrete actions: 將核准的導航與表單流程接回正式前端。真實產品查重與保存各自驗收後再啟用。
+- Exact reproduction steps: 按 [工作台操作教學](../README.md#工作台操作教學)逐項操作。
+
+
 ## 第二階段工程驗收
 
 - Date/time (timezone): Asia/Taipei，驗收日期以本次 Git 提交為準。
