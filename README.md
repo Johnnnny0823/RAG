@@ -117,35 +117,26 @@ PatentScope AI 最初從自然語言專利檢索出發，希望讓缺乏專利�
 
 [C] 官方列出自然語言、TW 涵蓋、請求項取得及具來源的 claim chart，屬廠商公開描述。[官方 MCP 介紹](https://www.patlytics.ai/blog/patlytics-mcp-patent-intelligence-now-available-in-claude-and-chatgpt)、[Claim Charts](https://www.patlytics.ai/claim-charts)
 
+## 沒有 PatentScope AI vs 有 PatentScope AI（Before vs After）
+
+| 面向 | 沒有 PatentScope AI（傳統開發前做法） | 有 PatentScope AI（本系統設計） |
+|---|---|---|
+| **先前技術查核** | 憑直覺開發或依賴一般聊天 AI，缺乏對應專利請求項與原文出處 | 混合詞彙＋向量檢索（`han-bigram` + `pgvector` RRF），定位至原件 XPath 與字元區間 |
+| **產品差異化評估** | 開發完成後才發現市場已有成熟開源或商業方案（重複造輪子） | 先經 Product Intelligence 整理需求矩陣，取得公開候選並產出 Build vs. Adopt 驗證計畫 |
+| **未公開構想隱私** | 將未公開商業／技術構想直接送往第三方雲端模型 | 支援受控本機 Ollama（Digest 校驗）與帳號隔離；產品外查須經明確同意並僅送公開詞 |
+| **證據可核對性** | AI 摘要無法回溯原始文件版本與雜湊 | 保留 TIPO 官方原件 SHA-256 雜湊、解析版次與文件階段，確保引文可重現 |
+
 ## 系統架構與技術實作
 
-圖中實線模組已有程式碼，未來桌面封裝列於 Roadmap。
+### 雙引擎與本機隱私架構
 
-~~~mermaid
-flowchart TD
-    UI["React + TypeScript 工作台 / PWA"] --> API["FastAPI / 同源 API / 帳號權限"]
-    API --> PAT["Patent Intelligence"]
-    API --> PROD["Product Intelligence"]
-    TIPO["TIPO 官方 XML / 選用 PDF"] --> ING["下載 / 雜湊 / 解析 / 批次驗證"]
-    ING --> RAW["官方原始物件"]
-    ING --> DB[("PostgreSQL + pgvector")]
-    PAT --> RET["詞彙 + 向量 / RRF / 選用重排"]
-    RET --> DB
-    RET --> AI["Ollama / Embedding / 本機分析模型"]
-    PROD --> AI
-    PROD --> EXT["公開詞確認後查 GitHub / 臺灣 App Store"]
-    PROD --> DB
-    PAT --> EVID["同版本原文驗證"]
-    EVID --> RAW
-    EVID --> DB
-    API --> JOB["資料庫背景工作 / 搜尋 / PDF"]
-    JOB --> DB
-    JOB --> AI
-    API --> OUT["私人歷史 / 專利 PDF / 產品 Markdown"]
-    CI["GitHub Actions / pytest / Playwright"] -.-> API
-    CI -.-> UI
-    DEP["Docker Compose / Nginx / 選用 TLS"] -.-> UI
-~~~
+![PatentScope AI (RAG) 雙引擎與本機隱私架構](docs/diagrams/system-architecture.svg)
+
+### 開發前雙引擎驗證流程
+
+![PatentScope AI 開發前雙引擎驗證流程](docs/diagrams/core-workflow.svg)
+
+圖中實線模組已有程式碼，未來桌面封裝列於 Roadmap。
 
 | 技術 | 解決的問題 |
 | --- | --- |
@@ -177,13 +168,14 @@ flowchart TD
 
 34 組候選仍待人工相關性複核，AI 初評保留暫定標記，專利專業驗證亦待安排。已知文件回找集含 50 份官源、200 筆由 AI 依請求項改寫的工程查詢，開發與保留集按申請案分離。完整逐筆報告呈現重排成本與詞彙限制。這些小規模實驗的適用範圍限於固定語料及題庫。[評估方法、分數與模型用量](docs/EVALUATION.md)
 
-## AI Coding 與工程實踐
+## 資安與工程實踐
 
-本專案也是我學習 AI 應用、資訊檢索、關聯式資料庫與軟體工程的過程。Codex 與 Claude Code 參與需求整理、架構與資料庫設計、實作、Review、診斷、測試、安全檢查、文件及 Git 交接。
+本專案將「**私人研發隔離**」與「**證據可追溯性**」列為核心設計：
 
-AGENTS.md 定義共同契約，CLAUDE.md 指向同一份規範。PROGRESS.md 記錄里程碑，HANDOFF.md 保留分支、修改、實跑結果與待辦。資料庫透過遷移演進，來源與引用各有驗證腳本，外部服務測試替身與官源 E2E 分開執行。
-
-AI 產出的程式與測試結果需要持續檢查。功能驗收是工程證據的一部分，開發者對底層技術的理解仍透過閱讀、診斷、量測與修改逐步累積。
+- **同源認證與帳號隔離**：FastAPI 同源 API 搭配 Nginx 反向代理與可選 Local HTTPS/TLS，私人研究歷史與背景搜尋紀錄依帳號隔離，並支援匯出與刪除。
+- **本機模型與 Digest 校驗**：Ollama 可部署於受控本機環境，啟動與測試時驗證設定的模型權重摘要（如 `qwen3-embedding:0.6b`、`qwen2.5:1.5b`），未公開構想不外流至第三方雲端。
+- **公開探索同意邊界**：Product Intelligence 僅在使用者明確確認公開關鍵詞後，才向 GitHub 與臺灣 App Store 查詢公開候選。
+- **工程驗證體系**：`AGENTS.md` 與 `HANDOFF.md` 維護工程契約與交接紀錄，資料庫透過 Alembic 遷移演進，來源雜湊與引文定位各自具備獨立回歸測試與 GitHub Actions CI 閘門。
 
 ## 安裝與快速啟動
 
